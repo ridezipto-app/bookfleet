@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin, Twitter, Facebook } from "lucide-react";
-import { Truck } from "lucide-react";
 
 const SOCIAL = [
   {
@@ -31,12 +30,7 @@ export function SiteFooter() {
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-6">
         {/* Brand */}
         <div className="sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
-              <Truck className="size-5 text-white" />
-            </span>
-            <span className="font-display text-xl font-extrabold">Bookfleet</span>
-          </div>
+          <BookfleetLogo className="h-8 w-auto" />
           <p className="mt-2 text-sm font-semibold text-brand">Move Anything. Anytime.</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed opacity-55">
             Fast, reliable and affordable intra-city delivery for individuals and businesses across India.
@@ -241,5 +235,22 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+function BookfleetLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 320 72"
+      className={className}
+      aria-label="Bookfleet"
+    >
+      <path d="M18 14 L34 36 L18 58" fill="none" stroke="#93C5FD" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M32 14 L48 36 L32 58" fill="none" stroke="#3B82F6" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M46 14 L62 36 L46 58" fill="none" stroke="#1D4ED8" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="76" y="52" fontFamily="Geist, ui-sans-serif, system-ui, sans-serif" fontWeight="800" fontSize="44" fill="#ffffff" fontStyle="italic">book</text>
+      <text x="182" y="52" fontFamily="Geist, ui-sans-serif, system-ui, sans-serif" fontWeight="800" fontSize="44" fill="#93C5FD" fontStyle="italic">fleet</text>
+    </svg>
   );
 }
