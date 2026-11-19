@@ -18,5 +18,13 @@
     "lib": "@/lib",
     "hooks": "@/hooks"
   },
-  "registries": {}
+  "registries": {
+    "@magicui": "https://magicui.design/r/{name}",
+    "@reactbits-starter": {
+      "url": "https://pro.reactbits.dev/r/{name}",
+      "headers": {
+        "Authorization": "Bearer $REACTBITS_LICENSE_KEY"
+      }
+    }
+  }
 }
