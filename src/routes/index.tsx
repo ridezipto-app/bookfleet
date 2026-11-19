@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
   ArrowRight,
   Building2,
@@ -243,6 +244,18 @@ function Index() {
                 </span>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ── Lottie Animation ── */}
+        <section className="bg-[#f4f4f2] pb-4">
+          <div className="container-page flex justify-center">
+            <DotLottieReact
+              src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
+              loop
+              autoplay
+              className="w-full max-w-3xl"
+            />
           </div>
         </section>
 
