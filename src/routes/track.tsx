@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
+  ArrowRight,
   Calendar,
   MapPin,
   Package,
@@ -21,23 +22,26 @@ export const Route = createFileRoute("/track")({
       {
         name: "description",
         content:
-          "Track your Bookfleet delivery in real time with your order ID and see driver status, route and fare details.",
+          "Track your Bookfleet delivery in real time. Enter your booking ID or registered mobile number to see live status.",
       },
       { property: "og:title", content: "Track Your Delivery | Bookfleet" },
       {
         property: "og:description",
-        content: "Live status for every Bookfleet trip, from pickup to drop.",
+        content: "Live delivery status — from booking to doorstep.",
       },
     ],
   }),
   component: TrackPage,
 });
 
-const STAGES = [
-  { key: "Driver assigned", icon: User },
-  { key: "In transit", icon: Truck },
-  { key: "Delivered", icon: Package },
-] as const;
+const STAGES: Array<{ key: Booking["status"]; icon: typeof User; label: string }> = [
+  { key: "Searching for Rider", icon: Search, label: "Searching for Rider" },
+  { key: "Rider Assigned", icon: User, label: "Rider Assigned" },
+  { key: "Rider Arriving", icon: Truck, label: "Rider Arriving" },
+  { key: "Picked Up", icon: Package, label: "Picked Up" },
+  { key: "On the Way", icon: Truck, label: "On the Way" },
+  { key: "Delivered", icon: Package, label: "Delivered" },
+];
 
 function TrackPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
@@ -46,7 +50,11 @@ function TrackPage() {
   useEffect(() => setBookings(loadBookings()), []);
 
   const visible = query.trim()
-    ? bookings.filter((b) => b.id.toLowerCase().includes(query.trim().toLowerCase()))
+    ? bookings.filter(
+        (b) =>
+          b.id.toLowerCase().includes(query.trim().toLowerCase()) ||
+          b.pickup.toLowerCase().includes(query.trim().toLowerCase()),
+      )
     : bookings;
 
   return (
@@ -55,7 +63,6 @@ function TrackPage() {
       <main>
         {/* ── Hero ── */}
         <section className="relative overflow-hidden rounded-b-3xl bg-ink text-ink-foreground">
-          {/* Background image */}
           <img
             src="/assets/track_order.png"
             alt=""
@@ -65,14 +72,13 @@ function TrackPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/75 to-ink/50" />
 
           <div className="container-page relative grid items-center gap-8 pb-24 pt-44">
-            {/* Left */}
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
                 Live tracking
               </p>
               <h1 className="mt-3 text-4xl font-extrabold md:text-5xl">Track your order</h1>
               <p className="mt-3 max-w-md text-lg opacity-70">
-                Enter your order ID to see live driver status, route and fare details.
+                Enter your Booking ID to see live delivery status.
               </p>
 
               <div className="mt-7 flex max-w-lg items-center gap-3 rounded-xl border border-ink-foreground/20 bg-ink-foreground/10 px-4 py-3.5 transition-colors focus-within:border-brand/60">
@@ -80,12 +86,11 @@ function TrackPage() {
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Enter order ID (e.g. PRT123456)"
+                  placeholder="Enter Booking ID (e.g. BKF123456)"
                   className="w-full bg-transparent text-sm text-ink-foreground outline-none placeholder:text-ink-foreground/40"
                 />
               </div>
             </div>
-
           </div>
         </section>
 
@@ -97,23 +102,21 @@ function TrackPage() {
                 <RouteIcon className="mx-auto size-10 text-muted-foreground/30" />
                 <p className="mt-4 text-sm font-semibold text-muted-foreground">No orders found</p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Book a vehicle from the home page and it will appear here.
+                  Book a delivery from the home page and your orders will appear here.
                 </p>
+                <Link
+                  to="/"
+                  hash="book"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  Book a Delivery <ArrowRight className="size-4" />
+                </Link>
               </div>
             )}
 
             {visible.map((b) => {
               const stageIndex = STAGES.findIndex((s) => s.key === b.status);
               const bookedAt = new Date(b.createdAt);
-              const dateStr = bookedAt.toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              });
-              const timeStr = bookedAt.toLocaleTimeString("en-IN", {
-                hour: "2-digit",
-                minute: "2-digit",
-              });
 
               return (
                 <article
@@ -125,7 +128,7 @@ function TrackPage() {
                     <div>
                       <h2 className="text-xl font-extrabold">{b.id}</h2>
                       <p className="mt-0.5 text-sm text-muted-foreground">
-                        {b.vehicleName} &bull; {b.city} &bull; {b.distanceKm} km
+                        {b.vehicleName} &bull; {b.distanceKm} km
                       </p>
                     </div>
                     <span className="rounded-full bg-brand/10 px-3.5 py-1.5 text-xs font-bold text-brand">
@@ -133,52 +136,45 @@ function TrackPage() {
                     </span>
                   </div>
 
-                  {/* Progress stepper */}
-                  <div className="mt-7 flex items-start">
-                    {STAGES.map((stage, i) => {
-                      const Icon = stage.icon;
-                      const active = i <= stageIndex;
-                      const lineActive = i < stageIndex;
-                      return (
-                        <div key={stage.key} className="flex flex-1 flex-col items-center">
-                          <div className="flex w-full items-center">
-                            {/* Left connector */}
-                            {i > 0 && (
+                  {/* Progress stepper — simplified for mobile */}
+                  <div className="mt-7 overflow-x-auto">
+                    <div className="flex min-w-max items-start">
+                      {STAGES.map((stage, i) => {
+                        const Icon = stage.icon;
+                        const active = i <= stageIndex;
+                        const lineActive = i < stageIndex;
+                        return (
+                          <div key={stage.key} className="flex flex-1 flex-col items-center">
+                            <div className="flex w-full items-center">
+                              {i > 0 && (
+                                <div
+                                  className={`h-0.5 flex-1 transition-colors ${lineActive ? "bg-brand" : "bg-border"}`}
+                                />
+                              )}
                               <div
-                                className={`h-0.5 flex-1 transition-colors ${lineActive ? "bg-brand" : "bg-border"}`}
-                              />
-                            )}
-                            {/* Circle icon */}
-                            <div
-                              className={`grid size-12 place-items-center rounded-full border-2 transition-colors ${
-                                active
-                                  ? "border-brand bg-brand text-white"
-                                  : "border-border bg-background text-muted-foreground"
-                              }`}
-                            >
-                              <Icon className="size-5" />
+                                className={`grid size-9 place-items-center rounded-full border-2 transition-colors ${
+                                  active
+                                    ? "border-brand bg-brand text-white"
+                                    : "border-border bg-background text-muted-foreground"
+                                }`}
+                              >
+                                <Icon className="size-4" />
+                              </div>
+                              {i < STAGES.length - 1 && (
+                                <div
+                                  className={`h-0.5 flex-1 transition-colors ${active && i < stageIndex ? "bg-brand" : "bg-border"}`}
+                                />
+                              )}
                             </div>
-                            {/* Right connector */}
-                            {i < STAGES.length - 1 && (
-                              <div
-                                className={`h-0.5 flex-1 transition-colors ${active && i < stageIndex ? "bg-brand" : "bg-border"}`}
-                              />
-                            )}
-                          </div>
-                          {/* Label */}
-                          <p
-                            className={`mt-2 text-center text-[11px] font-semibold sm:text-xs ${active ? "text-foreground" : "text-muted-foreground"}`}
-                          >
-                            {stage.key}
-                          </p>
-                          {i === stageIndex && (
-                            <p className="mt-0.5 hidden text-center text-[11px] font-medium text-brand sm:block">
-                              {dateStr}, {timeStr}
+                            <p
+                              className={`mt-2 w-16 text-center text-[9px] font-semibold sm:text-[10px] ${active ? "text-foreground" : "text-muted-foreground"}`}
+                            >
+                              {stage.label}
                             </p>
-                          )}
-                        </div>
-                      );
-                    })}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   {/* Details grid */}
@@ -186,7 +182,7 @@ function TrackPage() {
                     {[
                       { icon: MapPin, label: "Pickup", value: b.pickup },
                       { icon: MapPin, label: "Drop", value: b.drop },
-                      { icon: Wallet, label: "Fare", value: `₹${b.fare}` },
+                      { icon: Wallet, label: "Estimated Fare", value: `₹${b.fare}` },
                       {
                         icon: Calendar,
                         label: "Booked",
@@ -214,4 +210,3 @@ function TrackPage() {
     </div>
   );
 }
-

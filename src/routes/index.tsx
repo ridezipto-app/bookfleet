@@ -1,71 +1,122 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  CheckCircle2,
+  Building2,
   Clock,
+  FileText,
   IndianRupee,
   Navigation2,
+  Package,
+  Pill,
   ShieldCheck,
-  Star,
+  ShoppingBag,
+  Smartphone,
+  Truck,
+  UtensilsCrossed,
+  Users,
 } from "lucide-react";
 
-const VEHICLE_IMAGES: Record<string, string> = {
-  scooty: "/assets/scooty.png",
-  "2wheeler": "/assets/bike.png",
-  "3wheeler": "/assets/auto.png",
-  tataace: "/assets/pickup.png",
-  pickup8ft: "/assets/pickup.png",
-  tata407: "/assets/truck.png",
-};
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { BookingWidget } from "@/components/booking-widget";
-import { CITIES, VEHICLES } from "@/lib/porter-data";
+import { VEHICLES } from "@/lib/porter-data";
 import heroTruck from "@/assets/hero-truck.jpg";
-import twoWheeler from "@/assets/two-wheeler.jpg";
-import packers from "@/assets/packers.jpg";
-import trucks from "@/assets/trucks.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bookfleet — Book Mini Trucks & Delivery Vehicles Online" },
+      { title: "Bookfleet — Move Anything. Anytime." },
       {
         name: "description",
         content:
-          "Book two wheelers, tempos, mini trucks and packers & movers in minutes. Transparent fares, verified drivers and live tracking across 16 Indian cities.",
+          "Fast, reliable and affordable intra-city delivery for individuals and businesses. Book a delivery partner in minutes and track your order from pickup to doorstep.",
       },
-      { property: "og:title", content: "Bookfleet — Book Mini Trucks & Delivery Vehicles Online" },
+      { property: "og:title", content: "Bookfleet — Move Anything. Anytime." },
       {
         property: "og:description",
-        content: "Move anything, anywhere in your city. Instant fare estimates and live tracking.",
+        content:
+          "Book a delivery partner in minutes. Bike to Mini Truck. Live tracking included.",
       },
     ],
   }),
   component: Index,
 });
 
-const TESTIMONIALS = [
+const VEHICLE_IMAGES: Record<string, string> = {
+  bike: "/assets/bike.png",
+  scooty: "/assets/scooty.png",
+  auto: "/assets/auto.png",
+  pickup: "/assets/pickup.png",
+  minitruck: "/assets/truck.png",
+};
+
+const SERVICES = [
   {
-    name: "Rahul Mehta",
-    city: "Mumbai",
-    rating: 5,
-    text: "Used Bookfleet for shifting my home office. Driver arrived in 20 minutes, handled everything carefully. Fare matched the estimate exactly. Will definitely use again.",
-    role: "Regular customer",
+    icon: Package,
+    title: "Parcel Delivery",
+    copy: "Fast local delivery for parcels and packages.",
   },
   {
-    name: "Priya Krishnan",
-    city: "Bengaluru",
-    rating: 5,
-    text: "I run a small boutique and use Bookfleet for daily deliveries. Always on time, always professional. The live tracking is genuinely useful when customers ask for updates.",
-    role: "Business owner",
+    icon: UtensilsCrossed,
+    title: "Food Delivery",
+    copy: "Move food from restaurants and cloud kitchens.",
   },
   {
-    name: "Arjun Singh",
-    city: "Delhi NCR",
-    rating: 5,
-    text: "Booked a Tata Ace for shop restocking. The fare estimate was accurate and the driver was courteous. 30-minute pickup is no joke — they actually deliver on that promise.",
-    role: "Retail merchant",
+    icon: Pill,
+    title: "Medicine Delivery",
+    copy: "Delivery support for pharmacies and healthcare.",
+  },
+  {
+    icon: FileText,
+    title: "Document Delivery",
+    copy: "Fast and secure movement of important documents.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Grocery & Essentials",
+    copy: "Local movement of groceries and daily essentials.",
+  },
+  {
+    icon: Building2,
+    title: "Business Delivery",
+    copy: "On-demand logistics for MSMEs and local businesses.",
+  },
+  {
+    icon: Truck,
+    title: "Goods Transportation",
+    copy: "Move larger items using Auto, Pickup and Mini Truck.",
+  },
+];
+
+const WHY_FEATURES = [
+  {
+    icon: ShieldCheck,
+    title: "Reliable Delivery Partners",
+    copy: "Verified delivery partners for every local delivery.",
+  },
+  {
+    icon: IndianRupee,
+    title: "Transparent Pricing",
+    copy: "Know the estimated fare before confirming your booking.",
+  },
+  {
+    icon: Truck,
+    title: "Multiple Vehicles",
+    copy: "From bikes for small parcels to mini trucks for heavy goods.",
+  },
+  {
+    icon: Navigation2,
+    title: "Live Tracking",
+    copy: "Track your delivery from pickup to destination in real time.",
+  },
+  {
+    icon: Smartphone,
+    title: "Easy Booking",
+    copy: "Book through the website or download the Bookfleet app.",
+  },
+  {
+    icon: Building2,
+    title: "Built for Businesses",
+    copy: "Designed for individuals, MSMEs and growing local businesses.",
   },
 ];
 
@@ -74,11 +125,11 @@ function Index() {
     <div className="min-h-screen">
       <SiteHeader overlay />
       <main>
-        {/* ── Hero — full-bleed image with two-column layout ── */}
+        {/* ── Hero ── */}
         <section className="relative min-h-screen overflow-hidden rounded-b-3xl">
           <img
             src={heroTruck}
-            alt="Mini truck loaded with cargo boxes on an Indian city street"
+            alt="Bookfleet delivery vehicle on a city street"
             width={1600}
             height={1104}
             className="absolute inset-0 size-full object-cover object-center"
@@ -89,56 +140,60 @@ function Index() {
           <div className="container-page relative grid min-h-screen items-center gap-8 pt-28 pb-10 lg:grid-cols-[1fr_440px] lg:gap-16 lg:pt-36 lg:pb-16">
             {/* Left — hero text */}
             <div className="self-center">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/25 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand ring-1 ring-brand/40">
-                  <Star className="size-3 fill-brand" /> 4.8 rated
-                </span>
-                <span className="text-xs text-white/50">·</span>
-                <span className="text-xs font-semibold text-white/60">2 Crore+ trips completed</span>
-              </div>
               <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white md:text-5xl lg:text-6xl">
-                Move anything,<br />
-                <span className="text-brand">anywhere</span> in your city
+                Move Anything.<br />
+                <span className="text-brand">Anytime.</span>
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-white/70 md:text-lg">
-                Book a two wheeler, tempo or mini truck in 60 seconds. Upfront pricing, verified
-                drivers, live GPS tracking.
+                Fast, reliable and affordable intra-city delivery for individuals and businesses.
+                Book a delivery partner in minutes and track your order from pickup to doorstep.
               </p>
-              <div className="mt-6 flex flex-wrap gap-5 text-xs text-white/55">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-brand" /> No surge pricing
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-brand" /> Driver in 30 min
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-brand" /> Live GPS tracking
-                </span>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/book"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90"
+                >
+                  Book a Delivery <ArrowRight className="size-4" />
+                </Link>
+                <a
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                >
+                  Download App
+                </a>
               </div>
             </div>
 
-            {/* Right — booking widget */}
-            <div id="book" className="scroll-mt-24 self-center text-foreground">
-              <BookingWidget />
-            </div>
-          </div>
-        </section>
-
-        {/* ── Stats ── */}
-        <section className="border-y border-border bg-card">
-          <div className="container-page grid grid-cols-2 divide-x divide-border sm:grid-cols-4">
-            {[
-              { v: "16+", l: "Cities served", sub: "Pan India" },
-              { v: "7.5 L+", l: "Driver partners", sub: "Verified & trained" },
-              { v: "2 Cr+", l: "Deliveries done", sub: "Since 2018" },
-              { v: "30 min", l: "Avg. pickup time", sub: "Guaranteed" },
-            ].map(({ v, l, sub }) => (
-              <div key={l} className="px-6 py-8">
-                <p className="font-display text-3xl font-extrabold text-brand">{v}</p>
-                <p className="mt-0.5 text-sm font-semibold">{l}</p>
-                <p className="text-xs text-muted-foreground">{sub}</p>
+            {/* Right — booking CTA card */}
+            <div className="self-center text-foreground">
+              <div className="rounded-2xl bg-card p-7 shadow-[0_8px_48px_-12px_rgba(0,0,0,0.35)]">
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                  Book instantly
+                </p>
+                <h2 className="mt-2 text-2xl font-extrabold">Send anything, anywhere</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Choose your vehicle, enter pickup and drop, and get a live fare estimate in seconds.
+                </p>
+                <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
+                  {[
+                    "Bike, Scooty, Auto, Pickup & Mini Truck",
+                    "Live fare estimate before you book",
+                    "Track your delivery in real time",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5">
+                      <span className="size-1.5 shrink-0 rounded-full bg-brand" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/book"
+                  className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  Book a Delivery <ArrowRight className="size-4" />
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
         </section>
 
@@ -150,304 +205,303 @@ function Index() {
                 Our services
               </p>
               <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
-                What do you need to move?
+                One Platform. Multiple Delivery Needs.
               </h2>
             </div>
             <Link to="/services" className="text-sm font-semibold text-brand hover:underline">
               View all services →
             </Link>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                label: "Express delivery",
-                title: "Two wheeler",
-                copy: "Documents, food & parcels up to 20 kg delivered within the hour.",
-                time: "Under 60 min",
-                from: "₹30",
-                image: twoWheeler,
-                to: "/services" as const,
-                badge: "Fastest",
-              },
-              {
-                label: "Heavy loads",
-                title: "Trucks & tempos",
-                copy: "Furniture, appliances and shop stock. 3-wheelers to full-size trucks.",
-                time: "Same day",
-                from: "₹130",
-                image: trucks,
-                to: "/services" as const,
-                badge: "Most popular",
-              },
-              {
-                label: "House shifting",
-                title: "Packers & movers",
-                copy: "Trained crews who pack, load, transport and unpack your entire home.",
-                time: "Scheduled",
-                from: "₹6,500",
-                image: packers,
-                to: "/packers-and-movers" as const,
-                badge: null,
-              },
-            ].map((c) => (
-              <Link
-                key={c.title}
-                to={c.to}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
-              >
-                <div className="relative h-48 overflow-hidden">
-                  <img
-                    src={c.image}
-                    alt={c.title}
-                    loading="lazy"
-                    width={900}
-                    height={700}
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                  {c.badge && (
-                    <span className="absolute left-3 top-3 rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink-foreground">
-                      {c.badge}
-                    </span>
-                  )}
-                  <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">
-                    {c.time}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
-                    {c.label}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold">{c.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{c.copy}</p>
-                  <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-                    <span className="text-sm font-bold">From {c.from}</span>
-                    <span className="text-xs font-semibold text-brand group-hover:underline">
-                      Book now →
-                    </span>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((s) => {
+              const Icon = s.icon;
+              return (
+                <Link
+                  key={s.title}
+                  to="/services"
+                  className="group rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-lift)]"
+                >
+                  <div className="grid size-11 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
+                    <Icon className="size-5 text-brand" />
                   </div>
-                </div>
-              </Link>
-            ))}
+                  <h3 className="mt-4 font-bold">{s.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
+                  <span className="mt-3 inline-block text-xs font-semibold text-brand opacity-0 transition-opacity group-hover:opacity-100">
+                    Learn more →
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
         {/* ── How it works ── */}
-        <section className="bg-muted/40 py-20">
-          <div className="container-page">
-            <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
-                Simple process
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Book in 4 easy steps</h2>
-            </div>
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  step: "01",
-                  emoji: "📍",
-                  title: "Enter locations",
-                  copy: "Add pickup and drop address. We'll estimate distance and show fares instantly.",
-                },
-                {
-                  step: "02",
-                  emoji: "🚛",
-                  title: "Pick your vehicle",
-                  copy: "Choose from 2-wheelers to large trucks based on your load size and budget.",
-                },
-                {
-                  step: "03",
-                  emoji: "✅",
-                  title: "Confirm booking",
-                  copy: "Review the upfront fare — no hidden charges — and confirm with one tap.",
-                },
-                {
-                  step: "04",
-                  emoji: "📦",
-                  title: "Track live",
-                  copy: "Driver assigned in minutes. Track their location on the map until delivery.",
-                },
-              ].map((s) => (
-                <div key={s.step}>
-                  <div className="flex items-start gap-3">
-                    <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/10 text-xl ring-1 ring-brand/20">
-                      {s.emoji}
-                    </div>
-                    <span className="font-display text-5xl font-extrabold leading-none text-brand/10">
-                      {s.step}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-bold">{s.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Fleet ── */}
-        <section className="relative py-20">
+        {/* ── How it works + Fleet — shared background ── */}
+        <div className="relative overflow-hidden">
           <img
             src="/assets/background.png"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 size-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-white/80" />
-          <div className="container-page relative">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">Fleet</p>
-              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Choose your vehicle</h2>
-            </div>
-            <Link to="/services" className="text-sm font-semibold text-brand hover:underline">
-              Full fare table →
-            </Link>
-          </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {VEHICLES.map((v) => (
-              <Link
-                key={v.id}
-                to="/"
-                hash="book"
-                className="group rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-brand/40 hover:shadow-[var(--shadow-card)]"
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex h-14 items-center">
-                    <img
-                      src={VEHICLE_IMAGES[v.id] ?? "/assets/truck.png"}
-                      alt={v.name}
-                      className="h-12 w-auto object-contain drop-shadow-sm"
-                    />
-                  </div>
-                  <span className="text-xs font-semibold text-brand opacity-0 transition-opacity group-hover:opacity-100">
-                    Book →
-                  </span>
-                </div>
-                <h3 className="mt-3 font-bold">{v.name}</h3>
-                <p className="text-xs text-muted-foreground">Up to {v.capacity}</p>
-                <p className="text-xs text-muted-foreground">{v.size}</p>
-                <div className="mt-4 border-t border-border pt-3">
-                  <p className="text-sm font-extrabold">
-                    ₹{v.baseFare}
-                    <span className="text-xs font-normal text-muted-foreground"> base</span>
-                  </p>
-                  <p className="text-xs text-muted-foreground">+ ₹{v.perKm}/km</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-          </div>
-        </section>
+          <div className="absolute inset-0 bg-white/70" />
 
-        {/* ── Why Bookfleet — dark split ── */}
+          {/* How it works */}
+          <section className="relative py-20">
+            <div className="container-page">
+              <div className="text-center">
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                  Simple process
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">How it works</h2>
+              </div>
+              <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+                {[
+                  {
+                    step: "01",
+                    emoji: "📍",
+                    title: "Enter Pickup & Drop",
+                    copy: "Tell us where your delivery starts and ends.",
+                  },
+                  {
+                    step: "02",
+                    emoji: "🚗",
+                    title: "Choose Your Vehicle",
+                    copy: "Select the vehicle suitable for your delivery.",
+                  },
+                  {
+                    step: "03",
+                    emoji: "₹",
+                    title: "Get Fare Estimate",
+                    copy: "See the estimated fare before confirming.",
+                  },
+                  {
+                    step: "04",
+                    emoji: "✅",
+                    title: "Book & Pay",
+                    copy: "Confirm your booking securely.",
+                  },
+                  {
+                    step: "05",
+                    emoji: "📦",
+                    title: "Track Live",
+                    copy: "Track your delivery until completion.",
+                  },
+                ].map((s) => (
+                  <div key={s.step}>
+                    <div className="flex items-start gap-3">
+                      <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand/10 text-xl ring-1 ring-brand/20">
+                        {s.emoji}
+                      </div>
+                      <span className="font-display text-5xl font-extrabold leading-none text-brand/10">
+                        {s.step}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-bold">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Divider */}
+          <div className="relative mx-auto max-w-[80rem] border-t border-border/40 px-5" />
+
+          {/* Fleet */}
+          <section className="relative py-20">
+            <div className="container-page">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">Fleet</p>
+                  <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Choose the Right Vehicle</h2>
+                </div>
+                <Link to="/services" className="text-sm font-semibold text-brand hover:underline">
+                  View fare table →
+                </Link>
+              </div>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+                {VEHICLES.map((v) => (
+                  <Link
+                    key={v.id}
+                    to="/"
+                    hash="book"
+                    className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-brand/40 hover:shadow-[var(--shadow-card)]"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="flex h-14 items-center">
+                        <img
+                          src={VEHICLE_IMAGES[v.id] ?? "/assets/bike.png"}
+                          alt={v.name}
+                          className="h-12 w-auto object-contain drop-shadow-sm"
+                        />
+                      </div>
+                      <span className="text-xs font-semibold text-brand opacity-0 transition-opacity group-hover:opacity-100">
+                        Book →
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-bold">{v.name}</h3>
+                    <p className="mt-0.5 text-xs text-muted-foreground">{v.bestFor}</p>
+                    <div className="mt-3 flex flex-col gap-1.5 border-t border-border pt-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] text-muted-foreground">Capacity</span>
+                        <span className="text-[10px] font-semibold">Up to {v.capacity}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[10px] text-muted-foreground">Dimensions</span>
+                        <span className="text-[10px] font-semibold">{v.size}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 border-t border-border pt-1.5">
+                        <span className="text-[10px] text-muted-foreground">Base fare</span>
+                        <span className="text-xs font-extrabold text-brand">₹{v.baseFare}</span>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              <p className="mt-4 text-center text-[11px] text-muted-foreground">
+                * Base fares are reference prices. Final fare depends on distance. Prices subject to change without prior notice.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        {/* ── Why Bookfleet ── */}
         <section className="bg-ink py-20 text-ink-foreground">
-          <div className="container-page grid items-center gap-16 lg:grid-cols-2">
-            <div>
+          <div className="container-page">
+            <div className="text-center">
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                 Why Bookfleet
               </p>
               <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
-                Built for India's logistics needs
+                Why Choose Bookfleet?
               </h2>
-              <p className="mt-4 text-base opacity-65">
-                From a single envelope to a full truck, Bookfleet makes intra-city logistics
-                predictable, fast and reliable.
-              </p>
-              <ul className="mt-8 space-y-5">
-                {[
-                  [
-                    IndianRupee,
-                    "Upfront, transparent fares",
-                    "See the exact fare before confirming. No surge, no surprise charges — ever.",
-                  ],
-                  [
-                    Clock,
-                    "30-minute guaranteed pickup",
-                    "Our driver network ensures someone reaches you within 30 minutes, across all cities.",
-                  ],
-                  [
-                    ShieldCheck,
-                    "Verified drivers & goods insurance",
-                    "Every partner undergoes background checks. Your goods are insured on every trip.",
-                  ],
-                  [
-                    Navigation2,
-                    "Live GPS tracking",
-                    "Follow your driver on the map in real time, from pickup right through to drop.",
-                  ],
-                ].map(([Icon, title, copy]) => {
-                  const I = Icon as typeof Clock;
-                  return (
-                    <li key={title as string} className="flex gap-4">
-                      <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/20 ring-1 ring-brand/30">
-                        <I className="size-5 text-brand" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold">{title as string}</h3>
-                        <p className="mt-0.5 text-sm opacity-60">{copy as string}</p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2 rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-6">
-                <p className="font-display text-5xl font-extrabold text-brand">98%</p>
-                <p className="mt-1 font-semibold">On-time delivery rate</p>
-                <p className="mt-1 text-sm opacity-55">Across all cities and vehicle types</p>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {WHY_FEATURES.map(({ icon: Icon, title, copy }) => (
+                <div
+                  key={title}
+                  className="flex gap-4 rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-5"
+                >
+                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/20 ring-1 ring-brand/30">
+                    <Icon className="size-5 text-brand" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold">{title}</h3>
+                    <p className="mt-0.5 text-sm opacity-60">{copy}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Business section ── */}
+        <section className="container-page py-20">
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)]">
+            <div className="grid lg:grid-cols-2">
+              <div className="p-10 lg:p-14">
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                  For businesses
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
+                  Powering Local Businesses with On-Demand Delivery
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  Bookfleet helps restaurants, pharmacies, retailers, D2C brands, MSMEs and local
+                  businesses fulfil their deliveries without maintaining a dedicated delivery fleet.
+                </p>
+                <ul className="mt-6 space-y-3">
+                  {[
+                    "On-demand delivery — no fixed schedules",
+                    "Multiple vehicle options for every load",
+                    "Live tracking for every delivery",
+                    "Transparent pricing, no hidden charges",
+                    "Scalable delivery operations",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm">
+                      <div className="mt-1 size-1.5 shrink-0 rounded-full bg-brand" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/business"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-opacity hover:opacity-90"
+                >
+                  Partner With Bookfleet <ArrowRight className="size-4" />
+                </Link>
               </div>
-              <div className="rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-6">
-                <p className="font-display text-4xl font-extrabold text-brand">4.8</p>
-                <div className="mt-1 flex gap-0.5">
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} className="size-3.5 fill-brand text-brand" />
+              <div className="hidden bg-brand/5 lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-14">
+                <div className="grid grid-cols-2 gap-4 w-full max-w-sm">
+                  {[
+                    { icon: Clock, label: "On-Demand" },
+                    { icon: Navigation2, label: "Live Tracking" },
+                    { icon: IndianRupee, label: "Transparent" },
+                    { icon: Users, label: "Scalable" },
+                  ].map(({ icon: Icon, label }) => (
+                    <div
+                      key={label}
+                      className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center shadow-[var(--shadow-card)]"
+                    >
+                      <div className="grid size-10 place-items-center rounded-xl bg-brand/10">
+                        <Icon className="size-5 text-brand" />
+                      </div>
+                      <p className="text-xs font-bold">{label}</p>
+                    </div>
                   ))}
                 </div>
-                <p className="mt-2 text-sm opacity-55">Average app rating</p>
-              </div>
-              <div className="rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-6">
-                <p className="font-display text-4xl font-extrabold text-brand">60s</p>
-                <p className="mt-1 font-semibold">To book</p>
-                <p className="mt-1 text-sm opacity-55">From open to confirmed</p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ── Testimonials ── */}
-        <section className="container-page py-20">
-          <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">Reviews</p>
-            <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Trusted by thousands</h2>
-            <p className="mt-3 text-sm text-muted-foreground">Real customers, real deliveries.</p>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]"
-              >
-                <div className="flex gap-0.5">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="size-4 fill-brand text-brand" />
-                  ))}
-                </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed">"{t.text}"</p>
-                <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                  <div className="grid size-9 place-items-center rounded-full bg-brand/20 text-sm font-bold text-brand">
-                    {t.name[0]}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold">{t.name}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {t.role} · {t.city}
-                    </p>
-                  </div>
-                </div>
+        {/* ── Delivery partner CTA ── */}
+        <section className="bg-muted/40 py-16">
+          <div className="container-page grid items-center gap-8 lg:grid-cols-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                Delivery partners
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
+                Become a Bookfleet Delivery Partner
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                Turn your bike, scooty, auto, pickup or mini truck into an earning opportunity
+                with Bookfleet. Flexible working, order opportunities, and digital onboarding.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/partner"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-opacity hover:opacity-90"
+                >
+                  Join as a Delivery Partner <ArrowRight className="size-4" />
+                </Link>
+                <a
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-muted"
+                >
+                  Download Partner App
+                </a>
               </div>
-            ))}
+            </div>
+            <div className="hidden gap-4 lg:grid lg:grid-cols-3">
+              {[
+                { icon: Clock, label: "Flexible Working" },
+                { icon: IndianRupee, label: "Earnings Tracking" },
+                { icon: Smartphone, label: "Digital Onboarding" },
+              ].map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center shadow-[var(--shadow-card)]"
+                >
+                  <div className="grid size-10 place-items-center rounded-xl bg-brand/10">
+                    <Icon className="size-5 text-brand" />
+                  </div>
+                  <p className="text-xs font-bold">{label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -458,23 +512,14 @@ function Index() {
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                 Mobile app
               </p>
-              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Book on the go</h2>
+              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Prefer the App?</h2>
               <p className="mt-3 max-w-md text-base opacity-65">
-                Instant quotes, live driver tracking, booking history and one-tap re-orders — all
-                in the Bookfleet app.
+                Get the complete Bookfleet experience with easier booking, live tracking and
+                order management on your phone.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <AppStoreLink />
                 <PlayStoreLink />
-              </div>
-              <div className="mt-6 flex flex-wrap gap-6 text-sm opacity-60">
-                <span className="flex items-center gap-1.5">
-                  <Star className="size-4 fill-brand text-brand" /> 4.8 on App Store
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Star className="size-4 fill-brand text-brand" /> 4.7 on Play Store
-                </span>
-                <span>5M+ downloads</span>
               </div>
             </div>
             <div className="hidden gap-3 lg:flex">
@@ -503,42 +548,21 @@ function Index() {
           </div>
         </section>
 
-        {/* ── Cities ── */}
-        <section className="border-t border-border py-16">
-          <div className="container-page">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
-                  Coverage
-                </p>
-                <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
-                  Available across India
-                </h2>
-              </div>
-              <Link to="/partner" className="text-sm font-semibold text-brand hover:underline">
-                Request your city →
-              </Link>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {CITIES.map((c) => (
-                <span
-                  key={c}
-                  className="cursor-default rounded-full border border-border bg-muted/50 px-4 py-2 text-sm font-medium transition-colors hover:border-brand/40 hover:bg-brand/5 hover:text-brand"
-                >
-                  {c}
-                </span>
-              ))}
-            </div>
-            <Link
-              to="/"
-              hash="book"
-              className="mt-10 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-ink-foreground shadow-lg shadow-brand/25 transition-opacity hover:opacity-90"
-            >
-              Book a vehicle now <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </section>
+        {/* ── Sticky mobile CTA spacer ── */}
+        <div className="h-16 md:hidden" />
       </main>
+
+      {/* Sticky bottom CTA — mobile only */}
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 px-4 py-3 backdrop-blur-md md:hidden">
+        <Link
+          to="/"
+          hash="book"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90"
+        >
+          Book a Delivery <ArrowRight className="size-4" />
+        </Link>
+      </div>
+
       <SiteFooter />
     </div>
   );

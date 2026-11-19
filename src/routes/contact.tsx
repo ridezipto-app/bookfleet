@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone, User } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone, User } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,16 +8,16 @@ import { SiteFooter } from "@/components/site-footer";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Bookfleet Support" },
+      { title: "Support | Bookfleet" },
       {
         name: "description",
         content:
-          "Reach Bookfleet customer support for delivery queries, business enquiries and driver partner help.",
+          "Reach Bookfleet support for delivery queries, business enquiries and delivery partner help. Email us at contact@bookfleet.in",
       },
-      { property: "og:title", content: "Contact Bookfleet Support" },
+      { property: "og:title", content: "Support | Bookfleet" },
       {
         property: "og:description",
-        content: "Support for customers, businesses and driver partners.",
+        content: "Support for customers, businesses and delivery partners.",
       },
     ],
   }),
@@ -35,19 +35,15 @@ function ContactPage() {
       <main>
         {/* ── Hero ── */}
         <section className="relative overflow-hidden rounded-b-3xl bg-ink text-ink-foreground">
-          <img
-            src="/assets/contact.png"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 size-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40" />
-
-          <div className="container-page relative pb-32 pt-52">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Contact us</p>
-            <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">Talk to us</h1>
+          <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink to-ink/80" />
+          <div className="container-page relative pb-24 pt-44">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Support</p>
+            <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">
+              How can we help?
+            </h1>
             <p className="mt-4 max-w-sm text-lg opacity-70">
-              Our support team is available every day, from 7 AM to 11 PM IST.
+              Our support team is here to help you with any queries about deliveries, payments,
+              or your account.
             </p>
           </div>
         </section>
@@ -58,32 +54,32 @@ function ContactPage() {
           <div>
             <h2 className="text-2xl font-extrabold">Get in touch</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Whether it's a delivery query, a business enquiry, or driver partner support — we're
-              here to help.
+              Whether it's a delivery query, a business enquiry, or delivery partner support —
+              we're here to help.
             </p>
 
             <ul className="mt-8 space-y-6">
               {[
                 {
-                  icon: Phone,
-                  label: "Phone",
-                  value: "1800-000-0000 (toll free)",
-                  link: "Call us anytime",
-                  href: "tel:18000000000",
-                },
-                {
                   icon: Mail,
                   label: "Email",
-                  value: "support@bookfleet.in",
-                  link: "We reply within one business day",
-                  href: "mailto:support@bookfleet.in",
+                  value: "contact@bookfleet.in",
+                  link: "Send us an email",
+                  href: "mailto:contact@bookfleet.in",
                 },
                 {
-                  icon: MapPin,
-                  label: "Office",
-                  value: "Koramangala, Bengaluru 560034",
-                  link: "View on map ↗",
-                  href: "https://maps.google.com/?q=Koramangala+Bengaluru",
+                  icon: Phone,
+                  label: "Phone",
+                  value: "Available on request",
+                  link: "Contact us for phone support",
+                  href: "mailto:contact@bookfleet.in",
+                },
+                {
+                  icon: MessageCircle,
+                  label: "Website",
+                  value: "bookfleet.in",
+                  link: "bookfleet.in",
+                  href: "https://bookfleet.in",
                 },
               ].map(({ icon: Icon, label, value, link, href }) => (
                 <li key={label} className="flex items-start gap-4">
@@ -105,6 +101,27 @@ function ContactPage() {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-10 rounded-2xl border border-border bg-muted/40 p-6">
+              <h3 className="font-bold">Quick links</h3>
+              <ul className="mt-4 space-y-2 text-sm">
+                {[
+                  { label: "Track your order", href: "/track" },
+                  { label: "Become a delivery partner", href: "/partner" },
+                  { label: "Business partnership", href: "/business" },
+                ].map((l) => (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      className="flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-muted"
+                    >
+                      <span className="font-medium">{l.label}</span>
+                      <ArrowRight className="size-3.5 text-brand" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Right — form */}
@@ -115,18 +132,17 @@ function ContactPage() {
               setEmail("");
               setMessage("");
               toast.success("Message sent", {
-                description: "We'll reply within one business day.",
+                description: "We'll reply to your query as soon as possible.",
               });
             }}
             className="h-fit rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-lift)]"
           >
             <h2 className="text-xl font-extrabold">Send a message</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              We'll get back to you within one business day.
+              We'll get back to you as soon as possible.
             </p>
 
             <div className="mt-6 space-y-3">
-              {/* Name */}
               <div className="flex items-center gap-3 rounded-xl border border-input px-4 py-3 transition-colors focus-within:border-ring">
                 <User className="size-4 shrink-0 text-muted-foreground" />
                 <input
@@ -138,7 +154,6 @@ function ContactPage() {
                 />
               </div>
 
-              {/* Email */}
               <div className="flex items-center gap-3 rounded-xl border border-input px-4 py-3 transition-colors focus-within:border-ring">
                 <Mail className="size-4 shrink-0 text-muted-foreground" />
                 <input
@@ -151,7 +166,6 @@ function ContactPage() {
                 />
               </div>
 
-              {/* Message */}
               <div className="flex gap-3 rounded-xl border border-input px-4 py-3 transition-colors focus-within:border-ring">
                 <MessageCircle className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <textarea
@@ -159,7 +173,7 @@ function ContactPage() {
                   rows={5}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="How can we help?"
+                  placeholder="How can we help you?"
                   className="w-full resize-none bg-transparent text-sm outline-none placeholder:text-muted-foreground"
                 />
               </div>
@@ -167,7 +181,7 @@ function ContactPage() {
 
             <button
               type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-ink-foreground transition-opacity hover:opacity-90"
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
             >
               Send message <ArrowRight className="size-4" />
             </button>
@@ -178,4 +192,3 @@ function ContactPage() {
     </div>
   );
 }
-

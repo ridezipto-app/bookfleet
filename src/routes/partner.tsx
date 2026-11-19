@@ -1,214 +1,234 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Headphones, IndianRupee, Layers, ShieldCheck, TrendingUp, Users, Wallet } from "lucide-react";
-import { toast } from "sonner";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, BarChart2, Clock, Headphones, IndianRupee, Smartphone, ShieldCheck, Truck } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { CITIES, VEHICLES } from "@/lib/porter-data";
-import truck from "@/assets/hero-truck.jpg";
+import heroTruck from "@/assets/hero-truck.jpg";
 
 export const Route = createFileRoute("/partner")({
   head: () => ({
     meta: [
-      { title: "Drive with Bookfleet — Attach Your Vehicle & Earn" },
+      { title: "Become a Bookfleet Delivery Partner" },
       {
         name: "description",
         content:
-          "Own a two wheeler, tempo or truck? Partner with Bookfleet, get daily orders in your city and receive weekly payouts.",
+          "Turn your bike, scooty, auto, pickup or mini truck into an earning opportunity with Bookfleet. Flexible working, order opportunities, digital onboarding.",
       },
-      { property: "og:title", content: "Drive with Bookfleet — Attach Your Vehicle & Earn" },
+      { property: "og:title", content: "Become a Bookfleet Delivery Partner" },
       {
         property: "og:description",
-        content: "Daily trips, weekly payouts, zero joining fee for driver partners.",
+        content: "Flexible earnings with your own vehicle. Join Bookfleet today.",
       },
     ],
   }),
   component: PartnerPage,
 });
 
-function PartnerPage() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [city, setCity] = useState(CITIES[0]!);
-  const [vehicle, setVehicle] = useState(VEHICLES[2]!.name);
+const BENEFITS = [
+  {
+    icon: Clock,
+    title: "Flexible Working",
+    copy: "Work on your own schedule. Accept orders when you want, skip when you don't.",
+  },
+  {
+    icon: Truck,
+    title: "Multiple Vehicle Categories",
+    copy: "Onboard with any vehicle — bike, scooty, auto, pickup or mini truck.",
+  },
+  {
+    icon: BarChart2,
+    title: "Order Opportunities",
+    copy: "Receive delivery requests from customers and businesses in your area.",
+  },
+  {
+    icon: IndianRupee,
+    title: "Earnings Tracking",
+    copy: "Track your daily and weekly earnings in real time from the partner app.",
+  },
+  {
+    icon: Smartphone,
+    title: "Digital Onboarding",
+    copy: "Complete your onboarding digitally. No paperwork, no office visits required.",
+  },
+  {
+    icon: Headphones,
+    title: "Delivery Support",
+    copy: "Our partner support team is available to help you with any issues during deliveries.",
+  },
+];
 
+function PartnerPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader overlay />
       <main>
-        {/* ── Hero — full-screen with drive.png behind navbar ── */}
-        <section className="relative overflow-hidden rounded-b-3xl text-ink-foreground">
-          {/* Background image */}
+        {/* ── Hero ── */}
+        <section className="relative min-h-[520px] overflow-hidden rounded-b-3xl text-ink-foreground">
           <img
-            src="/assets/drive.png"
-            alt=""
-            aria-hidden="true"
+            src={heroTruck}
+            alt="Delivery partner on the road"
             className="absolute inset-0 size-full object-cover object-center"
           />
-          {/* Dark overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/70 to-ink/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/30" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
 
-          {/* Decorative floating icons */}
-          <div className="absolute left-[28%] top-[22%] hidden md:block">
-            <div className="grid size-12 place-items-center rounded-full border border-brand/40 bg-brand/20 backdrop-blur-sm">
-              <IndianRupee className="size-5 text-brand" />
-            </div>
-          </div>
-          <div className="absolute left-[48%] top-[18%] hidden md:block">
-            <div className="grid size-11 place-items-center rounded-full border border-brand/40 bg-brand/20 backdrop-blur-sm">
-              <ShieldCheck className="size-4 text-brand" />
-            </div>
-          </div>
-          {/* Dashed arc between the two icons */}
-          <svg
-            className="absolute left-[28%] top-[18%] hidden md:block"
-            width="220"
-            height="60"
-            viewBox="0 0 220 60"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 50 Q110 0 200 40"
-              stroke="#3B82F6"
-              strokeWidth="1.5"
-              strokeDasharray="5 4"
-              strokeLinecap="round"
-              opacity="0.5"
-            />
-          </svg>
-
-          {/* Main content */}
-          <div className="container-page relative grid items-center gap-8 pb-12 pt-28 lg:grid-cols-[1fr_460px]">
+          <div className="container-page relative grid items-center gap-8 pb-12 pt-44 lg:grid-cols-[1fr_460px]">
             {/* Left — text */}
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">
-                Driver partners
+                Delivery Partners
               </p>
               <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">
-                Earn up to ₹45,000 a month with your vehicle
+                Become a Bookfleet Delivery Partner
               </h1>
               <p className="mt-4 max-w-md text-lg opacity-70">
-                Zero joining fee, daily order flow, and weekly payouts straight to your bank
-                account.
+                Turn your bike, scooty, auto, pickup or mini truck into an earning opportunity
+                with Bookfleet.
               </p>
 
-              {/* Stats */}
-              <div className="mt-8 flex flex-wrap gap-6">
+              <div className="mt-8 flex flex-wrap gap-4">
                 {[
-                  { icon: Users, val: "7.5 lakh+", label: "Partners onboarded" },
-                  { icon: Wallet, val: "Weekly", label: "Guaranteed payouts" },
-                  { icon: Headphones, val: "24x7", label: "Partner support" },
-                ].map(({ icon: Icon, val, label }) => (
-                  <div key={label} className="flex items-center gap-3">
-                    <div className="grid size-10 place-items-center rounded-full border border-brand/30 bg-brand/15 backdrop-blur-sm">
-                      <Icon className="size-4 text-brand" />
-                    </div>
-                    <div>
-                      <p className="text-lg font-extrabold text-brand">{val}</p>
-                      <p className="text-xs opacity-60">{label}</p>
-                    </div>
+                  { icon: Clock, label: "Flexible working hours" },
+                  { icon: IndianRupee, label: "Competitive earnings" },
+                  { icon: Headphones, label: "24x7 support" },
+                ].map(({ icon: Icon, label }) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-sm"
+                  >
+                    <Icon className="size-4 shrink-0 text-brand" />
+                    <p className="text-xs font-semibold text-white">{label}</p>
                   </div>
                 ))}
               </div>
+
+              <div className="mt-8 flex gap-3">
+                <Link
+                  to="/partner-onboarding"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+                >
+                  Join as a Delivery Partner <ArrowRight className="size-4" />
+                </Link>
+                <a
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                >
+                  Download Partner App
+                </a>
+              </div>
             </div>
 
-            {/* Right — form card */}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                toast.success("Application received", {
-                  description: `Thanks ${name}, our ${city} team will call you shortly.`,
-                });
-              }}
-              className="h-fit rounded-2xl bg-card p-7 text-foreground shadow-[0_8px_48px_-12px_rgba(0,0,0,0.35)]"
-            >
-              <h2 className="text-2xl font-extrabold">Attach your vehicle</h2>
-              <div className="mt-6 space-y-4">
-                <div>
-                  <Label>Full name</Label>
-                  <input
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-ring"
-                  />
-                </div>
-                <div>
-                  <Label>Mobile number</Label>
-                  <input
-                    required
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="10-digit mobile number"
-                    pattern="[0-9]{10}"
-                    className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-ring"
-                  />
-                </div>
-                <div>
-                  <Label>City</Label>
-                  <select
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-ring"
-                  >
-                    {CITIES.map((c) => (
-                      <option key={c}>{c}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <Label>Vehicle type</Label>
-                  <select
-                    value={vehicle}
-                    onChange={(e) => setVehicle(e.target.value)}
-                    className="mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-ring"
-                  >
-                    {VEHICLES.map((v) => (
-                      <option key={v.id}>{v.name}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <button className="mt-6 w-full rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-ink-foreground transition-opacity hover:opacity-90">
-                Apply now
-              </button>
-            </form>
+            {/* Right — CTA card */}
+            <div className="h-fit rounded-2xl bg-card p-7 text-foreground shadow-[0_8px_48px_-12px_rgba(0,0,0,0.35)]">
+              <h2 className="text-2xl font-extrabold">Ready to get started?</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Complete a quick 3-step online registration — personal details, vehicle
+                info and KYC documents. No office visit required.
+              </p>
+              <ul className="mt-5 space-y-3 text-sm">
+                {[
+                  "Fill in your personal details",
+                  "Add your vehicle type & registration number",
+                  "Upload Aadhaar, Driving Licence & profile photo",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-[10px] font-extrabold text-brand">
+                      {i + 1}
+                    </span>
+                    <span className="text-muted-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to="/partner-onboarding"
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              >
+                Start Registration <ArrowRight className="size-4" />
+              </Link>
+              <p className="mt-3 text-center text-[11px] text-muted-foreground">
+                Takes about 3 minutes · 100% online
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* ── Why partners stay ── */}
-        <section className="container-page grid items-center gap-10 py-16 md:grid-cols-2">
-          <img
-            src={truck}
-            alt="Mini truck loaded with boxes on a city street"
-            loading="lazy"
-            width={1600}
-            height={1104}
-            className="rounded-2xl object-cover"
-          />
-          <div>
-            <h2 className="text-3xl font-extrabold">Why partners stay with Bookfleet</h2>
-            <ul className="mt-6 space-y-4 text-sm">
+        {/* ── Benefits ── */}
+        <section className="container-page py-20">
+          <div className="text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+              Why join Bookfleet
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
+              Benefits of being a delivery partner
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {BENEFITS.map(({ icon: Icon, title, copy }) => (
+              <div
+                key={title}
+                className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+              >
+                <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
+                  <Icon className="size-5 text-brand" />
+                </div>
+                <div>
+                  <h3 className="font-bold">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── How it works ── */}
+        <section className="bg-muted/40 py-20">
+          <div className="container-page">
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
+                Getting started
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold">How to join</h2>
+            </div>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { icon: TrendingUp, title: "Steady demand", copy: "Thousands of orders across your city every single day." },
-                { icon: IndianRupee, title: "No commission surprises", copy: "Clear, predictable earnings on every completed trip." },
-                { icon: ShieldCheck, title: "Fuel & insurance benefits", copy: "Partner offers on fuel, servicing and insurance." },
-                { icon: Layers, title: "Grow your fleet", copy: "Attach multiple vehicles and manage them from one account." },
-              ].map(({ icon: Icon, title, copy }) => (
-                <li key={title} className="flex gap-4 rounded-xl border border-border bg-card p-4">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
-                    <Icon className="size-5 text-brand" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold">{title}</h3>
-                    <p className="mt-0.5 text-sm text-muted-foreground">{copy}</p>
-                  </div>
-                </li>
+                { num: "01", title: "Apply Online", copy: "Submit your application with your basic details and vehicle information." },
+                { num: "02", title: "Document Verification", copy: "Complete a simple digital KYC process. Your documents are verified securely." },
+                { num: "03", title: "Download Partner App", copy: "Install the Bookfleet Partner App to start receiving and managing delivery orders." },
+                { num: "04", title: "Start Earning", copy: "Go online, accept orders in your area, and start earning from day one." },
+              ].map((s) => (
+                <div key={s.num}>
+                  <span className="font-display text-5xl font-extrabold leading-none text-brand/15">
+                    {s.num}
+                  </span>
+                  <h3 className="mt-3 font-bold">{s.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
+                </div>
               ))}
-            </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ── CTA ── */}
+        <section className="bg-ink py-16 text-ink-foreground">
+          <div className="container-page flex flex-col items-center gap-6 text-center">
+            <ShieldCheck className="size-10 text-brand" />
+            <h2 className="text-3xl font-extrabold">Ready to start earning?</h2>
+            <p className="max-w-md opacity-65">
+              Join the Bookfleet delivery partner network today.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/partner-onboarding"
+                className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-opacity hover:opacity-90"
+              >
+                Join as a Delivery Partner <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href="#"
+                className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 px-8 py-3.5 text-sm font-semibold text-ink-foreground transition-colors hover:bg-ink-foreground/10"
+              >
+                Download Partner App
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -217,10 +237,3 @@ function PartnerPage() {
   );
 }
 
-function Label({ children }: { children: React.ReactNode }) {
-  return (
-    <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
-      {children}
-    </label>
-  );
-}

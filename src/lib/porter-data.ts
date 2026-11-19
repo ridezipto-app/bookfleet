@@ -6,85 +6,70 @@ export type Vehicle = {
   baseFare: number;
   perKm: number;
   minKm: number;
+  bestFor: string;
 };
 
 export const VEHICLES: Vehicle[] = [
   {
-    id: "scooty",
-    name: "Scooty",
-    capacity: "10 kg",
-    size: "30 x 30 x 30 cm",
-    baseFare: 25,
-    perKm: 7,
-    minKm: 2,
-  },
-  {
-    id: "2wheeler",
+    id: "bike",
     name: "Bike",
     capacity: "20 kg",
-    size: "40 x 40 x 40 cm",
-    baseFare: 30,
-    perKm: 9,
+    size: "40 × 40 × 40 cm",
+    baseFare: 35,
+    perKm: 10,
     minKm: 2,
+    bestFor: "Documents · Food · Parcels · Medicines",
   },
   {
-    id: "3wheeler",
-    name: "3 Wheeler",
-    capacity: "500 kg",
-    size: "5.5 x 4.5 x 4.5 ft",
-    baseFare: 130,
-    perKm: 14,
-    minKm: 3,
+    id: "scooty",
+    name: "Scooty",
+    capacity: "15 kg",
+    size: "35 × 35 × 35 cm",
+    baseFare: 30,
+    perKm: 8,
+    minKm: 2,
+    bestFor: "Small packages · Local deliveries",
   },
   {
-    id: "tataace",
-    name: "Tata Ace",
+    id: "auto",
+    name: "Auto",
+    capacity: "200 kg",
+    size: "4 × 3 × 3 ft",
+    baseFare: 80,
+    perKm: 12,
+    minKm: 2,
+    bestFor: "Grocery · Medium goods · Multiple packages",
+  },
+  {
+    id: "pickup",
+    name: "Pickup",
     capacity: "750 kg",
-    size: "7 x 4.5 x 4.5 ft",
+    size: "7 × 4.5 × 4.5 ft",
     baseFare: 180,
     perKm: 18,
     minKm: 3,
+    bestFor: "Furniture · Appliances · Business goods",
   },
   {
-    id: "pickup8ft",
-    name: "Pickup 8ft",
-    capacity: "1250 kg",
-    size: "8 x 5 x 5 ft",
-    baseFare: 320,
-    perKm: 24,
+    id: "minitruck",
+    name: "Mini Truck",
+    capacity: "2000 kg",
+    size: "10 × 6 × 6 ft",
+    baseFare: 350,
+    perKm: 28,
     minKm: 4,
-  },
-  {
-    id: "tata407",
-    name: "Tata 407",
-    capacity: "2500 kg",
-    size: "9 x 5.5 x 5.5 ft",
-    baseFare: 520,
-    perKm: 32,
-    minKm: 5,
+    bestFor: "Heavy goods · Bulk goods · Business deliveries",
   },
 ];
 
 export const CITIES = [
-  "Mumbai",
-  "Delhi NCR",
-  "Bengaluru",
-  "Hyderabad",
-  "Chennai",
-  "Pune",
-  "Ahmedabad",
-  "Kolkata",
-  "Jaipur",
-  "Surat",
-  "Lucknow",
-  "Coimbatore",
-  "Nagpur",
-  "Chandigarh",
-  "Indore",
-  "Kochi",
+  "Bhubaneswar",
+  "Cuttack",
+  "Rourkela",
+  "Puri",
+  "Sambalpur",
 ];
 
-/** Deterministic pseudo-distance so estimates stay stable for the same route. */
 export function estimateDistanceKm(pickup: string, drop: string) {
   const seed = `${pickup.trim().toLowerCase()}|${drop.trim().toLowerCase()}`;
   let hash = 0;
@@ -102,16 +87,15 @@ export type Booking = {
   id: string;
   pickup: string;
   drop: string;
-  city: string;
   vehicleId: string;
   vehicleName: string;
   distanceKm: number;
   fare: number;
   createdAt: string;
-  status: "Driver assigned" | "In transit" | "Delivered";
+  status: "Searching for Rider" | "Rider Assigned" | "Rider Arriving" | "Picked Up" | "On the Way" | "Delivered";
 };
 
-const KEY = "porter_bookings";
+const KEY = "bookfleet_bookings";
 
 export function loadBookings(): Booking[] {
   if (typeof window === "undefined") return [];
@@ -128,5 +112,5 @@ export function saveBooking(booking: Booking) {
 }
 
 export function newBookingId() {
-  return `PRT${Math.floor(100000 + Math.random() * 899999)}`;
+  return `BKF${Math.floor(100000 + Math.random() * 899999)}`;
 }

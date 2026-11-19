@@ -187,3 +187,27 @@
   max-width: 80rem;
   padding-inline: 1.25rem;
 }
+
+/* Professional micro-interactions */
+@layer base {
+  /* Smooth all transitions by default */
+  a, button {
+    transition-duration: 150ms;
+  }
+
+  /* Slightly improve paragraph readability */
+  p {
+    line-height: 1.65;
+  }
+}
+
+@layer utilities {
+  /* Card lift on hover - reusable */
+  .card-hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+}

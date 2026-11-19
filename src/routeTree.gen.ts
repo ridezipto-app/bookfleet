@@ -10,10 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as BusinessRouteImport } from './routes/business'
+import { Route as CancellationRefundRouteImport } from './routes/cancellation-refund'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DataDeletionPolicyRouteImport } from './routes/data-deletion-policy'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as PackersAndMoversRouteImport } from './routes/packers-and-movers'
 import { Route as PartnerRouteImport } from './routes/partner'
+import { Route as PartnerOnboardingRouteImport } from './routes/partner-onboarding'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ProhibitedItemsRouteImport } from './routes/prohibited-items'
+import { Route as RiderDataDeletionRouteImport } from './routes/rider-data-deletion'
+import { Route as RiderPrivacyPolicyRouteImport } from './routes/rider-privacy-policy'
+import { Route as RiderTermsRouteImport } from './routes/rider-terms'
+import { Route as RiderTermsConditionsRouteImport } from './routes/rider-terms-conditions'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as TrackRouteImport } from './routes/track'
 
 const IndexRoute = IndexRouteImport.update({
@@ -21,9 +35,39 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessRoute = BusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CancellationRefundRoute = CancellationRefundRouteImport.update({
+  id: '/cancellation-refund',
+  path: '/cancellation-refund',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataDeletionPolicyRoute = DataDeletionPolicyRouteImport.update({
+  id: '/data-deletion-policy',
+  path: '/data-deletion-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackersAndMoversRoute = PackersAndMoversRouteImport.update({
@@ -36,9 +80,49 @@ const PartnerRoute = PartnerRouteImport.update({
   path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartnerOnboardingRoute = PartnerOnboardingRouteImport.update({
+  id: '/partner-onboarding',
+  path: '/partner-onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProhibitedItemsRoute = ProhibitedItemsRouteImport.update({
+  id: '/prohibited-items',
+  path: '/prohibited-items',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiderDataDeletionRoute = RiderDataDeletionRouteImport.update({
+  id: '/rider-data-deletion',
+  path: '/rider-data-deletion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiderPrivacyPolicyRoute = RiderPrivacyPolicyRouteImport.update({
+  id: '/rider-privacy-policy',
+  path: '/rider-privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiderTermsRoute = RiderTermsRouteImport.update({
+  id: '/rider-terms',
+  path: '/rider-terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiderTermsConditionsRoute = RiderTermsConditionsRouteImport.update({
+  id: '/rider-terms-conditions',
+  path: '/rider-terms-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrackRoute = TrackRouteImport.update({
@@ -49,62 +133,160 @@ const TrackRoute = TrackRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/business': typeof BusinessRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
+  '/data-deletion-policy': typeof DataDeletionPolicyRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
+  '/partner-onboarding': typeof PartnerOnboardingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/prohibited-items': typeof ProhibitedItemsRoute
+  '/rider-data-deletion': typeof RiderDataDeletionRoute
+  '/rider-privacy-policy': typeof RiderPrivacyPolicyRoute
+  '/rider-terms': typeof RiderTermsRoute
+  '/rider-terms-conditions': typeof RiderTermsConditionsRoute
   '/services': typeof ServicesRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/track': typeof TrackRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/business': typeof BusinessRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
+  '/data-deletion-policy': typeof DataDeletionPolicyRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
+  '/partner-onboarding': typeof PartnerOnboardingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/prohibited-items': typeof ProhibitedItemsRoute
+  '/rider-data-deletion': typeof RiderDataDeletionRoute
+  '/rider-privacy-policy': typeof RiderPrivacyPolicyRoute
+  '/rider-terms': typeof RiderTermsRoute
+  '/rider-terms-conditions': typeof RiderTermsConditionsRoute
   '/services': typeof ServicesRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/track': typeof TrackRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/book': typeof BookRoute
+  '/business': typeof BusinessRoute
+  '/cancellation-refund': typeof CancellationRefundRoute
   '/contact': typeof ContactRoute
+  '/data-deletion-policy': typeof DataDeletionPolicyRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
+  '/partner-onboarding': typeof PartnerOnboardingRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/prohibited-items': typeof ProhibitedItemsRoute
+  '/rider-data-deletion': typeof RiderDataDeletionRoute
+  '/rider-privacy-policy': typeof RiderPrivacyPolicyRoute
+  '/rider-terms': typeof RiderTermsRoute
+  '/rider-terms-conditions': typeof RiderTermsConditionsRoute
   '/services': typeof ServicesRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/track': typeof TrackRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/book'
+    | '/business'
+    | '/cancellation-refund'
     | '/contact'
+    | '/data-deletion-policy'
+    | '/delete-account'
     | '/packers-and-movers'
     | '/partner'
+    | '/partner-onboarding'
+    | '/privacy-policy'
+    | '/prohibited-items'
+    | '/rider-data-deletion'
+    | '/rider-privacy-policy'
+    | '/rider-terms'
+    | '/rider-terms-conditions'
     | '/services'
+    | '/terms-and-conditions'
     | '/track'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/book'
+    | '/business'
+    | '/cancellation-refund'
     | '/contact'
+    | '/data-deletion-policy'
+    | '/delete-account'
     | '/packers-and-movers'
     | '/partner'
+    | '/partner-onboarding'
+    | '/privacy-policy'
+    | '/prohibited-items'
+    | '/rider-data-deletion'
+    | '/rider-privacy-policy'
+    | '/rider-terms'
+    | '/rider-terms-conditions'
     | '/services'
+    | '/terms-and-conditions'
     | '/track'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/book'
+    | '/business'
+    | '/cancellation-refund'
     | '/contact'
+    | '/data-deletion-policy'
+    | '/delete-account'
     | '/packers-and-movers'
     | '/partner'
+    | '/partner-onboarding'
+    | '/privacy-policy'
+    | '/prohibited-items'
+    | '/rider-data-deletion'
+    | '/rider-privacy-policy'
+    | '/rider-terms'
+    | '/rider-terms-conditions'
     | '/services'
+    | '/terms-and-conditions'
     | '/track'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BookRoute: typeof BookRoute
+  BusinessRoute: typeof BusinessRoute
+  CancellationRefundRoute: typeof CancellationRefundRoute
   ContactRoute: typeof ContactRoute
+  DataDeletionPolicyRoute: typeof DataDeletionPolicyRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   PackersAndMoversRoute: typeof PackersAndMoversRoute
   PartnerRoute: typeof PartnerRoute
+  PartnerOnboardingRoute: typeof PartnerOnboardingRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ProhibitedItemsRoute: typeof ProhibitedItemsRoute
+  RiderDataDeletionRoute: typeof RiderDataDeletionRoute
+  RiderPrivacyPolicyRoute: typeof RiderPrivacyPolicyRoute
+  RiderTermsRoute: typeof RiderTermsRoute
+  RiderTermsConditionsRoute: typeof RiderTermsConditionsRoute
   ServicesRoute: typeof ServicesRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   TrackRoute: typeof TrackRoute
 }
 
@@ -117,11 +299,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business': {
+      id: '/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof BusinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cancellation-refund': {
+      id: '/cancellation-refund'
+      path: '/cancellation-refund'
+      fullPath: '/cancellation-refund'
+      preLoaderRoute: typeof CancellationRefundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-deletion-policy': {
+      id: '/data-deletion-policy'
+      path: '/data-deletion-policy'
+      fullPath: '/data-deletion-policy'
+      preLoaderRoute: typeof DataDeletionPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packers-and-movers': {
@@ -138,11 +362,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/partner-onboarding': {
+      id: '/partner-onboarding'
+      path: '/partner-onboarding'
+      fullPath: '/partner-onboarding'
+      preLoaderRoute: typeof PartnerOnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prohibited-items': {
+      id: '/prohibited-items'
+      path: '/prohibited-items'
+      fullPath: '/prohibited-items'
+      preLoaderRoute: typeof ProhibitedItemsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rider-data-deletion': {
+      id: '/rider-data-deletion'
+      path: '/rider-data-deletion'
+      fullPath: '/rider-data-deletion'
+      preLoaderRoute: typeof RiderDataDeletionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rider-privacy-policy': {
+      id: '/rider-privacy-policy'
+      path: '/rider-privacy-policy'
+      fullPath: '/rider-privacy-policy'
+      preLoaderRoute: typeof RiderPrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rider-terms': {
+      id: '/rider-terms'
+      path: '/rider-terms'
+      fullPath: '/rider-terms'
+      preLoaderRoute: typeof RiderTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rider-terms-conditions': {
+      id: '/rider-terms-conditions'
+      path: '/rider-terms-conditions'
+      fullPath: '/rider-terms-conditions'
+      preLoaderRoute: typeof RiderTermsConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/track': {
@@ -157,10 +437,24 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BookRoute: BookRoute,
+  BusinessRoute: BusinessRoute,
+  CancellationRefundRoute: CancellationRefundRoute,
   ContactRoute: ContactRoute,
+  DataDeletionPolicyRoute: DataDeletionPolicyRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   PackersAndMoversRoute: PackersAndMoversRoute,
   PartnerRoute: PartnerRoute,
+  PartnerOnboardingRoute: PartnerOnboardingRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ProhibitedItemsRoute: ProhibitedItemsRoute,
+  RiderDataDeletionRoute: RiderDataDeletionRoute,
+  RiderPrivacyPolicyRoute: RiderPrivacyPolicyRoute,
+  RiderTermsRoute: RiderTermsRoute,
+  RiderTermsConditionsRoute: RiderTermsConditionsRoute,
   ServicesRoute: ServicesRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
   TrackRoute: TrackRoute,
 }
 export const routeTree = rootRouteImport
