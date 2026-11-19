@@ -127,10 +127,10 @@ const WHY_FEATURES = [
 function Index() {
   return (
     <div className="min-h-screen">
-      <SiteHeader />
+      <SiteHeader overlay />
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-[#f4f4f2] pb-16 pt-32 md:pt-40">
+        <section className="relative overflow-hidden bg-[#f4f4f2] pb-16 pt-36 md:pt-44">
           {/* Dot grid background */}
           <div
             className="pointer-events-none absolute inset-0"
