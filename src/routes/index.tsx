@@ -131,7 +131,7 @@ function Index() {
       <SiteHeader overlay />
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-[#f4f4f2] pb-16 pt-36 md:pt-44">
+        <section className="relative overflow-hidden bg-[#f4f4f2] pb-0 pt-36 md:pt-44">
           {/* Dot grid background */}
           <div
             className="pointer-events-none absolute inset-0"
@@ -245,6 +245,9 @@ function Index() {
               ))}
             </div>
           </div>
+
+          {/* Fade hero into Lottie section */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
         </section>
 
         {/* ── Lottie Animation ── */}
