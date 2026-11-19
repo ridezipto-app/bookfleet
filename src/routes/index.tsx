@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
   ArrowRight,
@@ -26,6 +26,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
+import { useAuth } from "@/lib/auth-context";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -127,6 +128,14 @@ const WHY_FEATURES = [
 ];
 
 function Index() {
+  const { user } = useAuth();
+  const navigate = useNavigate({ from: "/" });
+
+  const handleBook = () => {
+    if (user) navigate({ to: "/book" });
+    else navigate({ to: "/login", search: { redirect: "/book" } });
+  };
+
   return (
     <div className="min-h-screen">
       <SiteHeader overlay />
@@ -215,15 +224,15 @@ function Index() {
 
             {/* CTAs */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link
-                to="/book"
+              <button
+                onClick={handleBook}
                 className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
               >
                 Book a Delivery
                 <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowRight className="size-4 text-white" />
                 </span>
-              </Link>
+              </button>
               <Link
                 to="/partner-onboarding"
                 className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
@@ -645,13 +654,12 @@ function Index() {
 
       {/* Sticky bottom CTA — mobile only */}
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 px-4 py-3 backdrop-blur-md md:hidden">
-        <Link
-          to="/"
-          hash="book"
+        <button
+          onClick={handleBook}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90"
         >
           Book a Delivery <ArrowRight className="size-4" />
-        </Link>
+        </button>
       </div>
 
       <SiteFooter />

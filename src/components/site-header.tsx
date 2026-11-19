@@ -1,5 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, useScroll } from "motion/react";
+import { useAuth } from "@/lib/auth-context";
 import {
   ArrowRight,
   Box,
@@ -61,6 +62,14 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
   const { scrollYProgress } = useScroll();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleBookNow = () => {
+    if (user) { navigate({ to: "/book" }); }
+    else { navigate({ to: "/login", search: { redirect: "/book" } }); }
+    setOpen(false);
+  };
 
   return (
     <>
@@ -117,15 +126,15 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
 
               {/* CTA + mobile toggle */}
               <div className="flex shrink-0 items-center gap-2">
-                <Link
-                  to="/book"
+                <button
+                  onClick={handleBookNow}
                   className="group hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
                 >
                   Book now
                   <span className="grid size-7 place-items-center rounded-full bg-white transition-transform duration-200 group-hover:translate-x-1">
                     <ArrowRight className="size-3.5 text-brand" />
                   </span>
-                </Link>
+                </button>
 
                 <button
                   className="grid size-12 place-items-center rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.10)] transition-all hover:shadow-[0_4px_16px_rgba(0,0,0,0.14)] active:scale-95 md:hidden"
@@ -201,16 +210,15 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
 
         {/* Drawer footer — Book now CTA */}
         <div className="border-t border-border px-6 py-5">
-          <Link
-            to="/book"
-            onClick={() => setOpen(false)}
+          <button
+            onClick={handleBookNow}
             className="flex w-full items-center justify-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-3 text-sm font-bold text-background transition-opacity hover:opacity-85"
           >
             Book a Delivery
             <span className="grid size-8 place-items-center rounded-full bg-brand">
               <ArrowRight className="size-4 text-white" />
             </span>
-          </Link>
+          </button>
         </div>
       </div>
     </>
