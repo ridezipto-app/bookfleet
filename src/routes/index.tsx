@@ -216,18 +216,19 @@ function Index() {
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <Link
                 to="/book"
-                className="inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
               >
                 Book a Delivery
-                <span className="grid size-8 place-items-center rounded-full bg-brand">
+                <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
                   <ArrowRight className="size-4 text-white" />
                 </span>
               </Link>
               <Link
                 to="/partner-onboarding"
-                className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
+                className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
               >
                 <Play className="size-3.5 fill-current" /> Become a Partner
+                <ArrowRight className="size-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
               </Link>
             </div>
 

@@ -119,10 +119,10 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
               <div className="flex shrink-0 items-center gap-2">
                 <Link
                   to="/book"
-                  className="hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
+                  className="group hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
                 >
                   Book now
-                  <span className="grid size-7 place-items-center rounded-full bg-white">
+                  <span className="grid size-7 place-items-center rounded-full bg-white transition-transform duration-200 group-hover:translate-x-1">
                     <ArrowRight className="size-3.5 text-brand" />
                   </span>
                 </Link>
