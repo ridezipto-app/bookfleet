@@ -86,11 +86,11 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
               </Link>
 
               <button
-                className="grid size-9 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:hidden"
+                className="grid size-12 place-items-center rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.10)] transition-all hover:shadow-[0_4px_16px_rgba(0,0,0,0.14)] active:scale-95 md:hidden"
                 onClick={() => setOpen((v) => !v)}
                 aria-label="Toggle menu"
               >
-                {open ? <X className="size-4" /> : <Menu className="size-4" />}
+                {open ? <X className="size-5 text-foreground" /> : <Menu className="size-5 text-foreground" />}
               </button>
             </div>
           </header>
