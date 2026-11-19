@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { PageSkeleton } from "@/components/skeleton";
 
 function NotFoundComponent() {
   return (
@@ -111,6 +112,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
+  pendingComponent: PageSkeleton,
+  pendingMs: 300,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
