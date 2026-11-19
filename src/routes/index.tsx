@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { InteractiveHoverContent } from "@/components/ui/interactive-hover-button";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
   ArrowRight,
@@ -215,23 +214,20 @@ function Index() {
 
             {/* CTAs */}
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <Link to="/book" className="shadow-lg">
-                <InteractiveHoverContent
-                  className="bg-foreground text-sm font-bold"
-                  dotColor="bg-brand"
-                  textColor="text-background"
-                >
-                  Book a Delivery
-                </InteractiveHoverContent>
+              <Link
+                to="/book"
+                className="inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
+              >
+                Book a Delivery
+                <span className="grid size-8 place-items-center rounded-full bg-brand">
+                  <ArrowRight className="size-4 text-white" />
+                </span>
               </Link>
-              <Link to="/partner-onboarding" className="shadow-sm">
-                <InteractiveHoverContent
-                  className="border border-black/15 bg-white text-sm font-bold text-foreground"
-                  dotColor="bg-foreground"
-                  textColor="text-foreground"
-                >
-                  Become a Partner
-                </InteractiveHoverContent>
+              <Link
+                to="/partner-onboarding"
+                className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
+              >
+                <Play className="size-3.5 fill-current" /> Become a Partner
               </Link>
             </div>
 

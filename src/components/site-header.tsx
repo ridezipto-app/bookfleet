@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useScroll } from "motion/react";
-import { InteractiveHoverContent } from "@/components/ui/interactive-hover-button";
 import {
   ArrowRight,
   Box,
@@ -118,14 +117,14 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
 
               {/* CTA + mobile toggle */}
               <div className="flex shrink-0 items-center gap-2">
-                <Link to="/book" className="hidden sm:block">
-                  <InteractiveHoverContent
-                    className="bg-brand text-sm font-bold text-white"
-                    dotColor="bg-white"
-                    textColor="text-white"
-                  >
-                    Book now
-                  </InteractiveHoverContent>
+                <Link
+                  to="/book"
+                  className="hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
+                >
+                  Book now
+                  <span className="grid size-7 place-items-center rounded-full bg-white">
+                    <ArrowRight className="size-3.5 text-brand" />
+                  </span>
                 </Link>
 
                 <button
@@ -202,14 +201,15 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
 
         {/* Drawer footer — Book now CTA */}
         <div className="border-t border-border px-6 py-5">
-          <Link to="/book" onClick={() => setOpen(false)} className="block w-full">
-            <InteractiveHoverContent
-              className="w-full bg-foreground text-sm font-bold"
-              dotColor="bg-brand"
-              textColor="text-background"
-            >
-              Book a Delivery
-            </InteractiveHoverContent>
+          <Link
+            to="/book"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-3 text-sm font-bold text-background transition-opacity hover:opacity-85"
+          >
+            Book a Delivery
+            <span className="grid size-8 place-items-center rounded-full bg-brand">
+              <ArrowRight className="size-4 text-white" />
+            </span>
           </Link>
         </div>
       </div>
