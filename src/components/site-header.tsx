@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 import {
   ArrowRight,
   Box,
@@ -62,6 +63,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
 
   return (
     <>
+      <ScrollProgress />
       <div className={overlay ? "fixed top-0 left-0 right-0 z-50 w-full" : "sticky top-0 z-50"}>
         {/* Announcement bar */}
         {!announcementDismissed && (
