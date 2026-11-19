@@ -25,6 +25,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
+import AnimatedContent from "@/components/animated-content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -275,6 +276,7 @@ function Index() {
 
         {/* ── Services ── */}
         <section className="container-page py-20">
+          <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
@@ -288,7 +290,8 @@ function Index() {
               View all services →
             </Link>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          </AnimatedContent>
+          <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.07} threshold={0.1} className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((s) => {
               const Icon = s.icon;
               return (
@@ -308,7 +311,7 @@ function Index() {
                 </Link>
               );
             })}
-          </div>
+          </AnimatedContent>
         </section>
 
         {/* ── How it works ── */}
@@ -325,13 +328,15 @@ function Index() {
           {/* How it works */}
           <section className="relative py-20">
             <div className="container-page">
+              <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
               <div className="text-center">
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                   Simple process
                 </p>
                 <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">How it works</h2>
               </div>
-              <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+              </AnimatedContent>
+              <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.1} threshold={0.1} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
                 {[
                   {
                     step: "01",
@@ -377,7 +382,7 @@ function Index() {
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
                   </div>
                 ))}
-              </div>
+              </AnimatedContent>
             </div>
           </section>
 
@@ -387,6 +392,7 @@ function Index() {
           {/* Fleet */}
           <section className="relative py-20">
             <div className="container-page">
+              <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">Fleet</p>
@@ -396,7 +402,8 @@ function Index() {
                   View fare table →
                 </Link>
               </div>
-              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              </AnimatedContent>
+              <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.07} threshold={0.1} className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {VEHICLES.map((v) => (
                   <Link
                     key={v.id}
@@ -434,7 +441,7 @@ function Index() {
                     </div>
                   </Link>
                 ))}
-              </div>
+              </AnimatedContent>
               <p className="mt-4 text-center text-[11px] text-muted-foreground">
                 * Base fares are reference prices. Final fare depends on distance. Prices subject to change without prior notice.
               </p>
@@ -445,6 +452,7 @@ function Index() {
         {/* ── Why Bookfleet ── */}
         <section className="bg-ink py-20 text-ink-foreground">
           <div className="container-page">
+            <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
             <div className="text-center">
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                 Why Bookfleet
@@ -453,7 +461,8 @@ function Index() {
                 Why Choose Bookfleet?
               </h2>
             </div>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            </AnimatedContent>
+            <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.08} threshold={0.1} className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {WHY_FEATURES.map(({ icon: Icon, title, copy }) => (
                 <div
                   key={title}
@@ -468,12 +477,13 @@ function Index() {
                   </div>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ── Business section ── */}
         <section className="container-page py-20">
+          <AnimatedContent distance={50} duration={0.8} threshold={0.1}>
           <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)]">
             <div className="grid lg:grid-cols-2">
               <div className="p-10 lg:p-14">
@@ -530,11 +540,13 @@ function Index() {
               </div>
             </div>
           </div>
+          </AnimatedContent>
         </section>
 
         {/* ── Delivery partner CTA ── */}
         <section className="bg-muted/40 py-16">
           <div className="container-page grid items-center gap-8 lg:grid-cols-2">
+            <AnimatedContent distance={50} duration={0.8} direction="horizontal" threshold={0.15}>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                 Delivery partners
@@ -561,7 +573,8 @@ function Index() {
                 </a>
               </div>
             </div>
-            <div className="hidden gap-4 lg:grid lg:grid-cols-3">
+            </AnimatedContent>
+            <AnimatedContent distance={50} duration={0.8} direction="horizontal" reverse threshold={0.15} className="hidden gap-4 lg:grid lg:grid-cols-3">
               {[
                 { icon: Clock, label: "Flexible Working" },
                 { icon: IndianRupee, label: "Earnings Tracking" },
@@ -577,13 +590,14 @@ function Index() {
                   <p className="text-xs font-bold">{label}</p>
                 </div>
               ))}
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
         {/* ── App download ── */}
         <section className="bg-ink text-ink-foreground">
           <div className="container-page grid items-center gap-10 py-20 lg:grid-cols-[1fr_auto]">
+            <AnimatedContent distance={50} duration={0.8} threshold={0.15}>
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
                 Mobile app
@@ -598,7 +612,8 @@ function Index() {
                 <PlayStoreLink />
               </div>
             </div>
-            <div className="hidden gap-3 lg:flex">
+            </AnimatedContent>
+            <AnimatedContent distance={50} duration={0.8} direction="horizontal" reverse threshold={0.15} className="hidden gap-3 lg:flex">
               <div className="flex h-64 w-32 flex-col overflow-hidden rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 shadow-2xl">
                 <div className="h-1.5 w-full bg-brand/50" />
                 <div className="flex-1 space-y-2 p-3">
@@ -620,7 +635,7 @@ function Index() {
                   <div className="h-6 rounded-lg bg-ink-foreground/10" />
                 </div>
               </div>
-            </div>
+            </AnimatedContent>
           </div>
         </section>
 
