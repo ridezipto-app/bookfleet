@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
+import { motion, useScroll } from "motion/react";
 import {
   ArrowRight,
   Box,
@@ -60,10 +60,10 @@ interface SiteHeaderProps {
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
+  const { scrollYProgress } = useScroll();
 
   return (
     <>
-      <ScrollProgress />
       <div className={overlay ? "fixed top-0 left-0 right-0 z-50 w-full" : "sticky top-0 z-50"}>
         {/* Announcement bar */}
         {!announcementDismissed && (
@@ -90,7 +90,12 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
         {/* Floating pill navbar */}
         <div className="px-4 py-3">
           <div className="mx-auto max-w-[80rem]">
-            <header className="flex items-center justify-between gap-6 rounded-2xl border border-white/30 bg-white/80 px-6 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md">
+            <header className="relative flex items-center justify-between gap-6 overflow-hidden rounded-2xl border border-white/30 bg-white/80 px-6 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md">
+              {/* Scroll progress bar along the bottom of the pill */}
+              <motion.div
+                className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-gradient-to-r from-blue-300 via-blue-500 to-blue-700"
+                style={{ scaleX: scrollYProgress }}
+              />
               {/* Logo */}
               <Link to="/" className="flex shrink-0 items-center">
                 <BookfleetLogo className="h-8 w-auto" />
