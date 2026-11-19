@@ -147,33 +147,22 @@ export function SiteFooter() {
           </ul>
         </div>
 
-        {/* Support */}
+        {/* Reach us */}
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-widest opacity-50">Support</h3>
-          <ul className="mt-4 space-y-3 text-sm">
-            {[
-              { to: "/track" as const, label: "Track Order" },
-              { to: "/contact" as const, label: "Help & FAQs" },
-              { to: "/terms-and-conditions" as const, label: "Terms & Conditions" },
-              { to: "/contact" as const, label: "Privacy Policy" },
-              { to: "/contact" as const, label: "Refund Policy" },
-            ].map((item) => (
-              <li key={item.label}>
-                <Link to={item.to} className="opacity-65 transition-opacity hover:opacity-100">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 space-y-1.5">
-            <h3 className="text-xs font-bold uppercase tracking-widest opacity-50">Reach us</h3>
+          <h3 className="text-xs font-bold uppercase tracking-widest opacity-50">Reach us</h3>
+          <div className="mt-4 space-y-1.5">
             <a
               href="mailto:support@bookfleet.in"
               className="block text-sm opacity-65 transition-opacity hover:text-brand hover:opacity-100"
             >
               support@bookfleet.in
             </a>
-            <p className="text-sm opacity-65">1800-000-0000 (toll free)</p>
+            <a
+              href="tel:+919090029996"
+              className="block text-sm opacity-65 transition-opacity hover:text-brand hover:opacity-100"
+            >
+              +91 9090029996
+            </a>
           </div>
         </div>
 
