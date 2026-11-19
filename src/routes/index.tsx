@@ -249,12 +249,12 @@ function Index() {
 
         {/* ── Lottie Animation ── */}
         <section className="bg-[#f4f4f2] pb-4">
-          <div className="container-page flex justify-center">
+          <div className="container-page">
             <DotLottieReact
               src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
               loop
               autoplay
-              className="w-full max-w-6xl"
+              style={{ width: "100%", height: "360px" }}
             />
           </div>
         </section>
