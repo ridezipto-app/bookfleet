@@ -253,7 +253,7 @@ function Index() {
         {/* ── Lottie Animation ── */}
         <section className="relative bg-white" style={{ overflow: "hidden" }}>
           <DotLottieReact
-            src="https://lottie.host/a23ded1c-2298-4ae1-8de5-e3873a1bdf06/4yzmfD6tNz.lottie"
+            src="https://lottie.host/a9f80913-b831-4f87-9ec6-9efcf79b1cec/pKv2iB1gRa.lottie"
             loop
             autoplay
             className="block w-screen"
