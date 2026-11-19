@@ -248,23 +248,23 @@ function Index() {
         </section>
 
         {/* ── Lottie Animation ── */}
-        <section className="relative overflow-hidden bg-[#f4f4f2]">
+        <section className="relative bg-[#f4f4f2]" style={{ overflow: "hidden" }}>
           <DotLottieReact
             src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
             loop
             autoplay
-            style={{ width: "100vw", height: "600px", display: "block" }}
+            style={{ width: "100%", height: "600px", display: "block" }}
           />
           {/* Gradient overlays from all four sides */}
           <div className="pointer-events-none absolute inset-0">
             {/* Top */}
-            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#f4f4f2] to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#f4f4f2] to-transparent" />
             {/* Bottom */}
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#f4f4f2] to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#f4f4f2] to-transparent" />
             {/* Left */}
-            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#f4f4f2] to-transparent" />
+            <div className="absolute inset-y-0 left-0 w-56 bg-gradient-to-r from-[#f4f4f2] via-[#f4f4f2]/60 to-transparent" />
             {/* Right */}
-            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#f4f4f2] to-transparent" />
+            <div className="absolute inset-y-0 right-0 w-56 bg-gradient-to-l from-[#f4f4f2] via-[#f4f4f2]/60 to-transparent" />
           </div>
         </section>
 
