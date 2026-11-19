@@ -248,7 +248,7 @@ function Index() {
         </section>
 
         {/* ── Lottie Animation ── */}
-        <section className="relative bg-[#f4f4f2]" style={{ overflow: "hidden" }}>
+        <section className="relative bg-white" style={{ overflow: "hidden" }}>
           <DotLottieReact
             src="https://lottie.host/a23ded1c-2298-4ae1-8de5-e3873a1bdf06/4yzmfD6tNz.lottie"
             loop
@@ -258,17 +258,17 @@ function Index() {
           {/* Gradient overlays from all four sides */}
           <div className="pointer-events-none absolute inset-0">
             {/* Top */}
-            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#f4f4f2] to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white to-transparent" />
             {/* Bottom */}
-            <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#f4f4f2] via-[#f4f4f2]/80 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-white via-white/80 to-transparent" />
             {/* Left */}
-            <div className="absolute inset-y-0 left-0 w-56 bg-gradient-to-r from-[#f4f4f2] via-[#f4f4f2]/60 to-transparent" />
+            <div className="absolute inset-y-0 left-0 w-72 bg-gradient-to-r from-white via-white/70 to-transparent" />
             {/* Right */}
-            <div className="absolute inset-y-0 right-0 w-56 bg-gradient-to-l from-[#f4f4f2] via-[#f4f4f2]/60 to-transparent" />
+            <div className="absolute inset-y-0 right-0 w-72 bg-gradient-to-l from-white via-white/70 to-transparent" />
             {/* Watermark cover — bottom-left corner */}
-            <div className="absolute bottom-0 left-0 h-16 w-48 bg-[#f4f4f2]" />
+            <div className="absolute bottom-0 left-0 h-16 w-48 bg-white" />
             {/* Watermark cover — bottom-right corner */}
-            <div className="absolute bottom-0 right-0 h-16 w-48 bg-[#f4f4f2]" />
+            <div className="absolute bottom-0 right-0 h-16 w-48 bg-white" />
           </div>
         </section>
 
