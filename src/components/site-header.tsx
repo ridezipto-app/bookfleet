@@ -1,13 +1,56 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Menu, Truck, X } from "lucide-react";
+import {
+  ArrowRight,
+  Box,
+  Building2,
+  HeadphonesIcon,
+  MapPin,
+  Menu,
+  Navigation2,
+  PackageOpen,
+  Truck,
+  UserCheck,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 
-const links = [
-  { to: "/services", label: "Services" },
-  { to: "/packers-and-movers", label: "Packers & Movers" },
-  { to: "/track", label: "Track Order" },
-  { to: "/partner", label: "Drive with us" },
-  { to: "/contact", label: "Contact" },
+const NAV_LINKS = [
+  {
+    to: "/services",
+    label: "Services",
+    sub: "Delivery solutions for every need",
+    icon: Box,
+  },
+  {
+    to: "/packers-and-movers",
+    label: "Packers & Movers",
+    sub: "Home and office relocation",
+    icon: PackageOpen,
+  },
+  {
+    to: "/track",
+    label: "Track Order",
+    sub: "Live delivery tracking",
+    icon: Navigation2,
+  },
+  {
+    to: "/partner",
+    label: "Drive with us",
+    sub: "Become a delivery partner",
+    icon: UserCheck,
+  },
+  {
+    to: "/business",
+    label: "Business",
+    sub: "Logistics for your company",
+    icon: Building2,
+  },
+  {
+    to: "/contact",
+    label: "Contact",
+    sub: "Get in touch with us",
+    icon: HeadphonesIcon,
+  },
 ] as const;
 
 interface SiteHeaderProps {
@@ -19,109 +62,161 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
 
   return (
-    <div className={overlay ? "fixed top-0 left-0 right-0 z-50 w-full" : "sticky top-0 z-50"}>
-      {/* Announcement bar — brand blue */}
-      {!announcementDismissed && (
-        <div className="relative bg-brand py-2 text-center text-xs text-white">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <MapPin className="size-3.5" />
-            <span>
-              <span className="font-bold">New:</span> Bookfleet now live Pan India —{" "}
-              <Link
-                to="/services"
-                className="font-bold underline-offset-2 hover:underline"
-              >
-                Explore →
-              </Link>
-            </span>
-          </span>
-          <button
-            onClick={() => setAnnouncementDismissed(true)}
-            aria-label="Dismiss"
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-0.5 text-white/60 transition-colors hover:text-white"
-          >
-            <X className="size-3.5" />
-          </button>
-        </div>
-      )}
-
-      {/* Floating pill navbar */}
-      <div className="px-4 py-3">
-        <div className="mx-auto max-w-[80rem]">
-          <header className="flex items-center justify-between gap-6 rounded-2xl border border-white/30 bg-white/80 px-6 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md">
-            {/* Logo */}
-            <Link to="/" className="flex shrink-0 items-center gap-2.5">
-              <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
-                <Truck className="size-5 text-white" />
-              </span>
-              <span className="font-display text-[1.1rem] font-extrabold tracking-tight text-foreground">
-                Bookfleet
-              </span>
-            </Link>
-
-            {/* Desktop nav */}
-            <nav className="hidden flex-1 items-center justify-center gap-7 md:flex">
-              {links.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  className="text-sm font-semibold text-foreground/70 transition-colors hover:text-foreground"
-                  activeProps={{ className: "!text-foreground" }}
-                >
-                  {l.label}
+    <>
+      <div className={overlay ? "fixed top-0 left-0 right-0 z-50 w-full" : "sticky top-0 z-50"}>
+        {/* Announcement bar */}
+        {!announcementDismissed && (
+          <div className="relative bg-brand py-2 text-center text-xs text-white">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <MapPin className="size-3.5" />
+              <span>
+                <span className="font-bold">New:</span> Bookfleet now live Pan India —{" "}
+                <Link to="/services" className="font-bold underline-offset-2 hover:underline">
+                  Explore →
                 </Link>
-              ))}
-            </nav>
+              </span>
+            </span>
+            <button
+              onClick={() => setAnnouncementDismissed(true)}
+              aria-label="Dismiss"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-0.5 text-white/60 transition-colors hover:text-white"
+            >
+              <X className="size-3.5" />
+            </button>
+          </div>
+        )}
 
-            {/* CTA + mobile toggle */}
-            <div className="flex shrink-0 items-center gap-2">
-              <Link
-                to="/book"
-                className="hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
-              >
-                Book now
-                <span className="grid size-7 place-items-center rounded-full bg-white">
-                  <ArrowRight className="size-3.5 text-brand" />
+        {/* Floating pill navbar */}
+        <div className="px-4 py-3">
+          <div className="mx-auto max-w-[80rem]">
+            <header className="flex items-center justify-between gap-6 rounded-2xl border border-white/30 bg-white/80 px-6 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md">
+              {/* Logo */}
+              <Link to="/" className="flex shrink-0 items-center gap-2.5">
+                <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
+                  <Truck className="size-5 text-white" />
+                </span>
+                <span className="font-display text-[1.1rem] font-extrabold tracking-tight text-foreground">
+                  Bookfleet
                 </span>
               </Link>
 
-              <button
-                className="grid size-12 place-items-center rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.10)] transition-all hover:shadow-[0_4px_16px_rgba(0,0,0,0.14)] active:scale-95 md:hidden"
-                onClick={() => setOpen((v) => !v)}
-                aria-label="Toggle menu"
-              >
-                {open ? <X className="size-5 text-foreground" /> : <Menu className="size-5 text-foreground" />}
-              </button>
-            </div>
-          </header>
+              {/* Desktop nav */}
+              <nav className="hidden flex-1 items-center justify-center gap-7 md:flex">
+                {NAV_LINKS.map((l) => (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    className="text-sm font-semibold text-foreground/70 transition-colors hover:text-foreground"
+                    activeProps={{ className: "!text-foreground" }}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
 
-          {/* Mobile nav */}
-          {open && (
-            <nav className="ml-auto mt-1 flex w-56 flex-col gap-0.5 rounded-2xl border border-white/20 bg-white/60 px-3 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.18)] backdrop-blur-xl md:hidden">
-              {links.map((l) => (
-                <Link
-                  key={l.to}
-                  to={l.to}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-bold text-foreground/70 transition-colors hover:bg-muted/60 hover:text-foreground"
-                  activeProps={{ className: "!text-brand" }}
-                >
-                  {l.label}
-                </Link>
-              ))}
-              <div className="mt-1 border-t border-border pt-2">
+              {/* CTA + mobile toggle */}
+              <div className="flex shrink-0 items-center gap-2">
                 <Link
                   to="/book"
-                  onClick={() => setOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-2.5 text-sm font-bold text-white"
+                  className="hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
                 >
-                  Book now <ArrowRight className="size-4" />
+                  Book now
+                  <span className="grid size-7 place-items-center rounded-full bg-white">
+                    <ArrowRight className="size-3.5 text-brand" />
+                  </span>
                 </Link>
+
+                <button
+                  className="grid size-12 place-items-center rounded-2xl bg-white shadow-[0_2px_12px_rgba(0,0,0,0.10)] transition-all hover:shadow-[0_4px_16px_rgba(0,0,0,0.14)] active:scale-95 md:hidden"
+                  onClick={() => setOpen(true)}
+                  aria-label="Open menu"
+                >
+                  <Menu className="size-5 text-foreground" />
+                </button>
               </div>
-            </nav>
-          )}
+            </header>
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* ── Full-screen sidebar drawer ── */}
+      {/* Backdrop */}
+      {open && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-sm md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
+
+      {/* Drawer panel */}
+      <div
+        className={`fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Drawer header */}
+        <div className="flex items-center justify-between px-6 pt-6 pb-2">
+          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
+            <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
+              <Truck className="size-5 text-white" />
+            </span>
+            <span className="font-display text-[1.1rem] font-extrabold tracking-tight text-foreground">
+              Bookfleet
+            </span>
+          </Link>
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="grid size-10 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <X className="size-5" />
+          </button>
+        </div>
+
+        {/* Scrollable content */}
+        <div className="flex-1 overflow-y-auto px-6 py-6">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            Navigate
+          </p>
+          <p className="mb-8 text-sm leading-relaxed text-muted-foreground">
+            Fast, reliable and affordable intra-city delivery — bike to mini truck. Live tracking included.
+          </p>
+
+          <nav className="space-y-1">
+            {NAV_LINKS.map(({ to, label, sub, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-4 rounded-2xl px-3 py-3.5 transition-colors hover:bg-muted/60"
+                activeProps={{ className: "!bg-brand/8" }}
+              >
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-border bg-background">
+                  <Icon className="size-5 text-foreground" />
+                </span>
+                <div>
+                  <p className="text-sm font-bold text-foreground">{label}</p>
+                  <p className="text-xs text-muted-foreground">{sub}</p>
+                </div>
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* Drawer footer — Book now CTA */}
+        <div className="border-t border-border px-6 py-5">
+          <Link
+            to="/book"
+            onClick={() => setOpen(false)}
+            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-3 text-sm font-bold text-background transition-opacity hover:opacity-85"
+          >
+            Book a Delivery
+            <span className="grid size-8 place-items-center rounded-full bg-brand">
+              <ArrowRight className="size-4 text-white" />
+            </span>
+          </Link>
+        </div>
+      </div>
+    </>
   );
 }
