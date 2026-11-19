@@ -254,7 +254,7 @@ function Index() {
               src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
               loop
               autoplay
-              className="w-full max-w-3xl"
+              className="w-full max-w-6xl"
             />
           </div>
         </section>
