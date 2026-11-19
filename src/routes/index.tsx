@@ -253,7 +253,7 @@ function Index() {
             src="https://lottie.host/05387ae3-8c16-4384-af07-004779e73e1a/j8Imn57Wtt.lottie"
             loop
             autoplay
-            style={{ width: "100%", height: "600px", display: "block" }}
+            style={{ width: "100vw", height: "600px", display: "block", marginLeft: "calc(50% - 50vw)" }}
           />
           {/* Gradient overlays from all four sides */}
           <div className="pointer-events-none absolute inset-0">
