@@ -17,6 +17,7 @@ import { Route as CancellationRefundRouteImport } from './routes/cancellation-re
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DataDeletionPolicyRouteImport } from './routes/data-deletion-policy'
 import { Route as DeleteAccountRouteImport } from './routes/delete-account'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PackersAndMoversRouteImport } from './routes/packers-and-movers'
 import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PartnerOnboardingRouteImport } from './routes/partner-onboarding'
@@ -68,6 +69,11 @@ const DataDeletionPolicyRoute = DataDeletionPolicyRouteImport.update({
 const DeleteAccountRoute = DeleteAccountRouteImport.update({
   id: '/delete-account',
   path: '/delete-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackersAndMoversRoute = PackersAndMoversRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/data-deletion-policy': typeof DataDeletionPolicyRoute
   '/delete-account': typeof DeleteAccountRoute
+  '/login': typeof LoginRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
   '/partner-onboarding': typeof PartnerOnboardingRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/data-deletion-policy': typeof DataDeletionPolicyRoute
   '/delete-account': typeof DeleteAccountRoute
+  '/login': typeof LoginRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
   '/partner-onboarding': typeof PartnerOnboardingRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/data-deletion-policy': typeof DataDeletionPolicyRoute
   '/delete-account': typeof DeleteAccountRoute
+  '/login': typeof LoginRoute
   '/packers-and-movers': typeof PackersAndMoversRoute
   '/partner': typeof PartnerRoute
   '/partner-onboarding': typeof PartnerOnboardingRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-deletion-policy'
     | '/delete-account'
+    | '/login'
     | '/packers-and-movers'
     | '/partner'
     | '/partner-onboarding'
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-deletion-policy'
     | '/delete-account'
+    | '/login'
     | '/packers-and-movers'
     | '/partner'
     | '/partner-onboarding'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/data-deletion-policy'
     | '/delete-account'
+    | '/login'
     | '/packers-and-movers'
     | '/partner'
     | '/partner-onboarding'
@@ -276,6 +288,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DataDeletionPolicyRoute: typeof DataDeletionPolicyRoute
   DeleteAccountRoute: typeof DeleteAccountRoute
+  LoginRoute: typeof LoginRoute
   PackersAndMoversRoute: typeof PackersAndMoversRoute
   PartnerRoute: typeof PartnerRoute
   PartnerOnboardingRoute: typeof PartnerOnboardingRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/delete-account'
       fullPath: '/delete-account'
       preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/packers-and-movers': {
@@ -444,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DataDeletionPolicyRoute: DataDeletionPolicyRoute,
   DeleteAccountRoute: DeleteAccountRoute,
+  LoginRoute: LoginRoute,
   PackersAndMoversRoute: PackersAndMoversRoute,
   PartnerRoute: PartnerRoute,
   PartnerOnboardingRoute: PartnerOnboardingRoute,
