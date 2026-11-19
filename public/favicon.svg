@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>BookFleet app icon</title>
+<rect width="1024" height="1024" rx="236" fill="#1D4ED8"/>
+<g transform="translate(224 224) scale(9.5)" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 14l14 18L6 50" opacity="0.4"/>
+<path d="M22 14l14 18L22 50" opacity="0.7"/>
+<path d="M38 14l14 18L38 50" opacity="1.0"/>
+</g></svg>
