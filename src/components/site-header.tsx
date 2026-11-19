@@ -8,7 +8,6 @@ import {
   Menu,
   Navigation2,
   PackageOpen,
-  Truck,
   UserCheck,
   X,
 } from "lucide-react";
@@ -91,13 +90,8 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           <div className="mx-auto max-w-[80rem]">
             <header className="flex items-center justify-between gap-6 rounded-2xl border border-white/30 bg-white/80 px-6 py-3 shadow-[0_4px_24px_-6px_rgba(0,0,0,0.12)] backdrop-blur-md">
               {/* Logo */}
-              <Link to="/" className="flex shrink-0 items-center gap-2.5">
-                <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
-                  <Truck className="size-5 text-white" />
-                </span>
-                <span className="font-display text-[1.1rem] font-extrabold tracking-tight text-foreground">
-                  Bookfleet
-                </span>
+              <Link to="/" className="flex shrink-0 items-center">
+                <BookfleetLogo className="h-8 w-auto" />
               </Link>
 
               {/* Desktop nav */}
@@ -156,13 +150,8 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
       >
         {/* Drawer header */}
         <div className="flex items-center justify-between px-6 pt-6 pb-2">
-          <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2.5">
-            <span className="grid size-9 place-items-center rounded-xl bg-brand shadow-sm shadow-brand/30">
-              <Truck className="size-5 text-white" />
-            </span>
-            <span className="font-display text-[1.1rem] font-extrabold tracking-tight text-foreground">
-              Bookfleet
-            </span>
+          <Link to="/" onClick={() => setOpen(false)} className="flex items-center">
+            <BookfleetLogo className="h-8 w-auto" />
           </Link>
           <button
             onClick={() => setOpen(false)}
@@ -218,5 +207,69 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
         </div>
       </div>
     </>
+  );
+}
+
+function BookfleetLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 320 72"
+      className={className}
+      aria-label="Bookfleet"
+    >
+      {/* Three cascading chevrons */}
+      {/* Chevron 1 — lightest */}
+      <path
+        d="M18 14 L34 36 L18 58"
+        fill="none"
+        stroke="#93C5FD"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Chevron 2 — medium */}
+      <path
+        d="M32 14 L48 36 L32 58"
+        fill="none"
+        stroke="#3B82F6"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* Chevron 3 — darkest */}
+      <path
+        d="M46 14 L62 36 L46 58"
+        fill="none"
+        stroke="#1D4ED8"
+        strokeWidth="9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* "book" in dark */}
+      <text
+        x="76"
+        y="52"
+        fontFamily="Geist, ui-sans-serif, system-ui, sans-serif"
+        fontWeight="800"
+        fontSize="44"
+        fill="#111827"
+        fontStyle="italic"
+      >
+        book
+      </text>
+      {/* "fleet" in blue */}
+      <text
+        x="182"
+        y="52"
+        fontFamily="Geist, ui-sans-serif, system-ui, sans-serif"
+        fontWeight="800"
+        fontSize="44"
+        fill="#1D4ED8"
+        fontStyle="italic"
+      >
+        fleet
+      </text>
+    </svg>
   );
 }
