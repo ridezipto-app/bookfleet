@@ -253,18 +253,18 @@ function Index() {
             src="https://lottie.host/a23ded1c-2298-4ae1-8de5-e3873a1bdf06/4yzmfD6tNz.lottie"
             loop
             autoplay
-            style={{ width: "100vw", height: "600px", display: "block", marginLeft: "calc(50% - 50vw)" }}
+            className="block w-screen"
+            style={{
+              height: "clamp(220px, 45vw, 600px)",
+              marginLeft: "calc(50% - 50vw)",
+            }}
           />
-          {/* Gradient overlays from all four sides */}
+          {/* Gradient overlays */}
           <div className="pointer-events-none absolute inset-0">
-            {/* Top */}
-            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent" />
-            {/* Left */}
-            <div className="absolute inset-y-0 left-0 w-[30%] bg-gradient-to-r from-white via-white/90 to-transparent" />
-            {/* Right */}
-            <div className="absolute inset-y-0 right-0 w-[30%] bg-gradient-to-l from-white via-white/90 to-transparent" />
-            {/* Bottom */}
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent md:h-24" />
+            <div className="absolute inset-y-0 left-0 w-[20%] bg-gradient-to-r from-white via-white/90 to-transparent md:w-[30%]" />
+            <div className="absolute inset-y-0 right-0 w-[20%] bg-gradient-to-l from-white via-white/90 to-transparent md:w-[30%]" />
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent md:h-24" />
           </div>
         </section>
 
