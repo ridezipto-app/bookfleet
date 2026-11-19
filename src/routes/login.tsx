@@ -218,7 +218,7 @@ function LoginPage() {
           {/* ── Right — Brand panel ── */}
           <div className="relative hidden lg:flex lg:w-[46%] flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 p-12 text-white">
             {/* Meteors */}
-            <Meteors number={18} className="bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.15)]" />
+            <Meteors number={18} />
 
             {/* Top */}
             <div className="relative">
