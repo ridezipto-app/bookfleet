@@ -256,9 +256,10 @@ function Index() {
             src="https://lottie.host/ddb91e5c-3d34-42a8-8953-125c4f2355e1/0nU4E1lRYW.lottie"
             loop
             autoplay
-            className="block w-screen"
             style={{
-              height: "clamp(220px, 45vw, 600px)",
+              width: "100vw",
+              height: "clamp(220px, 50vw, 700px)",
+              display: "block",
               marginLeft: "calc(50% - 50vw)",
             }}
           />
