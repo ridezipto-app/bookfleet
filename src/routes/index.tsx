@@ -248,15 +248,13 @@ function Index() {
         </section>
 
         {/* ── Lottie Animation ── */}
-        <section className="bg-[#f4f4f2] pb-4">
-          <div className="container-page">
-            <DotLottieReact
-              src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
-              loop
-              autoplay
-              style={{ width: "100%", height: "360px" }}
-            />
-          </div>
+        <section className="bg-[#f4f4f2]">
+          <DotLottieReact
+            src="https://lottie.host/dc1fa738-9a84-45c5-a69f-4726320cef16/gvr0vNhRT6.lottie"
+            loop
+            autoplay
+            style={{ width: "100%", height: "600px" }}
+          />
         </section>
 
         {/* ── Services ── */}
