@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { ArrowRight, ChevronLeft, Loader2, MapPin, Package, ShieldCheck, Truck, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { useAuth } from "@/lib/auth-context";
+import { Meteors } from "@/components/ui/meteors";
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -216,11 +217,8 @@ function LoginPage() {
 
           {/* ── Right — Brand panel ── */}
           <div className="relative hidden lg:flex lg:w-[46%] flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-500 via-blue-600 to-blue-800 p-12 text-white">
-            {/* Subtle decorative lines */}
-            <svg className="absolute inset-0 size-full opacity-10" viewBox="0 0 400 600" fill="none" aria-hidden="true">
-              <line x1="380" y1="0" x2="320" y2="600" stroke="white" strokeWidth="1"/>
-              <line x1="420" y1="0" x2="360" y2="600" stroke="white" strokeWidth="1"/>
-            </svg>
+            {/* Meteors */}
+            <Meteors number={18} className="bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.15)]" />
 
             {/* Top */}
             <div className="relative">
