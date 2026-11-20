@@ -110,15 +110,6 @@ const SERVICES = [
     copy: "Local movement of groceries and daily essentials.",
   },
   {
-    icon: Building2,
-    emoji: "🏢",
-    gradient: "from-indigo-50 to-blue-100",
-    iconBg: "bg-indigo-100",
-    iconColor: "text-indigo-600",
-    title: "Business Delivery",
-    copy: "On-demand logistics for MSMEs and local businesses.",
-  },
-  {
     icon: Truck,
     emoji: "🚛",
     image: "/assets/goods-transportation.png",
