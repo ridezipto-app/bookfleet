@@ -142,9 +142,9 @@ function Index() {
       <SiteHeader overlay />
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden bg-[#f4f4f2] pb-0 pt-36 md:pt-44">
+        <section className="relative overflow-hidden pb-0 pt-36 md:pt-44">
           {/* Animated cubes background */}
-          <BackgroundCubesGrid className="absolute inset-0 -z-10" />
+          <BackgroundCubesGrid className="absolute inset-0" />
 
           {/* Floating social-proof cards */}
           {/* Top left */}
