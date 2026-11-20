@@ -27,6 +27,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
+import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -142,14 +143,8 @@ function Index() {
       <main>
         {/* ── Hero ── */}
         <section className="relative overflow-hidden bg-[#f4f4f2] pb-0 pt-36 md:pt-44">
-          {/* Dot grid background */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage: "radial-gradient(circle, #00000018 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-            }}
-          />
+          {/* Animated cubes background */}
+          <BackgroundCubesGrid className="absolute inset-0 -z-10" />
 
           {/* Floating social-proof cards */}
           {/* Top left */}
