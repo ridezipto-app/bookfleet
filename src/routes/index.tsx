@@ -61,36 +61,64 @@ const VEHICLE_IMAGES: Record<string, string> = {
 const SERVICES = [
   {
     icon: Package,
+    emoji: "📦",
+    gradient: "from-orange-50 to-amber-100",
+    iconBg: "bg-orange-100",
+    iconColor: "text-orange-500",
     title: "Parcel Delivery",
     copy: "Fast local delivery for parcels and packages.",
   },
   {
     icon: UtensilsCrossed,
+    emoji: "🍱",
+    gradient: "from-red-50 to-rose-100",
+    iconBg: "bg-red-100",
+    iconColor: "text-red-500",
     title: "Food Delivery",
     copy: "Move food from restaurants and cloud kitchens.",
   },
   {
     icon: Pill,
+    emoji: "💊",
+    gradient: "from-green-50 to-emerald-100",
+    iconBg: "bg-green-100",
+    iconColor: "text-green-600",
     title: "Medicine Delivery",
     copy: "Delivery support for pharmacies and healthcare.",
   },
   {
     icon: FileText,
+    emoji: "📄",
+    gradient: "from-blue-50 to-sky-100",
+    iconBg: "bg-blue-100",
+    iconColor: "text-blue-600",
     title: "Document Delivery",
     copy: "Fast and secure movement of important documents.",
   },
   {
     icon: ShoppingBag,
+    emoji: "🛒",
+    gradient: "from-purple-50 to-violet-100",
+    iconBg: "bg-purple-100",
+    iconColor: "text-purple-600",
     title: "Grocery & Essentials",
     copy: "Local movement of groceries and daily essentials.",
   },
   {
     icon: Building2,
+    emoji: "🏢",
+    gradient: "from-indigo-50 to-blue-100",
+    iconBg: "bg-indigo-100",
+    iconColor: "text-indigo-600",
     title: "Business Delivery",
     copy: "On-demand logistics for MSMEs and local businesses.",
   },
   {
     icon: Truck,
+    emoji: "🚛",
+    gradient: "from-yellow-50 to-amber-100",
+    iconBg: "bg-yellow-100",
+    iconColor: "text-yellow-600",
     title: "Goods Transportation",
     copy: "Move larger items using Auto, Pickup and Mini Truck.",
   },
@@ -320,27 +348,32 @@ function Index() {
               distance={50} duration={0.7} delay={0.1} stagger={0.08} threshold={0.1}
               className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
             >
-              {SERVICES.map((s, i) => {
+              {SERVICES.map((s) => {
                 const Icon = s.icon;
                 return (
                   <Link
                     key={s.title}
                     to="/services"
-                    className="group relative overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/30 hover:shadow-[0_8px_30px_-6px_rgba(59,130,246,0.25)]"
+                    className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_32px_-8px_rgba(59,130,246,0.22)]"
                   >
-                    {/* Ghost number */}
-                    <span className="pointer-events-none absolute right-4 top-3 select-none text-6xl font-black text-blue-50 transition-colors group-hover:text-blue-100">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {/* Icon */}
-                    <div className="grid size-12 place-items-center rounded-xl bg-brand/8 ring-1 ring-brand/20 transition-all group-hover:bg-brand group-hover:ring-brand/0">
-                      <Icon className="size-5 text-brand transition-colors group-hover:text-white" />
+                    {/* Illustration banner */}
+                    <div className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${s.gradient} overflow-hidden`}>
+                      <span className="text-7xl transition-transform duration-300 group-hover:scale-110 select-none">
+                        {s.emoji}
+                      </span>
+                      {/* Icon badge */}
+                      <span className={`absolute bottom-3 right-3 grid size-9 place-items-center rounded-xl ${s.iconBg} shadow-sm`}>
+                        <Icon className={`size-4 ${s.iconColor}`} />
+                      </span>
                     </div>
-                    <h3 className="mt-5 font-bold text-foreground">{s.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-                    <span className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:gap-2">
-                      Learn more <ArrowRight className="size-3" />
-                    </span>
+                    {/* Text body */}
+                    <div className="p-5">
+                      <h3 className="font-bold text-foreground">{s.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
+                      <span className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:gap-2">
+                        Learn more <ArrowRight className="size-3" />
+                      </span>
+                    </div>
                   </Link>
                 );
               })}
