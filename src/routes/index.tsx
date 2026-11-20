@@ -82,6 +82,7 @@ const SERVICES = [
   {
     icon: Pill,
     emoji: "💊",
+    image: "/assets/medicine-delivery.png",
     gradient: "from-green-50 to-emerald-100",
     iconBg: "bg-green-100",
     iconColor: "text-green-600",
