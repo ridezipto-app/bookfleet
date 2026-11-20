@@ -102,6 +102,7 @@ const SERVICES = [
   {
     icon: ShoppingBag,
     emoji: "🛒",
+    image: "/assets/grocery-delivery.png",
     gradient: "from-purple-50 to-violet-100",
     iconBg: "bg-purple-100",
     iconColor: "text-purple-600",
