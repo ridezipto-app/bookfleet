@@ -178,7 +178,7 @@ function Index() {
             aria-hidden
           >
             <span
-              className="select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-tighter text-black/[0.04]"
+              className="select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-tighter text-brand/[0.12]"
               style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}
             >
               bookfleet
