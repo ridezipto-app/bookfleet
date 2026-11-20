@@ -168,122 +168,131 @@ function Index() {
       <SiteHeader overlay />
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden pb-0 pt-36 md:pt-44">
+        <section className="relative min-h-[90vh] overflow-hidden pb-0 pt-36 md:pt-40">
           {/* Animated cubes background */}
           <BackgroundCubesGrid className="absolute inset-0" />
 
-          {/* Floating social-proof cards */}
-          {/* Top left */}
-          <div className="absolute left-6 top-36 hidden animate-pulse items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <span className="relative flex size-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-brand" />
+          {/* Large "bookfleet" watermark text behind everything */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] flex items-end justify-center overflow-hidden"
+            aria-hidden
+          >
+            <span
+              className="select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-tighter text-black/[0.04]"
+              style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}
+            >
+              bookfleet
             </span>
-            <span className="text-sm font-semibold text-foreground">240+ deliveries today</span>
           </div>
 
-          {/* Top right */}
-          <div className="absolute right-6 top-36 hidden items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <CheckCircle2 className="size-4 text-brand" />
-            <span className="text-sm font-semibold text-foreground">Live tracking</span>
-          </div>
+          {/* Split layout */}
+          <div className="container-page relative z-10 flex flex-col items-center gap-10 lg:flex-row lg:items-end lg:gap-0">
 
-          {/* Mid left */}
-          <div className="absolute left-4 top-[52%] hidden -translate-y-1/2 items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <Clock className="size-4 text-brand" />
-            <div>
-              <p className="text-xs font-bold text-foreground">Avg pickup time</p>
-              <p className="text-xs text-muted-foreground">~12 min</p>
-            </div>
-          </div>
+            {/* ── Left: text content ── */}
+            <div className="flex flex-col items-start text-left lg:w-1/2 lg:pb-20">
+              {/* Eyebrow badge */}
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+                <Zap className="size-3.5 text-brand" />
+                Instant booking · No subscription
+              </div>
 
-          {/* Mid right */}
-          <div className="absolute right-4 top-[52%] hidden -translate-y-1/2 items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <MapPin className="size-4 text-brand" />
-            <div>
-              <p className="text-xs font-bold text-foreground">Pan India</p>
-              <p className="text-xs text-muted-foreground">All major cities</p>
-            </div>
-          </div>
+              {/* Giant heading */}
+              <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-6xl lg:text-7xl">
+                Move anything.{" "}
+                <em
+                  className="not-italic text-brand"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 800, fontStyle: "italic" }}
+                >
+                  Anytime.
+                </em>
+                <br />
+                <span className="text-foreground/20">At any distance.</span>
+              </h1>
 
-          {/* Bottom left */}
-          <div className="absolute bottom-24 left-6 hidden items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <div className="flex -space-x-1.5">
-              {["bg-brand", "bg-orange-400", "bg-purple-400"].map((c, i) => (
-                <div key={i} className={`size-6 rounded-full border-2 border-white ${c}`} />
-              ))}
-            </div>
-            <span className="text-sm font-semibold text-foreground">1,200+ partners</span>
-          </div>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/55 md:text-lg">
+                Book a verified delivery partner in minutes — bike, scooty, auto, pickup or mini truck.
+                Live tracking from pickup to doorstep.
+              </p>
 
-          {/* Bottom right */}
-          <div className="absolute bottom-24 right-6 hidden items-center gap-2.5 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm xl:flex">
-            <Star className="size-4 fill-yellow-400 text-yellow-400" />
-            <span className="text-sm font-semibold text-foreground">4.8 avg rating</span>
-          </div>
+              {/* CTAs */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <button
+                  onClick={handleBook}
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
+                >
+                  Book a Delivery
+                  <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
+                    <ArrowRight className="size-4 text-white" />
+                  </span>
+                </button>
+                <Link
+                  to="/partner-onboarding"
+                  className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
+                >
+                  <Play className="size-3.5 fill-current" /> Become a Partner
+                </Link>
+              </div>
 
-          {/* Centre content */}
-          <div className="container-page relative z-10 flex flex-col items-center text-center">
-            {/* Eyebrow badge */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm">
-              <Zap className="size-3.5 text-brand" />
-              Instant booking · No subscription
-            </div>
+              {/* Trust row */}
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground/50">
+                {["No subscription", "Fare shown upfront", "Verified partners", "Pan India"].map((t) => (
+                  <span key={t} className="flex items-center gap-1.5">
+                    <CheckCircle2 className="size-3.5 text-brand" /> {t}
+                  </span>
+                ))}
+              </div>
 
-            {/* Giant heading */}
-            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-7xl lg:text-8xl">
-              Move anything.{" "}
-              <em
-                className="not-italic text-brand"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 800, fontStyle: "italic" }}
-              >
-                Anytime.
-              </em>
-              <br />
-              <span className="text-foreground/20">At any distance.</span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/55 md:text-lg">
-              Book a verified delivery partner in minutes — bike, scooty, auto, pickup or mini truck.
-              Live tracking from pickup to doorstep.
-            </p>
-
-            {/* CTAs */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <button
-                onClick={handleBook}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
-              >
-                Book a Delivery
-                <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
-                  <ArrowRight className="size-4 text-white" />
-                </span>
-              </button>
-              <Link
-                to="/partner-onboarding"
-                className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
-              >
-                <Play className="size-3.5 fill-current" /> Become a Partner
-                <ArrowRight className="size-3.5 opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0" />
-              </Link>
+              {/* Social proof pills */}
+              <div className="mt-8 flex flex-wrap gap-3">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
+                  <span className="relative flex size-2.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+                    <span className="relative inline-flex size-2.5 rounded-full bg-brand" />
+                  </span>
+                  <span className="text-sm font-semibold">240+ deliveries today</span>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
+                  <Star className="size-4 fill-yellow-400 text-yellow-400" />
+                  <span className="text-sm font-semibold">4.8 avg rating</span>
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
+                  <div className="flex -space-x-1.5">
+                    {["bg-brand", "bg-orange-400", "bg-purple-400"].map((c, i) => (
+                      <div key={i} className={`size-5 rounded-full border-2 border-white ${c}`} />
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold">1,200+ partners</span>
+                </div>
+              </div>
             </div>
 
-            {/* Trust row */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-foreground/50">
-              {[
-                "No subscription",
-                "Fare shown upfront",
-                "Verified partners",
-                "Pan India coverage",
-              ].map((t) => (
-                <span key={t} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="size-3.5 text-brand" /> {t}
-                </span>
-              ))}
+            {/* ── Right: delivery person image ── */}
+            <div className="relative flex justify-center lg:w-1/2 lg:justify-end">
+              <img
+                src="/assets/delivery-hero.png"
+                alt="Bookfleet delivery partner"
+                className="relative z-10 h-[480px] w-auto object-contain drop-shadow-2xl md:h-[560px] lg:h-[640px]"
+              />
+              {/* Floating badge on image */}
+              <div className="absolute right-4 top-16 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
+                <MapPin className="size-4 text-brand" />
+                <div>
+                  <p className="text-xs font-bold">Pan India</p>
+                  <p className="text-xs text-muted-foreground">All major cities</p>
+                </div>
+              </div>
+              <div className="absolute bottom-32 right-2 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
+                <Clock className="size-4 text-brand" />
+                <div>
+                  <p className="text-xs font-bold">Avg pickup time</p>
+                  <p className="text-xs text-muted-foreground">~12 min</p>
+                </div>
+              </div>
             </div>
+
           </div>
 
-          {/* Fade hero into Lottie section */}
+          {/* Fade into next section */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent" />
         </section>
 
