@@ -62,6 +62,7 @@ const SERVICES = [
   {
     icon: Package,
     emoji: "📦",
+    image: "/assets/parcel.png",
     gradient: "from-orange-50 to-amber-100",
     iconBg: "bg-orange-100",
     iconColor: "text-orange-500",
@@ -358,9 +359,17 @@ function Index() {
                   >
                     {/* Illustration banner */}
                     <div className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${s.gradient} overflow-hidden`}>
-                      <span className="text-7xl transition-transform duration-300 group-hover:scale-110 select-none">
-                        {s.emoji}
-                      </span>
+                      {"image" in s && s.image ? (
+                        <img
+                          src={s.image}
+                          alt={s.title}
+                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <span className="text-7xl transition-transform duration-300 group-hover:scale-110 select-none">
+                          {s.emoji}
+                        </span>
+                      )}
                       {/* Icon badge */}
                       <span className={`absolute bottom-3 right-3 grid size-9 place-items-center rounded-xl ${s.iconBg} shadow-sm`}>
                         <Icon className={`size-4 ${s.iconColor}`} />
