@@ -293,7 +293,7 @@ function Index() {
           </div>
 
           {/* Fade into next section */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-80 bg-gradient-to-t from-white from-50% via-white/95 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[16] h-80 bg-gradient-to-t from-white from-50% via-white/95 to-transparent" />
         </section>
 
         {/* ── Lottie Animation ── */}
