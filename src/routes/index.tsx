@@ -27,6 +27,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
+import { SimpleGraph } from "@/components/ui/simple-graph";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -488,6 +489,59 @@ function Index() {
               ))}
             </AnimatedContent>
           </div>
+        </section>
+
+        {/* ── Growth graph ── */}
+        <section className="container-page py-20">
+          <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
+            <div className="text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">Platform growth</p>
+              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Deliveries, Every Month</h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Thousands of verified deliveries completed across India — and growing fast.
+              </p>
+            </div>
+          </AnimatedContent>
+
+          <AnimatedContent distance={50} duration={0.9} delay={0.15} threshold={0.1}>
+            <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] sm:p-8">
+              {/* Stat pills */}
+              <div className="mb-6 flex flex-wrap gap-4">
+                {[
+                  { label: "Deliveries this month", value: "12,400+" },
+                  { label: "Active partners",        value: "1,800+"  },
+                  { label: "Cities covered",         value: "60+"     },
+                  { label: "Avg. pickup time",       value: "~12 min" },
+                ].map(({ label, value }) => (
+                  <div key={label} className="flex flex-col gap-0.5 rounded-2xl border border-border bg-muted/40 px-5 py-3">
+                    <span className="text-xl font-extrabold text-brand">{value}</span>
+                    <span className="text-xs text-muted-foreground">{label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Graph */}
+              <SimpleGraph
+                height={200}
+                color="#3B82F6"
+                gradientFrom="rgba(59,130,246,0.18)"
+                gradientTo="rgba(59,130,246,0)"
+                data={[
+                  { label: "Jan", value: 3200 },
+                  { label: "Feb", value: 4100 },
+                  { label: "Mar", value: 3800 },
+                  { label: "Apr", value: 5200 },
+                  { label: "May", value: 6100 },
+                  { label: "Jun", value: 7400 },
+                  { label: "Jul", value: 8200 },
+                  { label: "Aug", value: 9100 },
+                  { label: "Sep", value: 10300 },
+                  { label: "Oct", value: 11200 },
+                  { label: "Nov", value: 12400 },
+                ]}
+              />
+            </div>
+          </AnimatedContent>
         </section>
 
         {/* ── Business section ── */}
