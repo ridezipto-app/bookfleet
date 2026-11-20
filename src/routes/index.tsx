@@ -797,12 +797,15 @@ function Index() {
       </main>
 
       {/* Sticky bottom CTA — mobile only */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background/90 px-4 py-3 backdrop-blur-md md:hidden">
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white/95 px-4 pb-5 pt-3 backdrop-blur-md md:hidden">
         <button
           onClick={handleBook}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-brand py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity hover:opacity-90"
+          className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-brand py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity active:opacity-80"
         >
-          Book a Delivery <ArrowRight className="size-4" />
+          Book a Delivery
+          <span className="grid size-7 place-items-center rounded-xl bg-white/20 transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight className="size-3.5" />
+          </span>
         </button>
       </div>
 
