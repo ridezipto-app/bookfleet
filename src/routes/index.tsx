@@ -92,6 +92,7 @@ const SERVICES = [
   {
     icon: FileText,
     emoji: "📄",
+    image: "/assets/document-delivery.png",
     gradient: "from-blue-50 to-sky-100",
     iconBg: "bg-blue-100",
     iconColor: "text-blue-600",
