@@ -314,26 +314,25 @@ function Index() {
         </section>
 
         {/* ── Services ── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-indigo-50/60 py-24">
-          {/* Soft background blobs */}
-          <div className="pointer-events-none absolute -left-32 -top-32 size-[500px] rounded-full bg-blue-100/80 blur-[100px]" />
-          <div className="pointer-events-none absolute -right-32 bottom-0 size-[400px] rounded-full bg-indigo-100/70 blur-[90px]" />
+        <section className="relative overflow-hidden bg-[#f8f9ff] py-24">
+          <div className="pointer-events-none absolute -left-40 top-0 size-[600px] rounded-full bg-blue-100/60 blur-[120px]" />
+          <div className="pointer-events-none absolute -right-40 bottom-0 size-[500px] rounded-full bg-indigo-100/50 blur-[100px]" />
 
           <div className="container-page relative z-10">
             <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-blue-600">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-blue-600 shadow-sm">
                     Our Services
                   </span>
-                  <h2 className="mt-4 text-3xl font-extrabold text-foreground md:text-5xl">
+                  <h2 className="mt-4 max-w-xl text-3xl font-extrabold text-foreground md:text-5xl">
                     One Platform.{" "}
                     <span className="text-brand">Multiple Delivery Needs.</span>
                   </h2>
                 </div>
                 <Link
                   to="/services"
-                  className="group inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white px-5 py-2.5 text-sm font-semibold text-brand shadow-sm transition-all hover:bg-brand hover:text-white hover:shadow-md"
+                  className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-brand/25 transition-all hover:opacity-90"
                 >
                   View all services
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -341,47 +340,115 @@ function Index() {
               </div>
             </AnimatedContent>
 
-            <AnimatedContent
-              distance={50} duration={0.7} delay={0.1} stagger={0.08} threshold={0.1}
-              className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {SERVICES.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <Link
-                    key={s.title}
-                    to="/services"
-                    className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_32px_-8px_rgba(59,130,246,0.22)]"
-                  >
-                    {/* Illustration banner */}
-                    <div className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${s.gradient} overflow-hidden`}>
-                      {"image" in s && s.image ? (
-                        <img
-                          src={s.image}
-                          alt={s.title}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <span className="text-7xl transition-transform duration-300 group-hover:scale-110 select-none">
-                          {s.emoji}
-                        </span>
-                      )}
-                      {/* Icon badge */}
-                      <span className={`absolute bottom-3 right-3 grid size-9 place-items-center rounded-xl ${s.iconBg} shadow-sm`}>
-                        <Icon className={`size-4 ${s.iconColor}`} />
+            {/* Bento grid */}
+            <AnimatedContent distance={40} duration={0.7} delay={0.1} threshold={0.1}>
+              <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+                {/* Row 1: Featured wide card + tall card */}
+                {/* Parcel — wide */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl sm:col-span-2 lg:col-span-2">
+                  <div className="relative h-72 overflow-hidden">
+                    <img src="/assets/parcel.png" alt="Parcel Delivery" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-6">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <Package className="size-3" /> Parcel Delivery
+                      </span>
+                      <h3 className="mt-2 text-2xl font-extrabold text-white">Fast local delivery for parcels & packages</h3>
+                      <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-blue-300 opacity-0 transition-all duration-200 group-hover:opacity-100">
+                        Learn more <ArrowRight className="size-3.5" />
                       </span>
                     </div>
-                    {/* Text body */}
-                    <div className="p-5">
-                      <h3 className="font-bold text-foreground">{s.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-                      <span className="mt-3 flex items-center gap-1 text-xs font-semibold text-brand opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:gap-2">
+                  </div>
+                </Link>
+
+                {/* Food — tall */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl">
+                  <div className="relative h-72 overflow-hidden">
+                    <img src="/assets/food-delivery.png" alt="Food Delivery" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <UtensilsCrossed className="size-3" /> Food Delivery
+                      </span>
+                      <h3 className="mt-2 text-lg font-extrabold text-white">Restaurants & cloud kitchens</h3>
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-300 opacity-0 transition-all duration-200 group-hover:opacity-100">
                         Learn more <ArrowRight className="size-3" />
                       </span>
                     </div>
-                  </Link>
-                );
-              })}
+                  </div>
+                </Link>
+
+                {/* Row 2: 3 equal cards */}
+                {/* Medicine */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl">
+                  <div className="relative h-56 overflow-hidden">
+                    <img src="/assets/medicine-delivery.png" alt="Medicine Delivery" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <Pill className="size-3" /> Medicine Delivery
+                      </span>
+                      <h3 className="mt-2 text-base font-extrabold text-white">Pharmacies & healthcare</h3>
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-300 opacity-0 transition-all duration-200 group-hover:opacity-100">
+                        Learn more <ArrowRight className="size-3" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+
+                {/* Document */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl">
+                  <div className="relative h-56 overflow-hidden">
+                    <img src="/assets/document-delivery.png" alt="Document Delivery" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <FileText className="size-3" /> Document Delivery
+                      </span>
+                      <h3 className="mt-2 text-base font-extrabold text-white">Secure movement of documents</h3>
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-300 opacity-0 transition-all duration-200 group-hover:opacity-100">
+                        Learn more <ArrowRight className="size-3" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+
+                {/* Grocery */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl">
+                  <div className="relative h-56 overflow-hidden">
+                    <img src="/assets/grocery-delivery.png" alt="Grocery & Essentials" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 p-5">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <ShoppingBag className="size-3" /> Grocery & Essentials
+                      </span>
+                      <h3 className="mt-2 text-base font-extrabold text-white">Groceries & daily essentials</h3>
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-blue-300 opacity-0 transition-all duration-200 group-hover:opacity-100">
+                        Learn more <ArrowRight className="size-3" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+
+                {/* Row 3: Goods Transportation — full width */}
+                <Link to="/services" className="group relative col-span-1 overflow-hidden rounded-3xl sm:col-span-2 lg:col-span-3">
+                  <div className="relative h-60 overflow-hidden">
+                    <img src="/assets/goods-transportation.png" alt="Goods Transportation" className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
+                    <div className="absolute inset-y-0 left-0 flex flex-col justify-center p-8">
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                        <Truck className="size-3" /> Goods Transportation
+                      </span>
+                      <h3 className="mt-3 text-2xl font-extrabold text-white md:text-3xl">Move larger items — Auto,<br />Pickup & Mini Truck</h3>
+                      <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white opacity-0 transition-all duration-200 group-hover:opacity-100 w-fit">
+                        Learn more <ArrowRight className="size-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+
+              </div>
             </AnimatedContent>
           </div>
         </section>
