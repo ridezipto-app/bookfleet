@@ -72,6 +72,7 @@ const SERVICES = [
   {
     icon: UtensilsCrossed,
     emoji: "🍱",
+    image: "/assets/food-delivery.png",
     gradient: "from-red-50 to-rose-100",
     iconBg: "bg-red-100",
     iconColor: "text-red-500",
