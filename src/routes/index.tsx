@@ -231,11 +231,16 @@ function Index() {
             </div>
 
             {/* Giant heading */}
-            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-7xl lg:text-8xl">
+            <h1 className="max-w-4xl text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-7xl lg:text-8xl">
               Move anything.{" "}
-              <em className="font-extrabold not-italic text-brand">Anytime.</em>
+              <em
+                className="not-italic text-brand"
+                style={{ fontFamily: "'Playfair Display', Georgia, serif", fontWeight: 800, fontStyle: "italic" }}
+              >
+                Anytime.
+              </em>
               <br />
-              <span className="text-foreground/25">At any distance.</span>
+              <span className="text-foreground/20">At any distance.</span>
             </h1>
 
             <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/55 md:text-lg">
