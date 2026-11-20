@@ -186,18 +186,18 @@ function Index() {
           </div>
 
           {/* Split layout */}
-          <div className="container-page relative z-10 -mt-8 flex flex-col items-center gap-10 lg:flex-row lg:items-end lg:gap-0">
+          <div className="container-page relative z-10 flex flex-col items-center gap-6 lg:flex-row lg:items-end lg:gap-0">
 
             {/* ── Left: text content ── */}
-            <div className="flex flex-col items-start text-left lg:w-1/2 lg:pb-20">
+            <div className="flex w-full flex-col items-center text-center lg:w-1/2 lg:items-start lg:pb-20 lg:text-left">
               {/* Eyebrow badge */}
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-1.5 text-xs font-semibold text-foreground shadow-sm">
                 <Zap className="size-3.5 text-brand" />
                 Instant booking · No subscription
               </div>
 
               {/* Giant heading */}
-              <h1 className="text-5xl font-extrabold leading-[1.08] tracking-tight text-foreground md:text-6xl lg:text-7xl">
+              <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
                 Move anything.{" "}
                 <em
                   className="not-italic text-brand"
@@ -209,16 +209,16 @@ function Index() {
                 <span className="text-foreground/20">At any distance.</span>
               </h1>
 
-              <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/55 md:text-lg">
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-foreground/55 sm:max-w-md sm:text-base md:text-lg">
                 Book a verified delivery partner in minutes — bike, scooty, auto, pickup or mini truck.
                 Live tracking from pickup to doorstep.
               </p>
 
               {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <button
                   onClick={handleBook}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
                 >
                   Book a Delivery
                   <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
@@ -227,14 +227,14 @@ function Index() {
                 </button>
                 <Link
                   to="/partner-onboarding"
-                  className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
                 >
                   <Play className="size-3.5 fill-current" /> Become a Partner
                 </Link>
               </div>
 
               {/* Trust row */}
-              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-foreground/50">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-foreground/50 sm:text-sm lg:justify-start">
                 {["No subscription", "Fare shown upfront", "Verified partners", "Pan India"].map((t) => (
                   <span key={t} className="flex items-center gap-1.5">
                     <CheckCircle2 className="size-3.5 text-brand" /> {t}
@@ -242,8 +242,8 @@ function Index() {
                 ))}
               </div>
 
-              {/* Social proof pills */}
-              <div className="mt-8 flex flex-wrap gap-3">
+              {/* Social proof pills — desktop only */}
+              <div className="mt-6 hidden flex-wrap gap-3 lg:flex">
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
                   <span className="relative flex size-2.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
@@ -267,21 +267,21 @@ function Index() {
             </div>
 
             {/* ── Right: delivery person image ── */}
-            <div className="relative flex justify-center lg:w-1/2 lg:justify-end">
+            <div className="relative flex w-full justify-center lg:w-1/2 lg:justify-end">
               <img
                 src="/assets/delivery-hero.png"
                 alt="Bookfleet delivery partner"
-                className="relative z-10 h-[480px] w-auto object-contain drop-shadow-2xl md:h-[560px] lg:h-[640px]"
+                className="relative z-10 h-[300px] w-auto object-contain drop-shadow-2xl sm:h-[380px] md:h-[460px] lg:h-[620px]"
               />
-              {/* Floating badge on image */}
-              <div className="absolute right-4 top-16 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
+              {/* Floating badges — desktop only */}
+              <div className="absolute right-4 top-10 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
                 <MapPin className="size-4 text-brand" />
                 <div>
                   <p className="text-xs font-bold">Pan India</p>
                   <p className="text-xs text-muted-foreground">All major cities</p>
                 </div>
               </div>
-              <div className="absolute bottom-32 right-2 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
+              <div className="absolute bottom-28 right-2 z-20 hidden items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-lg lg:flex">
                 <Clock className="size-4 text-brand" />
                 <div>
                   <p className="text-xs font-bold">Avg pickup time</p>
