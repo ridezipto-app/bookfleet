@@ -121,6 +121,7 @@ const SERVICES = [
   {
     icon: Truck,
     emoji: "🚛",
+    image: "/assets/goods-transportation.png",
     gradient: "from-yellow-50 to-amber-100",
     iconBg: "bg-yellow-100",
     iconColor: "text-yellow-600",
