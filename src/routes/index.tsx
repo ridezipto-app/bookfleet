@@ -186,7 +186,7 @@ function Index() {
           </div>
 
           {/* Split layout */}
-          <div className="container-page relative z-10 flex flex-col items-center gap-10 lg:flex-row lg:items-end lg:gap-0">
+          <div className="container-page relative z-10 -mt-8 flex flex-col items-center gap-10 lg:flex-row lg:items-end lg:gap-0">
 
             {/* ── Left: text content ── */}
             <div className="flex flex-col items-start text-left lg:w-1/2 lg:pb-20">
