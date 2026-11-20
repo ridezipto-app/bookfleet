@@ -289,43 +289,63 @@ function Index() {
         </section>
 
         {/* ── Services ── */}
-        <section className="container-page py-20">
-          <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
-                Our services
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">
-                One Platform. Multiple Delivery Needs.
-              </h2>
-            </div>
-            <Link to="/services" className="text-sm font-semibold text-brand hover:underline">
-              View all services →
-            </Link>
-          </div>
-          </AnimatedContent>
-          <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.07} threshold={0.1} className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((s) => {
-              const Icon = s.icon;
-              return (
-                <Link
-                  key={s.title}
-                  to="/services"
-                  className="group rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-lift)]"
-                >
-                  <div className="grid size-11 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
-                    <Icon className="size-5 text-brand" />
-                  </div>
-                  <h3 className="mt-4 font-bold">{s.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-                  <span className="mt-3 inline-block text-xs font-semibold text-brand opacity-0 transition-opacity group-hover:opacity-100">
-                    Learn more →
+        <section className="relative overflow-hidden bg-[#0a0f1e] py-24">
+          {/* Radial glow blobs */}
+          <div className="pointer-events-none absolute -left-40 -top-40 size-[600px] rounded-full bg-blue-600/20 blur-[120px]" />
+          <div className="pointer-events-none absolute -right-40 bottom-0 size-[500px] rounded-full bg-blue-500/15 blur-[100px]" />
+
+          <div className="container-page relative z-10">
+            <AnimatedContent distance={40} duration={0.7} threshold={0.15}>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.15em] text-blue-400">
+                    Our Services
                   </span>
+                  <h2 className="mt-4 text-3xl font-extrabold text-white md:text-5xl">
+                    One Platform.<br className="hidden sm:block" />{" "}
+                    <span className="text-blue-400">Multiple Delivery Needs.</span>
+                  </h2>
+                </div>
+                <Link
+                  to="/services"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white/80 transition-all hover:border-blue-400/40 hover:bg-blue-500/10 hover:text-white"
+                >
+                  View all services
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
-              );
-            })}
-          </AnimatedContent>
+              </div>
+            </AnimatedContent>
+
+            <AnimatedContent
+              distance={50} duration={0.7} delay={0.1} stagger={0.08} threshold={0.1}
+              className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {SERVICES.map((s, i) => {
+                const Icon = s.icon;
+                return (
+                  <Link
+                    key={s.title}
+                    to="/services"
+                    className="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/5 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:bg-blue-500/10 hover:shadow-[0_0_40px_-8px_rgba(59,130,246,0.4)]"
+                  >
+                    {/* Card number */}
+                    <span className="absolute right-4 top-4 text-5xl font-black text-white/5 select-none group-hover:text-blue-500/10 transition-colors">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {/* Icon */}
+                    <div className="grid size-12 place-items-center rounded-xl bg-blue-500/15 ring-1 ring-blue-500/30 transition-all group-hover:bg-blue-500/25 group-hover:ring-blue-400/50">
+                      <Icon className="size-5 text-blue-400" />
+                    </div>
+                    <h3 className="mt-5 font-bold text-white">{s.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-white/50">{s.copy}</p>
+                    <span className="mt-4 flex items-center gap-1 text-xs font-semibold text-blue-400 opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:gap-2">
+                      Learn more <ArrowRight className="size-3" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </AnimatedContent>
+          </div>
         </section>
 
         {/* ── How it works ── */}
