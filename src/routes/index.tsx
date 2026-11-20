@@ -28,6 +28,7 @@ import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
+import { CloudShader } from "@/components/ui/cloud-shader";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -268,6 +269,15 @@ function Index() {
               display: "block",
               marginLeft: "calc(50% - 50vw)",
             }}
+          />
+          {/* Cloud shader overlay — blends sky atmosphere over the animation */}
+          <CloudShader
+            className="pointer-events-none absolute inset-0 opacity-40 mix-blend-screen"
+            speed={0.4}
+            count={3}
+            cloudColor="#ffffff"
+            skyTopColor="#bfdbfe"
+            skyBottomColor="#ffffff"
           />
           {/* Gradient overlays */}
           <div className="pointer-events-none absolute inset-0">
