@@ -101,7 +101,7 @@ export function SiteFooter() {
       </div>
 
       {/* Giant watermark */}
-      <div className="pointer-events-none select-none overflow-hidden" aria-hidden>
+      <div className="pointer-events-none select-none overflow-hidden text-center" aria-hidden>
         <p
           className="whitespace-nowrap text-[20vw] font-black leading-none tracking-tighter text-white/[0.04]"
         >
