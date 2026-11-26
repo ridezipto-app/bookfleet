@@ -103,7 +103,7 @@ export function SiteFooter() {
       {/* Giant watermark */}
       <div className="pointer-events-none select-none overflow-hidden" aria-hidden>
         <p
-          className="whitespace-nowrap text-[16vw] font-black leading-none tracking-tighter text-white/[0.04]"
+          className="whitespace-nowrap text-[20vw] font-black leading-none tracking-tighter text-white/[0.04]"
         >
           bookfleet
         </p>
