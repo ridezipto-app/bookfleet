@@ -104,7 +104,6 @@ export function SiteFooter() {
       <div className="pointer-events-none select-none overflow-hidden" aria-hidden>
         <p
           className="whitespace-nowrap text-[22vw] font-black leading-none tracking-tighter text-white/[0.04]"
-          style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}
         >
           bookfleet
         </p>
