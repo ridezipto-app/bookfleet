@@ -218,10 +218,10 @@ function Index() {
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <button
                   onClick={handleBook}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-foreground py-3 pl-6 pr-2.5 text-sm font-bold text-background shadow-lg transition-opacity hover:opacity-85"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-blue-600 py-3 pl-6 pr-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-opacity hover:opacity-85"
                 >
                   Book a Delivery
-                  <span className="grid size-8 place-items-center rounded-full bg-brand transition-transform duration-200 group-hover:translate-x-1">
+                  <span className="grid size-8 place-items-center rounded-full bg-white/20 transition-transform duration-200 group-hover:translate-x-1">
                     <ArrowRight className="size-4 text-white" />
                   </span>
                 </button>
@@ -800,7 +800,7 @@ function Index() {
       <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-white/95 px-4 pb-5 pt-3 backdrop-blur-md md:hidden">
         <button
           onClick={handleBook}
-          className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-brand py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/30 transition-opacity active:opacity-80"
+          className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-opacity active:opacity-80"
         >
           Book a Delivery
           <span className="grid size-7 place-items-center rounded-xl bg-white/20 transition-transform duration-200 group-hover:translate-x-0.5">

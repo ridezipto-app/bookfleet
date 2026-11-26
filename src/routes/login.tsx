@@ -76,7 +76,7 @@ function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f3]"
+    <div className="h-screen overflow-hidden bg-[#f5f5f3] flex flex-col"
       style={{
         backgroundImage: "radial-gradient(circle, #d1d5db 1px, transparent 1px)",
         backgroundSize: "24px 24px",
@@ -85,11 +85,11 @@ function LoginPage() {
       <SiteHeader />
 
       {/* Card */}
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
-        <div className="overflow-hidden rounded-3xl shadow-2xl border border-border flex flex-col lg:flex-row min-h-[580px]">
+      <div className="flex-1 flex items-center justify-center px-4 py-6 overflow-hidden">
+        <div className="w-full max-w-5xl overflow-hidden rounded-3xl shadow-2xl border border-border flex flex-col lg:flex-row" style={{ maxHeight: "calc(100vh - 160px)" }}>
 
           {/* ── Left — Form ── */}
-          <div className="flex-1 bg-white px-8 py-10 sm:px-12 sm:py-12 flex flex-col justify-center">
+          <div className="flex-1 bg-white px-8 py-6 sm:px-12 sm:py-8 flex flex-col justify-center overflow-y-auto">
             {/* Badge */}
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-[#f5f5f3] px-4 py-2 text-xs font-medium text-muted-foreground">
               <MapPin className="size-3.5 text-brand shrink-0" />
@@ -167,7 +167,7 @@ function LoginPage() {
                           value={digit}
                           onChange={(e) => handleOtpChange(i, e.target.value)}
                           onKeyDown={(e) => handleOtpKey(i, e)}
-                          className="flex-1 aspect-square rounded-xl border border-border bg-white text-center text-xl font-extrabold shadow-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
+                          className="h-12 w-12 shrink-0 rounded-xl border border-border bg-white text-center text-xl font-extrabold shadow-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
                         />
                       ))}
                     </div>
