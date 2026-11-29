@@ -277,57 +277,84 @@ function ServicesPage() {
         </section>
 
         {/* ── Vehicle showcase ── */}
-        <section className="bg-[#f8f9ff] py-24">
-          <div className="container-page">
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <section className="relative overflow-hidden bg-[#0a0f1e] py-24 text-white">
+          {/* Background glow */}
+          <div className="pointer-events-none absolute -left-60 top-1/2 size-[500px] -translate-y-1/2 rounded-full bg-blue-600/10 blur-[120px]" />
+          <div className="pointer-events-none absolute -right-60 top-1/2 size-[400px] -translate-y-1/2 rounded-full bg-blue-400/8 blur-[100px]" />
+
+          <div className="container-page relative z-10">
+            {/* Header */}
+            <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Our fleet</span>
-                <h2 className="mt-2 text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-blue-400">Our fleet</span>
+                <h2 className="mt-2 text-4xl font-extrabold tracking-tight text-white md:text-5xl">
                   Pick your vehicle.
                 </h2>
-                <p className="mt-3 max-w-md text-base text-slate-500">
+                <p className="mt-3 max-w-md text-base text-white/40">
                   Every vehicle comes with a verified partner, live tracking, and transparent pricing.
                 </p>
               </div>
               <Link
                 to="/login"
-                className="group inline-flex items-center gap-2 rounded-full border border-blue-600/30 bg-white px-5 py-2.5 text-sm font-semibold text-blue-600 shadow-sm transition-all hover:bg-blue-600 hover:text-white"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white/80 backdrop-blur-sm transition-all hover:border-blue-500/50 hover:bg-blue-600 hover:text-white"
               >
                 Get fare estimate <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
 
+            {/* Cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {VEHICLES.map((v) => (
+              {VEHICLES.map((v, i) => (
                 <div
                   key={v.id}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/20 hover:shadow-[0_12px_32px_-8px_rgba(59,130,246,0.18)]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/5 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/40 hover:bg-white/10 hover:shadow-[0_20px_40px_-12px_rgba(59,130,246,0.25)]"
                 >
-                  {/* Vehicle image */}
-                  <div className="flex h-28 items-center justify-center rounded-xl bg-slate-50">
+                  {/* Subtle index */}
+                  <span className="absolute right-4 top-4 font-mono text-[11px] font-bold text-white/15">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  {/* Vehicle image on dark pill */}
+                  <div className="flex h-28 items-center justify-center rounded-xl bg-white/8 ring-1 ring-white/10">
                     <img
                       src={VEHICLE_IMAGES[v.id] ?? "/assets/bike.png"}
                       alt={v.name}
-                      className="h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-110"
+                      className="h-20 w-auto object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
-                  <h3 className="mt-4 font-extrabold text-foreground">{v.name}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{v.bestFor}</p>
-                  <div className="mt-4 flex items-end justify-between border-t border-slate-100 pt-4">
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Capacity</p>
-                      <p className="mt-0.5 text-xs font-semibold text-foreground">{v.capacity}</p>
+
+                  <h3 className="mt-4 text-base font-extrabold text-white">{v.name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-white/35">{v.bestFor}</p>
+
+                  {/* Specs */}
+                  <div className="mt-4 space-y-2 border-t border-white/8 pt-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-white/30">Capacity</span>
+                      <span className="text-xs font-bold text-white/70">{v.capacity}</span>
                     </div>
-                    <div className="text-right">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">From</p>
-                      <p className="mt-0.5 text-sm font-extrabold text-brand">₹{v.baseFare}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-white/30">Dimensions</span>
+                      <span className="text-xs font-bold text-white/70">{v.size}</span>
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-[10px] font-semibold uppercase tracking-widest text-white/30">Base fare</span>
+                      <span className="text-base font-extrabold text-blue-400">₹{v.baseFare}</span>
                     </div>
                   </div>
+
+                  {/* Book CTA — appears on hover */}
+                  <Link
+                    to="/login"
+                    className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-blue-600/0 py-2.5 text-xs font-bold text-blue-400 ring-1 ring-blue-500/20 transition-all duration-200 group-hover:bg-blue-600 group-hover:text-white group-hover:ring-0"
+                  >
+                    Book now <ArrowRight className="size-3" />
+                  </Link>
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-xs text-slate-400">
-              * Indicative base fares. Final fare calculated by distance and applicable charges.
+
+            <p className="mt-6 text-center text-xs text-white/20">
+              * Base fares are reference prices. Final fare depends on distance. Prices subject to change without prior notice.
             </p>
           </div>
         </section>

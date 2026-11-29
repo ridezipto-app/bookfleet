@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { LineBeams } from "@/components/ui/line-beams";
 
 const LINKS = {
   Pages: [
@@ -33,7 +34,8 @@ const LINKS = {
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-[#0d0d0d] text-white">
+    <footer className="relative isolate overflow-hidden bg-[#0d0d0d] text-white">
+      <LineBeams beamColor="#f08a3c" duration={2} />
 
       {/* Top section */}
       <div className="container-page relative z-10 pt-16 pb-12">

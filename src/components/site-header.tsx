@@ -128,11 +128,11 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
               <div className="flex shrink-0 items-center gap-2">
                 <button
                   onClick={handleBookNow}
-                  className="group hidden items-center gap-2 rounded-full bg-brand py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
+                  className="group hidden items-center gap-2 rounded-full bg-blue-600 py-2 pl-5 pr-2 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:flex"
                 >
                   Book now
-                  <span className="grid size-7 place-items-center rounded-full bg-white transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="size-3.5 text-brand" />
+                  <span className="grid size-7 place-items-center rounded-full bg-white/20 transition-transform duration-200 group-hover:translate-x-1">
+                    <ArrowRight className="size-3.5 text-white" />
                   </span>
                 </button>
 
@@ -212,10 +212,10 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
         <div className="border-t border-border px-6 py-5">
           <button
             onClick={handleBookNow}
-            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-foreground py-3.5 pl-6 pr-3 text-sm font-bold text-background transition-opacity hover:opacity-85"
+            className="flex w-full items-center justify-center gap-2.5 rounded-full bg-blue-600 py-3.5 pl-6 pr-3 text-sm font-bold text-white transition-opacity hover:opacity-85"
           >
             Book a Delivery
-            <span className="grid size-8 place-items-center rounded-full bg-brand">
+            <span className="grid size-8 place-items-center rounded-full bg-white/20">
               <ArrowRight className="size-4 text-white" />
             </span>
           </button>

@@ -226,3 +226,17 @@
     box-shadow: var(--shadow-lift);
   }
 }
+
+/* LineBeams animation */
+@keyframes lb-beam {
+  from { stroke-dashoffset: 35; }
+  to   { stroke-dashoffset: -1000; }
+}
+
+.lb-beam {
+  animation: lb-beam var(--lb-duration, 1.5s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-beam { animation: none; }
+}
