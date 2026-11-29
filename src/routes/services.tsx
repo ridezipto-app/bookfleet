@@ -15,7 +15,6 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
-import heroTruck from "@/assets/hero-truck.jpg";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -132,29 +131,29 @@ function ServicesPage() {
       <main>
 
         {/* ── Hero ── */}
-        <section className="relative flex min-h-[600px] items-end overflow-hidden">
+        <section className="relative flex min-h-[600px] items-center overflow-hidden">
           <img
-            src={heroTruck}
+            src="/assets/services-hero.png"
             alt="Bookfleet delivery services"
-            className="absolute inset-0 size-full object-cover object-center scale-105"
+            className="absolute inset-0 size-full object-cover object-center"
           />
-          {/* Layered overlays */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
+          {/* Left-side dark gradient for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10" />
 
-          <div className="container-page relative z-10 pb-20 pt-48">
-            <div className="max-w-2xl">
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-                <Zap className="size-3.5 text-brand" />
+          <div className="container-page relative z-10 pb-16 pt-40">
+            <div className="max-w-xl">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                <Zap className="size-3.5 text-blue-400" />
                 7 service categories · Pan India
               </div>
               <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-6xl lg:text-7xl">
                 Every delivery.<br />
-                <em className="not-italic text-brand" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}>
+                <em className="not-italic text-blue-400" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}>
                   One platform.
                 </em>
               </h1>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/60">
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-white/65">
                 From a single document to a truckload of goods — Bookfleet has the right vehicle, the right partner, and the right price.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
@@ -181,8 +180,8 @@ function ServicesPage() {
                   { icon: CheckCircle2, label: "1,200+ verified partners" },
                   { icon: Zap, label: "Book in under 2 minutes" },
                 ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-sm text-white/50">
-                    <Icon className="size-4 text-brand" />
+                  <div key={label} className="flex items-center gap-2 text-sm text-white/55">
+                    <Icon className="size-4 text-blue-400" />
                     {label}
                   </div>
                 ))}

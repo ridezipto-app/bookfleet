@@ -748,44 +748,31 @@ function Index() {
         </section>
 
         {/* ── App download ── */}
-        <section className="bg-ink text-ink-foreground">
-          <div className="container-page grid items-center gap-10 py-20 lg:grid-cols-[1fr_auto]">
+        <section className="relative overflow-hidden text-white">
+          {/* Background illustration */}
+          <img
+            src="/assets/app-section-bg.png"
+            alt=""
+            aria-hidden
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+          {/* Dark overlay so text stays readable */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/20" />
+
+          <div className="container-page relative z-10 py-20">
             <AnimatedContent distance={50} duration={0.8} threshold={0.15}>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
-                Mobile app
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Prefer the App?</h2>
-              <p className="mt-3 max-w-md text-base opacity-65">
-                Get the complete Bookfleet experience with easier booking, live tracking and
-                order management on your phone.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <AppStoreLink />
-                <PlayStoreLink />
-              </div>
-            </div>
-            </AnimatedContent>
-            <AnimatedContent distance={50} duration={0.8} direction="horizontal" reverse threshold={0.15} className="hidden gap-3 lg:flex">
-              <div className="flex h-64 w-32 flex-col overflow-hidden rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 shadow-2xl">
-                <div className="h-1.5 w-full bg-brand/50" />
-                <div className="flex-1 space-y-2 p-3">
-                  <div className="h-3 w-3/4 rounded bg-ink-foreground/10" />
-                  <div className="h-3 w-1/2 rounded bg-ink-foreground/10" />
-                  <div className="mt-3 h-16 rounded-xl bg-brand/20" />
-                  <div className="h-3 rounded bg-ink-foreground/10" />
-                  <div className="h-3 w-5/6 rounded bg-ink-foreground/10" />
-                  <div className="mt-3 h-8 rounded-lg bg-brand/40" />
-                </div>
-              </div>
-              <div className="mt-8 flex h-64 w-32 flex-col overflow-hidden rounded-3xl border border-ink-foreground/10 bg-ink-foreground/5 shadow-2xl">
-                <div className="h-1.5 w-full bg-brand/50" />
-                <div className="flex-1 space-y-2 p-3">
-                  <div className="h-20 rounded-xl bg-brand/20" />
-                  <div className="h-3 w-3/4 rounded bg-ink-foreground/10" />
-                  <div className="h-3 w-1/2 rounded bg-ink-foreground/10" />
-                  <div className="mt-2 h-6 rounded-lg bg-brand/40" />
-                  <div className="h-6 rounded-lg bg-ink-foreground/10" />
+              <div className="max-w-lg">
+                <p className="text-xs font-bold uppercase tracking-[0.15em] text-blue-400">
+                  Mobile app
+                </p>
+                <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">Prefer the App?</h2>
+                <p className="mt-3 max-w-md text-base text-white/60">
+                  Get the complete Bookfleet experience with easier booking, live tracking and
+                  order management on your phone.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <AppStoreLink />
+                  <PlayStoreLink />
                 </div>
               </div>
             </AnimatedContent>

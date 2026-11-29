@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LineBeams } from "@/components/ui/line-beams";
+import { Phone } from "lucide-react";
 
 const LINKS = {
   Pages: [
@@ -34,8 +35,56 @@ const LINKS = {
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden bg-[#0d0d0d] text-white">
-      <LineBeams beamColor="#f08a3c" duration={2} />
+    <>
+      {/* ── Callback CTA ── */}
+      <section className="relative overflow-hidden py-16">
+        {/* Background illustration */}
+        <img
+          src="/assets/callback-bg.png"
+          alt=""
+          aria-hidden
+          className="absolute inset-0 size-full object-cover object-left"
+        />
+        {/* White fade from right so text side is clean */}
+        <div className="absolute inset-0 bg-gradient-to-l from-white via-white/95 to-white/40" />
+
+        <div className="container-page relative z-10">
+          <p className="mb-8 text-center text-xs font-black uppercase tracking-[0.25em] text-slate-400">
+            For any more query
+          </p>
+          <h2 className="mb-8 text-center text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
+            Have a question?{" "}
+            <em className="not-italic text-blue-600" style={{ fontFamily: "'Playfair Display', Georgia, serif", fontStyle: "italic" }}>
+              Let's talk.
+            </em>
+          </h2>
+          <div className="flex justify-end">
+            <div className="w-full max-w-lg rounded-2xl border border-slate-100 bg-white/80 p-10 shadow-sm backdrop-blur-sm">
+              <p className="text-base leading-relaxed text-slate-500">
+                Reach out to us today to know more about our services and get the best logistics solutions tailored to your business needs. Our expert team is ready to help.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-md shadow-blue-600/20 transition-opacity hover:opacity-90"
+                >
+                  Request Callback
+                </Link>
+                <a
+                  href="tel:+919090029996"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-600"
+                >
+                  <Phone className="size-4" />
+                  +91 9090029996
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="relative isolate overflow-hidden bg-[#0d0d0d] text-white">
+      <LineBeams beamColor="#3b82f6" duration={2} />
 
       {/* Top section */}
       <div className="container-page relative z-10 pt-16 pb-12">
@@ -112,6 +161,7 @@ export function SiteFooter() {
       </div>
 
     </footer>
+    </>
   );
 }
 
