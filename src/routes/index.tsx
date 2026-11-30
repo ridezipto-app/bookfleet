@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { AvatarCircles } from "@/components/ui/avatar-circles";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
   ArrowRight,
@@ -253,12 +254,17 @@ function Index() {
                   <Star className="size-4 fill-yellow-400 text-yellow-400" />
                   <span className="text-sm font-semibold">4.8 avg rating</span>
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
-                  <div className="flex -space-x-1.5">
-                    {["bg-brand", "bg-orange-400", "bg-purple-400"].map((c, i) => (
-                      <div key={i} className={`size-5 rounded-full border-2 border-white ${c}`} />
-                    ))}
-                  </div>
+                <div className="inline-flex items-center gap-3 rounded-2xl border border-black/8 bg-white px-4 py-2.5 shadow-sm">
+                  <AvatarCircles
+                    numPeople={1200}
+                    avatarUrls={[
+                      { imageUrl: "https://i.pravatar.cc/40?img=11", profileUrl: "#" },
+                      { imageUrl: "https://i.pravatar.cc/40?img=32", profileUrl: "#" },
+                      { imageUrl: "https://i.pravatar.cc/40?img=47", profileUrl: "#" },
+                      { imageUrl: "https://i.pravatar.cc/40?img=68", profileUrl: "#" },
+                    ]}
+                    className="[&_img]:h-7 [&_img]:w-7 [&_a:last-child]:h-7 [&_a:last-child]:w-7 [&_a:last-child]:text-[10px]"
+                  />
                   <span className="text-sm font-semibold">1,200+ partners</span>
                 </div>
               </div>
