@@ -102,7 +102,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
             <PulsatingButton
               onClick={handleBookNow}
               className="rounded-full bg-black px-5 py-2 text-sm font-bold text-white"
-              pulseColor="#000000"
+              pulseColor="rgba(0,0,0,0.5)"
               duration="1.8s"
             >
               Book now
