@@ -101,8 +101,8 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           ctaNode={
             <PulsatingButton
               onClick={handleBookNow}
-              className="rounded-full bg-blue-600 px-5 py-2 text-sm font-bold text-white"
-              pulseColor="#2563eb"
+              className="rounded-full bg-black px-5 py-2 text-sm font-bold text-white"
+              pulseColor="#000000"
               duration="1.8s"
             >
               Book now

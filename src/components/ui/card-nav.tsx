@@ -418,7 +418,7 @@ export function CardNav({
           )}
 
           {ctaNode && !narrow && (
-            <div className="card-nav__cta-slot" style={{ justifySelf: 'end' }}>{ctaNode}</div>
+            <div className="card-nav__cta-slot">{ctaNode}</div>
           )}
           {!ctaNode && cta && !narrow && ctaButton(cta, false)}
         </div>
