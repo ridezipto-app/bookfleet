@@ -384,7 +384,7 @@ function BusinessPage() {
             className="absolute inset-0 size-full object-cover object-center"
           />
           {/* Dark overlay so text is readable */}
-          <div className="absolute inset-0 bg-black/60" />
+          <div className="absolute inset-0 bg-black/75" />
           <div className="container-page relative z-10 flex flex-col items-center gap-6 text-center">
             <Building2 className="size-10 text-brand" />
             <h2 className="text-3xl font-extrabold">Want to book a delivery right now?</h2>
