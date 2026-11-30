@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LineBeams } from "@/components/ui/line-beams";
 import { Phone } from "lucide-react";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { PulsatingButton } from "@/components/ui/pulsating-button";
 
 const LINKS = {
   Pages: [
@@ -66,15 +66,14 @@ export function SiteFooter() {
                 Reach out to us today to know more about our services and get the best logistics solutions tailored to your business needs. Our expert team is ready to help.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <InteractiveHoverButton
+                <PulsatingButton
                   onClick={() => navigate({ to: "/contact" })}
-                  className="rounded-xl bg-blue-600 border-blue-600/30 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-md shadow-blue-600/20"
-                  dotColor="#ffffff"
-                  revealBg="#2563eb"
-                  revealText="#ffffff"
+                  className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-md shadow-blue-600/20"
+                  pulseColor="rgba(37,99,235,0.5)"
+                  duration="1.8s"
                 >
                   Request Callback
-                </InteractiveHoverButton>
+                </PulsatingButton>
                 <a
                   href="tel:+919090029996"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-600"
