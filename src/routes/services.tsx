@@ -15,6 +15,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { VEHICLES } from "@/lib/porter-data";
+import SpotlightCard from "@/components/ui/spotlight-card";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -304,9 +305,11 @@ function ServicesPage() {
             {/* Cards */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {VEHICLES.map((v, i) => (
-                <div
+                <SpotlightCard
                   key={v.id}
-                  className="group relative overflow-hidden rounded-2xl border border-white/8 bg-white/5 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-500/40 hover:bg-white/10 hover:shadow-[0_20px_40px_-12px_rgba(59,130,246,0.25)]"
+                  theme="dark"
+                  className="group relative overflow-hidden transition-all duration-300 hover:-translate-y-1.5"
+                  style={{ padding: '1.25rem', borderRadius: '1rem' }}
                 >
                   {/* Subtle index */}
                   <span className="absolute right-4 top-4 font-mono text-[11px] font-bold text-white/15">
@@ -348,7 +351,7 @@ function ServicesPage() {
                   >
                     Book now <ArrowRight className="size-3" />
                   </Link>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
 
@@ -411,14 +414,16 @@ function ServicesPage() {
                     { value: "2 min", label: "Avg booking time", icon: Zap },
                     { value: "24/7", label: "Priority support", icon: Building2 },
                   ].map(({ value, label, icon: Icon }) => (
-                    <div
+                    <SpotlightCard
                       key={label}
-                      className="flex flex-col gap-2 rounded-2xl border border-white/8 bg-white/5 p-5 backdrop-blur-sm"
+                      theme="dark"
+                      className="flex flex-col gap-2"
+                      style={{ padding: '1.25rem', borderRadius: '1rem' }}
                     >
                       <Icon className="size-4 text-brand" />
                       <p className="text-2xl font-extrabold text-white">{value}</p>
                       <p className="text-xs leading-tight text-white/40">{label}</p>
-                    </div>
+                    </SpotlightCard>
                   ))}
                 </div>
               </div>

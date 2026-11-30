@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
 import { Button as StatefulButton } from "@/components/ui/stateful-button";
+import SpotlightCard from "@/components/ui/spotlight-card";
 
 export const Route = createFileRoute("/business")({
   head: () => ({
@@ -149,16 +150,17 @@ function BusinessPage() {
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map(({ icon: Icon, title, copy }) => (
-              <div
+              <SpotlightCard
                 key={title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+                theme="light"
+                style={{ padding: '1.5rem', borderRadius: '1rem' }}
               >
                 <div className="grid size-11 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
                   <Icon className="size-5 text-brand" />
                 </div>
                 <h3 className="mt-4 font-bold">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy}</p>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </section>
@@ -235,10 +237,15 @@ function BusinessPage() {
             </div>
 
             {/* Form */}
+            <SpotlightCard
+              theme="light"
+              className="h-fit"
+              style={{ padding: 0, borderRadius: '1rem' }}
+            >
             <form
               ref={formRef}
               onSubmit={(e) => e.preventDefault()}
-              className="h-fit rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-lift)]"
+              className="p-7"
             >
               <h2 className="text-xl font-extrabold">Submit Partnership Request</h2>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -363,6 +370,7 @@ function BusinessPage() {
                 Submit Partnership Request
               </StatefulButton>
             </form>
+            </SpotlightCard>
           </div>
         </section>
 

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { Button as StatefulButton } from "@/components/ui/stateful-button";
+import SpotlightCard from "@/components/ui/spotlight-card";
 import {
   ArrowLeft,
   ArrowRight,
@@ -403,11 +404,11 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
+    <SpotlightCard theme="light" style={{ padding: '1.5rem', borderRadius: '1rem' }}>
       <h2 className="text-lg font-extrabold">{title}</h2>
       <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>
       <div className="mt-5 space-y-4">{children}</div>
-    </div>
+    </SpotlightCard>
   );
 }
 

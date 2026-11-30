@@ -12,6 +12,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
+import SpotlightCard from "@/components/ui/spotlight-card";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -144,16 +145,17 @@ function AboutPage() {
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {VALUES.map(({ icon: Icon, title, copy }) => (
-                <div
+                <SpotlightCard
                   key={title}
-                  className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+                  theme="light"
+                  style={{ padding: '1.5rem', borderRadius: '1rem' }}
                 >
                   <div className="grid size-11 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
                     <Icon className="size-5 text-brand" />
                   </div>
                   <h3 className="mt-4 font-bold">{title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy}</p>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>
@@ -166,7 +168,7 @@ function AboutPage() {
             <h2 className="mt-2 text-3xl font-extrabold md:text-4xl">The team behind Bookfleet</h2>
           </div>
           <div className="mt-12 flex justify-center">
-            <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center shadow-[var(--shadow-card)]">
+            <SpotlightCard theme="light" className="w-full max-w-sm text-center" style={{ padding: '2rem', borderRadius: '1rem' }}>
               <div className="mx-auto grid size-20 place-items-center rounded-2xl bg-brand/10 ring-2 ring-brand/20">
                 <span className="font-display text-3xl font-extrabold text-brand">A</span>
               </div>
@@ -176,7 +178,7 @@ function AboutPage() {
                 Building Bookfleet with a vision to create a technology-driven, scalable hyperlocal
                 logistics network that empowers businesses and delivery partners across India.
               </p>
-            </div>
+            </SpotlightCard>
           </div>
         </section>
 
@@ -191,15 +193,17 @@ function AboutPage() {
             </div>
             <div className="mt-12 flex flex-wrap justify-center gap-4">
               {TRUST_ITEMS.map(({ icon: Icon, label }) => (
-                <div
+                <SpotlightCard
                   key={label}
-                  className="flex items-center gap-3 rounded-xl border border-ink-foreground/10 bg-ink-foreground/5 px-5 py-4"
+                  theme="dark"
+                  className="flex items-center gap-3"
+                  style={{ padding: '1rem 1.25rem', borderRadius: '0.75rem' }}
                 >
                   <div className="grid size-9 place-items-center rounded-lg bg-brand/20">
                     <Icon className="size-4 text-brand" />
                   </div>
                   <p className="text-sm font-semibold">{label}</p>
-                </div>
+                </SpotlightCard>
               ))}
             </div>
           </div>

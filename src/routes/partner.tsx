@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { BarChart2, Clock, Headphones, IndianRupee, Smartphone, ShieldCheck, Truck } from "lucide-react";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
+import SpotlightCard from "@/components/ui/spotlight-card";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
@@ -122,7 +123,7 @@ function PartnerPage() {
             </div>
 
             {/* Right — CTA card */}
-            <div className="h-fit rounded-2xl bg-card p-7 text-foreground shadow-[0_8px_48px_-12px_rgba(0,0,0,0.35)]">
+            <SpotlightCard theme="light" className="h-fit text-foreground" style={{ padding: '1.75rem', borderRadius: '1rem' }}>
               <h2 className="text-2xl font-extrabold">Ready to get started?</h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 Complete a quick 3-step online registration — personal details, vehicle
@@ -153,7 +154,7 @@ function PartnerPage() {
               <p className="mt-3 text-center text-[11px] text-muted-foreground">
                 Takes about 3 minutes · 100% online
               </p>
-            </div>
+            </SpotlightCard>
           </div>
         </section>
 
@@ -169,9 +170,11 @@ function PartnerPage() {
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map(({ icon: Icon, title, copy }) => (
-              <div
+              <SpotlightCard
                 key={title}
-                className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-card)]"
+                theme="light"
+                className="flex gap-4"
+                style={{ padding: '1.25rem', borderRadius: '1rem' }}
               >
                 <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand/10 ring-1 ring-brand/20">
                   <Icon className="size-5 text-brand" />
@@ -180,7 +183,7 @@ function PartnerPage() {
                   <h3 className="font-bold">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{copy}</p>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </section>

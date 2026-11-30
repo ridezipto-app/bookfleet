@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button as StatefulButton } from "@/components/ui/stateful-button";
+import SpotlightCard from "@/components/ui/spotlight-card";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -134,10 +135,11 @@ function ContactPage() {
           </div>
 
           {/* Right — form */}
+          <SpotlightCard theme="light" className="h-fit" style={{ padding: 0, borderRadius: '1rem' }}>
           <form
             ref={formRef}
             onSubmit={(e) => e.preventDefault()}
-            className="h-fit rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-lift)]"
+            className="p-7"
           >
             <h2 className="text-xl font-extrabold">Send a message</h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -196,6 +198,7 @@ function ContactPage() {
               Send message
             </StatefulButton>
           </form>
+          </SpotlightCard>
         </section>
       </main>
       <SiteFooter />

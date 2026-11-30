@@ -26,6 +26,7 @@ import {
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import SpotlightCard from "@/components/ui/spotlight-card";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
@@ -569,8 +570,9 @@ function Index() {
                     key={v.id}
                     to="/"
                     hash="book"
-                    className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-all duration-200 hover:border-brand/40 hover:shadow-[var(--shadow-card)]"
+                    className="group block"
                   >
+                  <SpotlightCard theme="light" className="flex flex-col group-hover:[--spotlight-card-border:rgba(37,99,235,0.3)]" style={{ padding: '1.25rem', borderRadius: '1rem' }}>
                     <div className="flex items-start justify-between">
                       <div className="flex h-14 items-center">
                         <img
@@ -599,6 +601,7 @@ function Index() {
                         <span className="text-xs font-extrabold text-brand">₹{v.baseFare}</span>
                       </div>
                     </div>
+                  </SpotlightCard>
                   </Link>
                 ))}
               </AnimatedContent>
@@ -624,9 +627,11 @@ function Index() {
             </AnimatedContent>
             <AnimatedContent distance={50} duration={0.7} delay={0.1} stagger={0.08} threshold={0.1} className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {WHY_FEATURES.map(({ icon: Icon, title, copy }) => (
-                <div
+                <SpotlightCard
                   key={title}
-                  className="flex gap-4 rounded-2xl border border-ink-foreground/10 bg-ink-foreground/5 p-5"
+                  theme="dark"
+                  className="flex gap-4"
+                  style={{ padding: '1.25rem', borderRadius: '1rem' }}
                 >
                   <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/20 ring-1 ring-brand/30">
                     <Icon className="size-5 text-brand" />
@@ -635,7 +640,7 @@ function Index() {
                     <h3 className="font-bold">{title}</h3>
                     <p className="mt-0.5 text-sm opacity-60">{copy}</p>
                   </div>
-                </div>
+                </SpotlightCard>
               ))}
             </AnimatedContent>
           </div>
@@ -644,7 +649,7 @@ function Index() {
         {/* ── Business section ── */}
         <section className="container-page py-20">
           <AnimatedContent distance={50} duration={0.8} threshold={0.1}>
-          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)]">
+          <SpotlightCard theme="light" className="overflow-hidden" style={{ padding: 0, borderRadius: '1.5rem' }}>
             <div className="grid lg:grid-cols-2">
               <div className="p-10 lg:p-14">
                 <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand">
@@ -686,20 +691,22 @@ function Index() {
                     { icon: IndianRupee, label: "Transparent" },
                     { icon: Users, label: "Scalable" },
                   ].map(({ icon: Icon, label }) => (
-                    <div
+                    <SpotlightCard
                       key={label}
-                      className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center shadow-[var(--shadow-card)]"
+                      theme="light"
+                      className="flex flex-col items-center gap-3 text-center"
+                      style={{ padding: '1.25rem', borderRadius: '1rem' }}
                     >
                       <div className="grid size-10 place-items-center rounded-xl bg-brand/10">
                         <Icon className="size-5 text-brand" />
                       </div>
                       <p className="text-xs font-bold">{label}</p>
-                    </div>
+                    </SpotlightCard>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
           </AnimatedContent>
         </section>
 
@@ -740,15 +747,17 @@ function Index() {
                 { icon: IndianRupee, label: "Earnings Tracking" },
                 { icon: Smartphone, label: "Digital Onboarding" },
               ].map(({ icon: Icon, label }) => (
-                <div
+                <SpotlightCard
                   key={label}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center shadow-[var(--shadow-card)]"
+                  theme="light"
+                  className="flex flex-col items-center gap-3 text-center"
+                  style={{ padding: '1.25rem', borderRadius: '1rem' }}
                 >
                   <div className="grid size-10 place-items-center rounded-xl bg-brand/10">
                     <Icon className="size-5 text-brand" />
                   </div>
                   <p className="text-xs font-bold">{label}</p>
-                </div>
+                </SpotlightCard>
               ))}
             </AnimatedContent>
           </div>

@@ -14,6 +14,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { loadBookings, type Booking } from "@/lib/porter-data";
+import SpotlightCard from "@/components/ui/spotlight-card";
 
 export const Route = createFileRoute("/track")({
   head: () => ({
@@ -119,9 +120,10 @@ function TrackPage() {
               const bookedAt = new Date(b.createdAt);
 
               return (
-                <article
+                <SpotlightCard
                   key={b.id}
-                  className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-card)]"
+                  theme="light"
+                  style={{ padding: '1.5rem', borderRadius: '1rem' }}
                 >
                   {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -200,7 +202,7 @@ function TrackPage() {
                       </div>
                     ))}
                   </div>
-                </article>
+                </SpotlightCard>
               );
             })}
           </div>
