@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 import {
   ArrowRight,
@@ -216,15 +217,12 @@ function Index() {
 
               {/* CTAs */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <button
+                <InteractiveHoverButton
                   onClick={handleBook}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-blue-600 py-3 pl-6 pr-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition-opacity hover:opacity-85"
+                  className="border-black/20 bg-black text-white [&_.bg-primary]:bg-white [&_.text-primary-foreground]:text-black shadow-lg shadow-black/20 py-3 text-sm font-bold"
                 >
                   Book a Delivery
-                  <span className="grid size-8 place-items-center rounded-full bg-white/20 transition-transform duration-200 group-hover:translate-x-1">
-                    <ArrowRight className="size-4 text-white" />
-                  </span>
-                </button>
+                </InteractiveHoverButton>
                 <Link
                   to="/partner-onboarding"
                   className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
