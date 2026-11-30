@@ -34,8 +34,15 @@ function ContactPage() {
       <SiteHeader overlay />
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden rounded-b-3xl bg-ink text-ink-foreground">
-          <div className="absolute inset-0 bg-gradient-to-br from-ink via-ink to-ink/80" />
+        <section className="relative overflow-hidden rounded-b-3xl text-ink-foreground">
+          <img
+            src="/assets/contact-hero-bg.png"
+            alt=""
+            aria-hidden
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="container-page relative pb-24 pt-44">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Support</p>
             <h1 className="mt-3 text-4xl font-extrabold leading-tight md:text-5xl">

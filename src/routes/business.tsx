@@ -119,12 +119,12 @@ function BusinessPage() {
         {/* ── Hero ── */}
         <section className="relative min-h-[520px] overflow-hidden rounded-b-3xl">
           <img
-            src={heroTruck}
-            alt="Business delivery with Bookfleet"
+            src="/assets/business-hero-bg.png"
+            alt="Bookfleet business team"
             className="absolute inset-0 size-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
           <div className="container-page relative pb-16 pt-44 text-ink-foreground">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand">Business</p>

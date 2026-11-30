@@ -64,12 +64,12 @@ function PartnerPage() {
         {/* ── Hero ── */}
         <section className="relative min-h-[520px] overflow-hidden rounded-b-3xl text-ink-foreground">
           <img
-            src={heroTruck}
-            alt="Delivery partner on the road"
+            src="/assets/partner-hero-bg.png"
+            alt="Bookfleet delivery partners"
             className="absolute inset-0 size-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
           <div className="container-page relative grid items-center gap-8 pb-12 pt-44 lg:grid-cols-[1fr_460px]">
             {/* Left — text */}
@@ -208,8 +208,16 @@ function PartnerPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="bg-ink py-16 text-ink-foreground">
-          <div className="container-page flex flex-col items-center gap-6 text-center">
+        <section className="relative overflow-hidden py-16 text-ink-foreground">
+          <img
+            src="/assets/city-bg.png"
+            alt=""
+            aria-hidden
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+          {/* Dark overlay so text stays readable over the light illustration */}
+          <div className="absolute inset-0 bg-black/70" />
+          <div className="container-page relative z-10 flex flex-col items-center gap-6 text-center">
             <ShieldCheck className="size-10 text-brand" />
             <h2 className="text-3xl font-extrabold">Ready to start earning?</h2>
             <p className="max-w-md opacity-65">
