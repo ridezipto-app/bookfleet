@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BarChart2, Clock, Headphones, IndianRupee, Smartphone, ShieldCheck, Truck } from "lucide-react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { BarChart2, Clock, Headphones, IndianRupee, Smartphone, ShieldCheck, Truck } from "lucide-react";
+import { PulsatingButton } from "@/components/ui/pulsating-button";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
@@ -57,6 +58,7 @@ const BENEFITS = [
 ];
 
 function PartnerPage() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen">
       <SiteHeader overlay />
@@ -101,13 +103,15 @@ function PartnerPage() {
                 ))}
               </div>
 
-              <div className="mt-8 flex gap-3">
-                <Link
-                  to="/partner-onboarding"
-                  className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              <div className="mt-8 flex flex-wrap gap-3">
+                <PulsatingButton
+                  onClick={() => navigate({ to: "/partner-onboarding" })}
+                  className="rounded-full bg-brand px-6 py-3 text-sm font-bold text-white"
+                  pulseColor="rgba(37,99,235,0.5)"
+                  duration="1.8s"
                 >
-                  Join as a Delivery Partner <ArrowRight className="size-4" />
-                </Link>
+                  Join as a Delivery Partner
+                </PulsatingButton>
                 <a
                   href="#"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
@@ -138,12 +142,14 @@ function PartnerPage() {
                   </li>
                 ))}
               </ul>
-              <Link
-                to="/partner-onboarding"
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              <PulsatingButton
+                onClick={() => navigate({ to: "/partner-onboarding" })}
+                className="mt-7 w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-white"
+                pulseColor="rgba(37,99,235,0.5)"
+                duration="1.8s"
               >
-                Start Registration <ArrowRight className="size-4" />
-              </Link>
+                Start Registration
+              </PulsatingButton>
               <p className="mt-3 text-center text-[11px] text-muted-foreground">
                 Takes about 3 minutes · 100% online
               </p>
@@ -224,12 +230,14 @@ function PartnerPage() {
               Join the Bookfleet delivery partner network today.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Link
-                to="/partner-onboarding"
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-opacity hover:opacity-90"
+              <PulsatingButton
+                onClick={() => navigate({ to: "/partner-onboarding" })}
+                className="rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white"
+                pulseColor="rgba(37,99,235,0.5)"
+                duration="1.8s"
               >
-                Join as a Delivery Partner <ArrowRight className="size-4" />
-              </Link>
+                Join as a Delivery Partner
+              </PulsatingButton>
               <a
                 href="#"
                 className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 px-8 py-3.5 text-sm font-semibold text-ink-foreground transition-colors hover:bg-ink-foreground/10"
