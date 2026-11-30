@@ -220,7 +220,10 @@ function Index() {
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <InteractiveHoverButton
                   onClick={handleBook}
-                  className="border-black/20 bg-black text-white [&_.bg-primary]:bg-white [&_.text-primary-foreground]:text-black shadow-lg shadow-black/20 py-3 text-sm font-bold"
+                  className="border-black/20 bg-black text-white shadow-lg shadow-black/20 py-3 text-sm font-bold"
+                  dotColor="#ffffff"
+                  revealBg="#000000"
+                  revealText="#ffffff"
                 >
                   Book a Delivery
                 </InteractiveHoverButton>
