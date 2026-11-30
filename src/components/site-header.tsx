@@ -3,6 +3,7 @@ import { useAuth } from "@/lib/auth-context";
 import { MapPin, X } from "lucide-react";
 import { useState } from "react";
 import { CardNav, type CardNavItem } from "@/components/ui/card-nav";
+import { PulsatingButton } from "@/components/ui/pulsating-button";
 
 // Adapter: CardNav passes `href`, TanStack Router Link expects `to`
 function AppLink({ href, ...rest }: { href?: string; [k: string]: unknown }) {
@@ -97,7 +98,16 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           logoAlt="Bookfleet"
           logoHref="/"
           items={CARD_NAV_ITEMS}
-          cta={{ label: "Book now", onClick: handleBookNow }}
+          ctaNode={
+            <PulsatingButton
+              onClick={handleBookNow}
+              className="rounded-full bg-blue-600 px-5 py-2 text-sm font-bold text-white"
+              pulseColor="#2563eb"
+              duration="1.8s"
+            >
+              Book now
+            </PulsatingButton>
+          }
           theme="light"
           surface="glass"
           openOn="click"

@@ -108,6 +108,8 @@ export interface CardNavProps {
   ariaLabel?: string;
   className?: string;
   style?: CSSProperties;
+  /** Custom ReactNode rendered in the CTA slot instead of the built-in button */
+  ctaNode?: ReactNode;
 }
 
 const DEFAULT_ITEMS: CardNavItem[] = [
@@ -154,6 +156,7 @@ export function CardNav({
   ariaLabel = 'Main',
   className = '',
   style,
+  ctaNode,
 }: CardNavProps) {
   const contentId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -414,7 +417,10 @@ export function CardNav({
             </LinkComponent>
           )}
 
-          {cta && !narrow && ctaButton(cta, false)}
+          {ctaNode && !narrow && (
+            <div className="card-nav__cta-slot" style={{ justifySelf: 'end' }}>{ctaNode}</div>
+          )}
+          {!ctaNode && cta && !narrow && ctaButton(cta, false)}
         </div>
 
         <div ref={contentRef} id={contentId} className="card-nav__content" aria-hidden={!open}>
