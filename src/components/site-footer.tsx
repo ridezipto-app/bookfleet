@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { LineBeams } from "@/components/ui/line-beams";
 import { Phone } from "lucide-react";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 
 const LINKS = {
   Pages: [
@@ -34,6 +35,7 @@ const LINKS = {
 };
 
 export function SiteFooter() {
+  const navigate = useNavigate();
   return (
     <>
       {/* ── Callback CTA ── */}
@@ -64,12 +66,15 @@ export function SiteFooter() {
                 Reach out to us today to know more about our services and get the best logistics solutions tailored to your business needs. Our expert team is ready to help.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-md shadow-blue-600/20 transition-opacity hover:opacity-90"
+                <InteractiveHoverButton
+                  onClick={() => navigate({ to: "/contact" })}
+                  className="rounded-xl bg-blue-600 border-blue-600/30 py-3 text-sm font-bold uppercase tracking-widest text-white shadow-md shadow-blue-600/20"
+                  dotColor="#ffffff"
+                  revealBg="#2563eb"
+                  revealText="#ffffff"
                 >
                   Request Callback
-                </Link>
+                </InteractiveHoverButton>
                 <a
                   href="tel:+919090029996"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-600"
