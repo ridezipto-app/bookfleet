@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight, BarChart2, Building2, Clock, IndianRupee, Navigation2, Truck, Users } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 
 export const Route = createFileRoute("/business")({
   head: () => ({
@@ -95,20 +96,12 @@ function BusinessPage() {
   const [deliveries, setDeliveries] = useState(DELIVERY_RANGES[0]!);
   const [vehicleReq, setVehicleReq] = useState(VEHICLE_OPTIONS[0]!);
   const [message, setMessage] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    toast.success("Partnership request submitted!", {
-      description: "Our business team will contact you within one business day.",
-    });
-    setBusinessName("");
-    setContactPerson("");
-    setMobile("");
-    setEmail("");
-    setCity("");
-    setCategory(BUSINESS_CATEGORIES[0]!);
-    setDeliveries(DELIVERY_RANGES[0]!);
-    setVehicleReq(VEHICLE_OPTIONS[0]!);
+  function resetForm() {
+    setBusinessName(""); setContactPerson(""); setMobile(""); setEmail("");
+    setCity(""); setCategory(BUSINESS_CATEGORIES[0]!);
+    setDeliveries(DELIVERY_RANGES[0]!); setVehicleReq(VEHICLE_OPTIONS[0]!);
     setMessage("");
   }
 
@@ -243,7 +236,8 @@ function BusinessPage() {
 
             {/* Form */}
             <form
-              onSubmit={handleSubmit}
+              ref={formRef}
+              onSubmit={(e) => e.preventDefault()}
               className="h-fit rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-lift)]"
             >
               <h2 className="text-xl font-extrabold">Submit Partnership Request</h2>
@@ -354,12 +348,20 @@ function BusinessPage() {
                 </Field>
               </div>
 
-              <button
-                type="submit"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              <StatefulButton
+                type="button"
+                className="mt-6 w-full rounded-xl py-3.5 text-sm font-bold"
+                onClick={() => {
+                  if (!formRef.current?.reportValidity()) return;
+                  return new Promise<void>((resolve) => {
+                    toast.success("Partnership request submitted!", { description: "Our business team will contact you within one business day." });
+                    resetForm();
+                    setTimeout(resolve, 300);
+                  });
+                }}
               >
-                Submit Partnership Request <ArrowRight className="size-4" />
-              </button>
+                Submit Partnership Request
+              </StatefulButton>
             </form>
           </div>
         </section>

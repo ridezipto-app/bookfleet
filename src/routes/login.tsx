@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useState, useRef, useEffect } from "react";
-import { ArrowRight, ChevronLeft, Loader2, MapPin, Package, ShieldCheck, Truck, Zap } from "lucide-react";
+import { ChevronLeft, MapPin, Package, ShieldCheck, Truck, Zap } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { useAuth } from "@/lib/auth-context";
 import { Meteors } from "@/components/ui/meteors";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -37,9 +38,8 @@ function LoginPage() {
     return () => clearTimeout(id);
   }, [resendTimer]);
 
-  const handleSendOtp = async () => {
-    if (phone.length !== 10) { setError("Enter a valid 10-digit mobile number."); return; }
-    setError(""); setLoading(true);
+  const handleSendOtp = async (): Promise<void> => {
+    setLoading(true);
     await new Promise((r) => setTimeout(r, 900));
     setLoading(false); setStep("otp"); setResendTimer(30);
     setTimeout(() => otpRefs.current[0]?.focus(), 80);
@@ -56,10 +56,8 @@ function LoginPage() {
     if (e.key === "Enter") handleVerify();
   };
 
-  const handleVerify = async () => {
-    const code = otp.join("");
-    if (code.length !== 6) { setError("Enter the 6-digit OTP."); return; }
-    setError(""); setLoading(true);
+  const handleVerify = async (): Promise<void> => {
+    setLoading(true);
     await new Promise((r) => setTimeout(r, 900));
     setLoading(false);
     setUser({ phone: `+91${phone}` });
@@ -139,13 +137,17 @@ function LoginPage() {
                     <p className="mt-1.5 text-xs text-muted-foreground">We'll send a 6-digit OTP to this number.</p>
                   </div>
 
-                  <button
-                    onClick={handleSendOtp}
-                    disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-all hover:opacity-90 disabled:opacity-50"
+                  <StatefulButton
+                    type="button"
+                    className="w-full rounded-xl py-3 text-sm font-bold"
+                    onClick={() => {
+                      if (phone.length !== 10) { setError("Enter a valid 10-digit mobile number."); return; }
+                      setError("");
+                      return handleSendOtp();
+                    }}
                   >
-                    {loading ? <Loader2 className="size-4 animate-spin" /> : <><ArrowRight className="size-4" /> Send OTP</>}
-                  </button>
+                    Send OTP
+                  </StatefulButton>
                 </>
               )}
 
@@ -174,13 +176,18 @@ function LoginPage() {
                     {error && <p className="mt-1.5 text-xs text-red-500">{error}</p>}
                   </div>
 
-                  <button
-                    onClick={handleVerify}
-                    disabled={loading}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand py-3 text-sm font-bold text-white shadow-lg shadow-brand/25 transition-all hover:opacity-90 disabled:opacity-50"
+                  <StatefulButton
+                    type="button"
+                    className="w-full rounded-xl py-3 text-sm font-bold"
+                    onClick={() => {
+                      const code = otp.join("");
+                      if (code.length !== 6) { setError("Enter the 6-digit OTP."); return; }
+                      setError("");
+                      return handleVerify();
+                    }}
                   >
-                    {loading ? <Loader2 className="size-4 animate-spin" /> : <><ShieldCheck className="size-4" /> Verify & Continue</>}
-                  </button>
+                    Verify & Continue
+                  </StatefulButton>
 
                   <div className="flex items-center justify-between text-xs">
                     <button onClick={() => { setStep("phone"); setOtp(["","","","","",""]); setError(""); }} className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors">

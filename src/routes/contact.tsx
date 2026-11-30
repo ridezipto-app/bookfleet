@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, Mail, MessageCircle, Phone, User } from "lucide-react";
+import { useRef, useState } from "react";
+import { Mail, MessageCircle, Phone, User } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -28,6 +29,7 @@ function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   return (
     <div className="min-h-screen">
@@ -133,15 +135,8 @@ function ContactPage() {
 
           {/* Right — form */}
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setName("");
-              setEmail("");
-              setMessage("");
-              toast.success("Message sent", {
-                description: "We'll reply to your query as soon as possible.",
-              });
-            }}
+            ref={formRef}
+            onSubmit={(e) => e.preventDefault()}
             className="h-fit rounded-2xl border border-border bg-card p-7 shadow-[var(--shadow-lift)]"
           >
             <h2 className="text-xl font-extrabold">Send a message</h2>
@@ -186,12 +181,20 @@ function ContactPage() {
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+            <StatefulButton
+              type="button"
+              className="mt-5 w-full rounded-xl py-3.5 text-sm font-bold"
+              onClick={() => {
+                if (!formRef.current?.reportValidity()) return;
+                return new Promise<void>((resolve) => {
+                  setName(""); setEmail(""); setMessage("");
+                  toast.success("Message sent", { description: "We'll reply to your query as soon as possible." });
+                  setTimeout(resolve, 300);
+                });
+              }}
             >
-              Send message <ArrowRight className="size-4" />
-            </button>
+              Send message
+            </StatefulButton>
           </form>
         </section>
       </main>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,6 +40,9 @@ const STEPS = [
 function PartnerOnboardingPage() {
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
+  const form1Ref = useRef<HTMLFormElement>(null);
+  const form2Ref = useRef<HTMLFormElement>(null);
+  const form3Ref = useRef<HTMLFormElement>(null);
 
   // Step 1
   const [name, setName] = useState("");
@@ -72,14 +76,12 @@ function PartnerOnboardingPage() {
     reader.readAsDataURL(file);
   }
 
-  function handleNext(e: React.FormEvent) {
-    e.preventDefault();
+  function handleNext() {
     setStep((s) => s + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  function handleSubmit() {
     toast.success("Application received!", {
       description: `Thanks ${name}, our team will contact you shortly to complete your onboarding.`,
     });
@@ -176,7 +178,7 @@ function PartnerOnboardingPage() {
 
         {/* ── Step 1: Personal Details ── */}
         {step === 1 && (
-          <form onSubmit={handleNext} className="space-y-5">
+          <form ref={form1Ref} onSubmit={(e) => e.preventDefault()} className="space-y-5">
             <SectionCard title="Personal Details" subtitle="Basic information about you.">
               <div>
                 <FieldLabel>Full Name</FieldLabel>
@@ -222,18 +224,22 @@ function PartnerOnboardingPage() {
                 )}
               </div>
             </SectionCard>
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 flex items-center justify-center gap-2"
+            <StatefulButton
+              type="button"
+              className="w-full rounded-xl py-3.5 text-sm font-bold"
+              onClick={() => {
+                if (!form1Ref.current?.reportValidity()) return;
+                return new Promise<void>((resolve) => { handleNext(); setTimeout(resolve, 400); });
+              }}
             >
-              Continue to Vehicle Details <ArrowRight className="size-4" />
-            </button>
+              Continue to Vehicle Details
+            </StatefulButton>
           </form>
         )}
 
         {/* ── Step 2: Vehicle Details ── */}
         {step === 2 && (
-          <form onSubmit={handleNext} className="space-y-5">
+          <form ref={form2Ref} onSubmit={(e) => e.preventDefault()} className="space-y-5">
             <SectionCard title="Vehicle Details" subtitle="Your vehicle type and registration number.">
               <div>
                 <FieldLabel>Vehicle Type</FieldLabel>
@@ -270,19 +276,23 @@ function PartnerOnboardingPage() {
               >
                 <ArrowLeft className="size-4" /> Back
               </button>
-              <button
-                type="submit"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              <StatefulButton
+                type="button"
+                className="flex-1 rounded-xl py-3.5 text-sm font-bold"
+                onClick={() => {
+                  if (!form2Ref.current?.reportValidity()) return;
+                  return new Promise<void>((resolve) => { handleNext(); setTimeout(resolve, 400); });
+                }}
               >
-                Continue to KYC Documents <ArrowRight className="size-4" />
-              </button>
+                Continue to KYC Documents
+              </StatefulButton>
             </div>
           </form>
         )}
 
         {/* ── Step 3: KYC Documents ── */}
         {step === 3 && (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form ref={form3Ref} onSubmit={(e) => e.preventDefault()} className="space-y-5">
             <SectionCard
               title="KYC Documents"
               subtitle="Upload clear, well-lit photos. Accepted formats: JPG, PNG, WEBP."
@@ -348,12 +358,21 @@ function PartnerOnboardingPage() {
               >
                 <ArrowLeft className="size-4" /> Back
               </button>
-              <button
-                type="submit"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              <StatefulButton
+                type="button"
+                className="flex-1 rounded-xl py-3.5 text-sm font-bold"
+                onClick={() => {
+                  if (!form3Ref.current?.reportValidity()) return;
+                  return new Promise<void>((resolve) => {
+                    toast.success("Application received!", { description: `Thanks ${name}, our team will contact you shortly to complete your onboarding.` });
+                    setSubmitted(true);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    setTimeout(resolve, 400);
+                  });
+                }}
               >
-                Submit Application <ArrowRight className="size-4" />
-              </button>
+                Submit Application
+              </StatefulButton>
             </div>
             <p className="text-center text-[11px] text-muted-foreground">
               By submitting you agree to the{" "}
