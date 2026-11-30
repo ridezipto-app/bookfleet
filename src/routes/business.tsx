@@ -375,11 +375,20 @@ function BusinessPage() {
         </section>
 
         {/* ── CTA ── */}
-        <section className="bg-ink py-16 text-ink-foreground">
-          <div className="container-page flex flex-col items-center gap-6 text-center">
+        <section className="relative overflow-hidden py-20 text-white">
+          {/* Background image */}
+          <img
+            src="/assets/delivery-cta-bg.png"
+            alt=""
+            aria-hidden
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+          {/* Dark overlay so text is readable */}
+          <div className="absolute inset-0 bg-black/60" />
+          <div className="container-page relative z-10 flex flex-col items-center gap-6 text-center">
             <Building2 className="size-10 text-brand" />
             <h2 className="text-3xl font-extrabold">Want to book a delivery right now?</h2>
-            <p className="max-w-md opacity-65">
+            <p className="max-w-md opacity-75">
               No account needed. Book a delivery instantly from our website.
             </p>
             <Link
