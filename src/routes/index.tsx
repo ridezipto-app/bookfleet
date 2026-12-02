@@ -840,7 +840,9 @@ function AppStoreLink() {
 function PlayStoreLink() {
   return (
     <a
-      href="#"
+      href="https://play.google.com/store/apps/details?id=com.ridezipto.customer"
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label="Get it on Google Play"
       className="inline-flex items-center gap-3 rounded-xl border border-ink-foreground/20 bg-ink-foreground/10 px-5 py-3 text-ink-foreground transition-all hover:border-ink-foreground/30 hover:bg-ink-foreground/15"
     >
