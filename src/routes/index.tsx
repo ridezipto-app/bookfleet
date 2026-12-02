@@ -820,7 +820,9 @@ function Index() {
 function AppStoreLink() {
   return (
     <a
-      href="#"
+      href="https://apps.apple.com/in/app/bookfleet/id6777178625"
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label="Download on the App Store"
       className="inline-flex items-center gap-3 rounded-xl border border-ink-foreground/20 bg-ink-foreground/10 px-5 py-3 text-ink-foreground transition-all hover:border-ink-foreground/30 hover:bg-ink-foreground/15"
     >
