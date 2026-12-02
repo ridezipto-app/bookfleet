@@ -733,7 +733,9 @@ function Index() {
                   Join as a Delivery Partner <ArrowRight className="size-4" />
                 </Link>
                 <a
-                  href="#"
+                  href="https://play.google.com/store/apps/details?id=com.ridezipto.partner"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-bold transition-colors hover:bg-muted"
                 >
                   Download Partner App

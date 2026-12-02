@@ -114,7 +114,9 @@ function PartnerPage() {
                   Join as a Delivery Partner
                 </PulsatingButton>
                 <a
-                  href="#"
+                  href="https://play.google.com/store/apps/details?id=com.ridezipto.partner"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
                 >
                   Download Partner App
@@ -242,7 +244,9 @@ function PartnerPage() {
                 Join as a Delivery Partner
               </PulsatingButton>
               <a
-                href="#"
+                href="https://play.google.com/store/apps/details?id=com.ridezipto.partner"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 px-8 py-3.5 text-sm font-semibold text-ink-foreground transition-colors hover:bg-ink-foreground/10"
               >
                 Download Partner App
