@@ -26,11 +26,32 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY ?? "";
+
 function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const submitForm = async (): Promise<void> => {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        name,
+        email,
+        message,
+        subject: `New contact form message from ${name}`,
+        from_name: "Bookfleet Website",
+      }),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message ?? "Submission failed");
+    setName(""); setEmail(""); setMessage("");
+    toast.success("Message sent", { description: "We'll reply to your query as soon as possible." });
+  };
 
   return (
     <div className="min-h-screen">
@@ -188,11 +209,7 @@ function ContactPage() {
               className="mt-5 w-full rounded-xl py-3.5 text-sm font-bold"
               onClick={() => {
                 if (!formRef.current?.reportValidity()) return;
-                return new Promise<void>((resolve) => {
-                  setName(""); setEmail(""); setMessage("");
-                  toast.success("Message sent", { description: "We'll reply to your query as soon as possible." });
-                  setTimeout(resolve, 300);
-                });
+                return submitForm();
               }}
             >
               Send message
