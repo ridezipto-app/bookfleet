@@ -13,10 +13,8 @@ const LINKS = {
     { to: "/contact" as const, label: "Contact" },
   ],
   Socials: [
-    { href: "https://instagram.com/bookfleet", label: "Instagram" },
-    { href: "https://twitter.com/bookfleet", label: "Twitter / X" },
+    { href: "https://www.instagram.com/bookfleet.in", label: "Instagram" },
     { href: "https://www.linkedin.com/company/bookfleet-in/", label: "LinkedIn" },
-    { href: "https://facebook.com/bookfleet", label: "Facebook" },
   ],
   Legal: [
     { to: "/privacy-policy" as const, label: "Privacy Policy" },
