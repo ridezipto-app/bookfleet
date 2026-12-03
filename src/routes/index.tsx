@@ -163,6 +163,7 @@ function Index() {
   const { user } = useAuth();
   const navigate = useNavigate({ from: "/" });
   const [showAppModal, setShowAppModal] = useState(false);
+  const [showPartnerModal, setShowPartnerModal] = useState(false);
 
   const handleBook = () => {
     if (user) navigate({ to: "/book" });
@@ -231,12 +232,12 @@ function Index() {
                 >
                   Book a Delivery
                 </InteractiveHoverButton>
-                <Link
-                  to="/partner-onboarding"
+                <button
+                  onClick={() => setShowPartnerModal(true)}
                   className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-5 py-3 text-sm font-bold text-foreground shadow-sm transition-colors hover:bg-black/5"
                 >
                   <Play className="size-3.5 fill-current" /> Become a Partner
-                </Link>
+                </button>
               </div>
 
               {/* Trust row */}
@@ -819,6 +820,7 @@ function Index() {
 
       <SiteFooter />
       {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
+      {showPartnerModal && <AppDownloadModal type="partner" onClose={() => setShowPartnerModal(false)} />}
     </div>
   );
 }
