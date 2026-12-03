@@ -45,6 +45,10 @@ function ContactPage() {
         message,
         subject: `New contact form message from ${name}`,
         from_name: "Bookfleet Website",
+        reply_to: email,
+        autoresponse: true,
+        autoresponse_subject: "Thanks for contacting Bookfleet!",
+        autoresponse_message: `Hi ${name},\n\nThank you for reaching out to us! We've received your message and our team will get back to you as soon as possible.\n\nHere's a copy of your message:\n\n"${message}"\n\nIf you have any urgent queries, feel free to reply to this email.\n\nWarm regards,\nThe Bookfleet Team\ncontact@bookfleet.in`,
       }),
     });
     const data = await res.json();
