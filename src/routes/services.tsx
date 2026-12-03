@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { AppDownloadModal } from "@/components/app-download-modal";
 import {
   ArrowRight,
   Building2,
@@ -126,6 +128,7 @@ const SERVICES = [
 ];
 
 function ServicesPage() {
+  const [showAppModal, setShowAppModal] = useState(false);
   return (
     <div className="min-h-screen bg-white">
       <SiteHeader overlay />
@@ -158,15 +161,15 @@ function ServicesPage() {
                 From a single document to a truckload of goods — Bookfleet has the right vehicle, the right partner, and the right price.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to="/login"
+                <button
+                  onClick={() => setShowAppModal(true)}
                   className="group inline-flex items-center gap-2.5 rounded-full bg-blue-600 py-3.5 pl-6 pr-2.5 text-sm font-bold text-white shadow-xl shadow-blue-600/30 transition-opacity hover:opacity-90"
                 >
                   Book a Delivery
                   <span className="grid size-8 place-items-center rounded-full bg-white/20 transition-transform group-hover:translate-x-0.5">
                     <ArrowRight className="size-4" />
                   </span>
-                </Link>
+                </button>
                 <Link
                   to="/business"
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20"
@@ -434,6 +437,7 @@ function ServicesPage() {
 
       </main>
       <SiteFooter />
+      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
     </div>
   );
 }
