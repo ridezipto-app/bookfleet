@@ -4,6 +4,7 @@ import { MapPin, X } from "lucide-react";
 import { useState } from "react";
 import { CardNav, type CardNavItem } from "@/components/ui/card-nav";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
+import { AppDownloadModal } from "@/components/app-download-modal";
 
 // Adapter: CardNav passes `href`, TanStack Router Link expects `to`
 function AppLink({ href, ...rest }: { href?: string; [k: string]: unknown }) {
@@ -58,13 +59,14 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
+  const [showAppModal, setShowAppModal] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const handleBookNow = (e: React.MouseEvent) => {
     e.preventDefault();
     if (user) { navigate({ to: "/book" }); }
-    else { navigate({ to: "/login", search: { redirect: "/book" } }); }
+    else { setShowAppModal(true); }
   };
 
   return (
@@ -116,6 +118,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           linkComponent={AppLink}
         />
       </div>
+      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
     </div>
   );
 }
