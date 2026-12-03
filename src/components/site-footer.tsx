@@ -147,8 +147,9 @@ export function SiteFooter() {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/8 pt-8 sm:flex-row">
           <p className="text-xs text-white/30">
-            © {new Date().getFullYear()} Bookfleet Technologies Pvt. Ltd. All rights reserved.
+            © {new Date().getFullYear()} Zipto Hyperlogistics Private Limited. All rights reserved.
           </p>
+          <p className="text-xs text-white/30">Bookfleet is a brand of Zipto Hyperlogistics Private Limited.</p>
           <p className="text-xs text-white/30">Made with ❤️ in India</p>
         </div>
       </div>
