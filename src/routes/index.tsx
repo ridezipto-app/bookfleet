@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { AvatarCircles } from "@/components/ui/avatar-circles";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
@@ -27,6 +28,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import SpotlightCard from "@/components/ui/spotlight-card";
+import { AppDownloadModal } from "@/components/app-download-modal";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
@@ -160,10 +162,11 @@ const WHY_FEATURES = [
 function Index() {
   const { user } = useAuth();
   const navigate = useNavigate({ from: "/" });
+  const [showAppModal, setShowAppModal] = useState(false);
 
   const handleBook = () => {
     if (user) navigate({ to: "/book" });
-    else navigate({ to: "/login", search: { redirect: "/book" } });
+    else setShowAppModal(true);
   };
 
   return (
@@ -815,6 +818,7 @@ function Index() {
       </div>
 
       <SiteFooter />
+      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
     </div>
   );
 }

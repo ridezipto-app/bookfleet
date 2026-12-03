@@ -1,7 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { BarChart2, Clock, Headphones, IndianRupee, Smartphone, ShieldCheck, Truck } from "lucide-react";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
 import SpotlightCard from "@/components/ui/spotlight-card";
+import { AppDownloadModal } from "@/components/app-download-modal";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import heroTruck from "@/assets/hero-truck.jpg";
@@ -59,7 +61,7 @@ const BENEFITS = [
 ];
 
 function PartnerPage() {
-  const navigate = useNavigate();
+  const [showModal, setShowModal] = useState(false);
   return (
     <div className="min-h-screen">
       <SiteHeader overlay />
@@ -106,7 +108,7 @@ function PartnerPage() {
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <PulsatingButton
-                  onClick={() => navigate({ to: "/partner-onboarding" })}
+                  onClick={() => setShowModal(true)}
                   className="rounded-full bg-brand px-6 py-3 text-sm font-bold text-white"
                   pulseColor="rgba(37,99,235,0.5)"
                   duration="1.8s"
@@ -146,7 +148,7 @@ function PartnerPage() {
                 ))}
               </ul>
               <PulsatingButton
-                onClick={() => navigate({ to: "/partner-onboarding" })}
+                onClick={() => setShowModal(true)}
                 className="mt-7 w-full rounded-xl bg-brand py-3.5 text-sm font-bold text-white"
                 pulseColor="rgba(37,99,235,0.5)"
                 duration="1.8s"
@@ -236,7 +238,7 @@ function PartnerPage() {
             </p>
             <div className="flex flex-wrap gap-4">
               <PulsatingButton
-                onClick={() => navigate({ to: "/partner-onboarding" })}
+                onClick={() => setShowModal(true)}
                 className="rounded-full bg-brand px-8 py-3.5 text-sm font-bold text-white"
                 pulseColor="rgba(37,99,235,0.5)"
                 duration="1.8s"
@@ -256,6 +258,7 @@ function PartnerPage() {
         </section>
       </main>
       <SiteFooter />
+      {showModal && <AppDownloadModal type="partner" onClose={() => setShowModal(false)} />}
     </div>
   );
 }
