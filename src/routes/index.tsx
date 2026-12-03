@@ -226,8 +226,8 @@ function Index() {
                   onClick={handleBook}
                   className="border-black/20 bg-black text-white shadow-lg shadow-black/20 py-3 text-sm font-bold"
                   dotColor="#ffffff"
-                  revealBg="#000000"
-                  revealText="#ffffff"
+                  revealBg="#ffffff"
+                  revealText="#000000"
                 >
                   Book a Delivery
                 </InteractiveHoverButton>
