@@ -15,7 +15,7 @@ const LINKS = {
   Socials: [
     { href: "https://instagram.com/bookfleet", label: "Instagram" },
     { href: "https://twitter.com/bookfleet", label: "Twitter / X" },
-    { href: "https://linkedin.com/company/bookfleet", label: "LinkedIn" },
+    { href: "https://www.linkedin.com/company/bookfleet-in/", label: "LinkedIn" },
     { href: "https://facebook.com/bookfleet", label: "Facebook" },
   ],
   Legal: [
