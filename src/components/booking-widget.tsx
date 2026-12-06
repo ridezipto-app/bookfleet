@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, MapPin, Loader2, Tag, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin, Loader2, Tag, X, LocateFixed } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
@@ -72,12 +72,16 @@ function AddressInput({
   onChange,
   onSelect,
   icon,
+  onDetect,
+  detecting,
 }: {
   placeholder: string;
   value: string;
   onChange: (v: string) => void;
   onSelect: (loc: LocationResult) => void;
   icon: React.ReactNode;
+  onDetect?: () => void;
+  detecting?: boolean;
 }) {
   const ref = useRef<HTMLInputElement>(null);
 
@@ -116,6 +120,19 @@ function AddressInput({
         className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         autoComplete="off"
       />
+      {onDetect && (
+        <button
+          type="button"
+          onClick={onDetect}
+          disabled={detecting}
+          title="Use my current location"
+          className="shrink-0 rounded-lg p-1 text-muted-foreground transition-colors hover:text-brand disabled:opacity-50"
+        >
+          {detecting
+            ? <Loader2 className="size-4 animate-spin" />
+            : <LocateFixed className="size-4" />}
+        </button>
+      )}
     </div>
   );
 }
@@ -141,6 +158,30 @@ export function BookingWidget() {
 
   const [fareEstimate, setFareEstimate] = useState<number | null>(null);
   const [estimating,   setEstimating]   = useState(false);
+  const [detecting,    setDetecting]    = useState(false);
+
+  const handleDetectLocation = () => {
+    if (!navigator.geolocation) return;
+    setDetecting(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        loadGoogleMaps().then(() => {
+          const geocoder = new (window as any).google.maps.Geocoder();
+          geocoder.geocode({ location: { lat: latitude, lng: longitude } }, (results: any[], status: string) => {
+            setDetecting(false);
+            if (status === "OK" && results[0]) {
+              const address = results[0].formatted_address;
+              setPickup({ address, latitude, longitude });
+              setPickupText(address);
+            }
+          });
+        });
+      },
+      () => setDetecting(false),
+      { timeout: 8000 }
+    );
+  };
 
   const [couponCode,    setCouponCode]    = useState("");
   const [couponInput,   setCouponInput]   = useState("");
@@ -316,6 +357,8 @@ export function BookingWidget() {
           onChange={(v) => { setPickupText(v); if (!v) setPickup(null); }}
           onSelect={(loc) => { setPickup(loc); setPickupText(loc.address); }}
           icon={<span className="size-2.5 shrink-0 rounded-full bg-brand" />}
+          onDetect={handleDetectLocation}
+          detecting={detecting}
         />
         <div className="border-t border-input" />
         <AddressInput
