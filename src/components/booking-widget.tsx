@@ -222,6 +222,7 @@ export function BookingWidget() {
         pickup_location: { latitude: pickup.latitude, longitude: pickup.longitude, address: pickup.address },
         drop_location:   { latitude: drop.latitude,   longitude: drop.longitude,   address: drop.address },
         vehicle_type:    vehicleId,
+        service_category: category === "twowheeler" ? "send_packages" : "transport_goods",
         goods_description: goodsDesc || "General goods",
         payment_by: "sender",
         ...(couponCode ? { coupon_code: couponCode } : {}),

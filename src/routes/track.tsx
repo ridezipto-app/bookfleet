@@ -41,12 +41,10 @@ export const Route = createFileRoute("/track")({
 
 type BookingStatus =
   | "pending"
-  | "searching"
+  | "accepted"
   | "driver_assigned"
-  | "driver_arriving"
-  | "picked_up"
-  | "in_transit"
-  | "delivered"
+  | "ongoing"
+  | "completed"
   | "cancelled";
 
 interface Booking {
@@ -62,16 +60,15 @@ interface Booking {
 }
 
 const STAGES: Array<{ key: BookingStatus; icon: typeof User; label: string }> = [
-  { key: "searching",       icon: Search,  label: "Searching" },
-  { key: "driver_assigned", icon: User,    label: "Driver Assigned" },
-  { key: "driver_arriving", icon: Truck,   label: "Arriving" },
-  { key: "picked_up",       icon: Package, label: "Picked Up" },
-  { key: "in_transit",      icon: Truck,   label: "On the Way" },
-  { key: "delivered",       icon: Package, label: "Delivered" },
+  { key: "pending",         icon: Search,  label: "Searching" },
+  { key: "accepted",        icon: User,    label: "Accepted" },
+  { key: "driver_assigned", icon: Truck,   label: "On the Way" },
+  { key: "ongoing",         icon: Package, label: "Picked Up" },
+  { key: "completed",       icon: Package, label: "Delivered" },
 ];
 
 const STATUS_ORDER: BookingStatus[] = [
-  "pending", "searching", "driver_assigned", "driver_arriving", "picked_up", "in_transit", "delivered",
+  "pending", "accepted", "driver_assigned", "ongoing", "completed",
 ];
 
 function statusIndex(status: BookingStatus) {
@@ -86,7 +83,7 @@ function formatVehicle(type: string) {
 function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (id: string) => void }) {
   const stageIdx = statusIndex(booking.status);
   const isCancelled = booking.status === "cancelled";
-  const isActive = !isCancelled && booking.status !== "delivered";
+  const isActive = !isCancelled && booking.status !== "completed";
   const [cancelling, setCancelling] = useState(false);
 
   const handleCancel = async () => {
@@ -117,7 +114,7 @@ function BookingCard({ booking, onCancel }: { booking: Booking; onCancel: (id: s
           className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${
             isCancelled
               ? "bg-red-100 text-red-600"
-              : booking.status === "delivered"
+              : booking.status === "completed"
               ? "bg-green-100 text-green-700"
               : "bg-brand/10 text-brand"
           }`}
@@ -259,7 +256,7 @@ function TrackPage() {
       prev.map((b) => b.id === id ? { ...b, status: "cancelled" as BookingStatus } : b)
     );
     if (searchResult && searchResult !== "not_found" && searchResult.id === id) {
-      setSearchResult({ ...searchResult, status: "cancelled" });
+      setSearchResult({ ...searchResult, status: "cancelled" as BookingStatus });
     }
   };
 
