@@ -108,7 +108,7 @@ export function AuthModal() {
         user: { id: string; phone: string; name?: string };
         access_token: string;
         refresh_token: string;
-      }>("/auth/verify-otp", { phone, otp: code });
+      }>("/auth/verify-otp", { phone, otp: code, role: "customer" });
 
       if (isNewUser && !res.user.name) {
         setPendingTokens(res);
