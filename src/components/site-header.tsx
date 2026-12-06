@@ -61,7 +61,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
-  const { user, logout } = useAuth();
+  const { user, logout, openAuth } = useAuth();
   const navigate = useNavigate();
 
   const handleBookNow = (e: React.MouseEvent) => {

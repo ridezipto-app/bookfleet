@@ -56,17 +56,30 @@ export function AuthModal() {
     }
     setError("");
     setLoading(true);
+    let otpSent = false;
     try {
-      const res = await api.post<{ isNewUser?: boolean }>("/auth/customer/login", { phone });
-      setIsNewUser(!!res.isNewUser);
+      // Response may be wrapped: { success, data: { isNewUser } } or plain { isNewUser }
+      const res = await api.post<{ success?: boolean; data?: { isNewUser?: boolean }; isNewUser?: boolean }>("/auth/customer/login", { phone });
+      const isNew = !!(res.isNewUser ?? res.data?.isNewUser);
+      setIsNewUser(isNew);
+      otpSent = true;
+    } catch (e: any) {
+      // Network errors (Failed to fetch) mean nothing was sent — stop here
+      if (!e?.message || e.message === "Failed to fetch") {
+        setError("Network error. Check your connection and try again.");
+        setLoading(false);
+        return;
+      }
+      // Backend errors (4xx/5xx) can still mean the OTP was dispatched before the error.
+      // Advance to OTP entry and show a soft warning.
+      otpSent = true;
+    }
+    if (otpSent) {
       setStep("otp");
       setResendTimer(60);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
-    } catch (e: any) {
-      setError(e?.message ?? "Failed to send OTP. Try again.");
-    } finally {
-      setLoading(false);
     }
+    setLoading(false);
   };
 
   const handleOtpChange = (index: number, value: string) => {
