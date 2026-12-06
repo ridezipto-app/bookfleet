@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { ArrowRight, Mail, MessageCircle, Phone, User } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Mail, MessageCircle, Phone, Ticket, User } from "lucide-react";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Button as StatefulButton } from "@/components/ui/stateful-button";
 import SpotlightCard from "@/components/ui/spotlight-card";
+import { useAuth } from "@/lib/auth-context";
+import { api } from "@/lib/api";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -31,6 +33,106 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID ?? "";
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID ?? "";
 const EMAILJS_AUTOREPLY_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID ?? "";
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? "";
+
+const TICKET_CATEGORIES = [
+  { value: "booking",   label: "Booking Issue" },
+  { value: "payment",   label: "Payment Issue" },
+  { value: "driver",    label: "Driver Complaint" },
+  { value: "technical", label: "Technical Problem" },
+  { value: "other",     label: "Other" },
+] as const;
+
+function SupportTicketSection() {
+  const { user, openAuth } = useAuth();
+  const [expanded, setExpanded] = useState(false);
+  const [subject, setSubject] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState<string>("other");
+  const [bookingId, setBookingId] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const submitTicket = async () => {
+    if (!user) { openAuth(); return; }
+    if (!subject.trim() || !description.trim()) {
+      toast.error("Please fill in subject and description.");
+      return;
+    }
+    setLoading(true);
+    try {
+      await api.post("/support/tickets", {
+        subject: subject.trim(),
+        description: description.trim(),
+        category,
+        ...(bookingId.trim() ? { booking_id: bookingId.trim() } : {}),
+      });
+      toast.success("Ticket submitted", { description: "We'll get back to you as soon as possible." });
+      setSubject(""); setDescription(""); setBookingId(""); setCategory("other");
+      setExpanded(false);
+    } catch (e: any) {
+      toast.error(e?.message ?? "Failed to submit ticket. Try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="mt-8 rounded-2xl border border-border bg-muted/40 p-6">
+      <button
+        onClick={() => setExpanded((v) => !v)}
+        className="flex w-full items-center justify-between"
+      >
+        <div className="flex items-center gap-3">
+          <Ticket className="size-5 text-brand" />
+          <div className="text-left">
+            <p className="font-bold">Raise a Support Ticket</p>
+            <p className="text-xs text-muted-foreground">For booking, payment, or driver issues</p>
+          </div>
+        </div>
+        {expanded ? <ChevronUp className="size-4 text-muted-foreground" /> : <ChevronDown className="size-4 text-muted-foreground" />}
+      </button>
+
+      {expanded && (
+        <div className="mt-5 space-y-3 border-t border-border pt-5">
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-brand"
+          >
+            {TICKET_CATEGORIES.map((c) => (
+              <option key={c.value} value={c.value}>{c.label}</option>
+            ))}
+          </select>
+          <input
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder="Subject"
+            className="w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-brand"
+          />
+          <input
+            value={bookingId}
+            onChange={(e) => setBookingId(e.target.value)}
+            placeholder="Booking ID (optional)"
+            className="w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-brand"
+          />
+          <textarea
+            rows={4}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            placeholder="Describe your issue in detail…"
+            className="w-full resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none focus:border-brand"
+          />
+          <button
+            onClick={submitTicket}
+            disabled={loading}
+            className="w-full rounded-xl bg-brand py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            {loading ? "Submitting…" : user ? "Submit Ticket" : "Sign in to Submit"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function ContactPage() {
   const [name, setName] = useState("");
@@ -126,7 +228,9 @@ function ContactPage() {
               ))}
             </ul>
 
-            <div className="mt-10 rounded-2xl border border-border bg-muted/40 p-6">
+            <SupportTicketSection />
+
+            <div className="mt-8 rounded-2xl border border-border bg-muted/40 p-6">
               <h3 className="font-bold">Quick links</h3>
               <ul className="mt-4 space-y-2 text-sm">
                 {[

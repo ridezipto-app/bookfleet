@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, MapPin, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin, Loader2, Tag, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth-context";
@@ -142,6 +142,12 @@ export function BookingWidget() {
   const [fareEstimate, setFareEstimate] = useState<number | null>(null);
   const [estimating,   setEstimating]   = useState(false);
 
+  const [couponCode,    setCouponCode]    = useState("");
+  const [couponInput,   setCouponInput]   = useState("");
+  const [couponDiscount, setCouponDiscount] = useState<number | null>(null);
+  const [couponError,   setCouponError]   = useState("");
+  const [couponLoading, setCouponLoading] = useState(false);
+
   const [booking,  setBooking]  = useState<BookingResult | null>(null);
   const [loading,  setLoading]  = useState(false);
   const [error,    setError]    = useState("");
@@ -153,7 +159,27 @@ export function BookingWidget() {
     setCategory(cat);
     setVehicleId(cat === "twowheeler" ? "bike" : "auto");
     setFareEstimate(null);
+    setCouponCode(""); setCouponInput(""); setCouponDiscount(null); setCouponError("");
   }
+
+  const applyCoupon = async () => {
+    if (!couponInput.trim()) return;
+    setCouponLoading(true); setCouponError("");
+    try {
+      const res = await api.post<{ discount_amount?: number; discount?: number }>("/booking/coupon/validate", { coupon_code: couponInput.trim().toUpperCase() });
+      const discount = res.discount_amount ?? res.discount ?? 0;
+      setCouponCode(couponInput.trim().toUpperCase());
+      setCouponDiscount(discount);
+    } catch (e: any) {
+      setCouponError(e?.message ?? "Invalid coupon code");
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setCouponCode(""); setCouponInput(""); setCouponDiscount(null); setCouponError("");
+  };
 
   // Auto-fetch fare estimate when both locations + vehicle are set
   useEffect(() => {
@@ -198,6 +224,7 @@ export function BookingWidget() {
         vehicle_type:    vehicleId,
         goods_description: goodsDesc || "General goods",
         payment_by: "sender",
+        ...(couponCode ? { coupon_code: couponCode } : {}),
       });
       setBooking(res);
       toast.success("Booking confirmed!", { description: `Searching for a delivery partner near you.` });
@@ -328,12 +355,62 @@ export function BookingWidget() {
           <div className="flex items-center justify-between">
             <span className="text-sm text-muted-foreground">{vehicle.name}</span>
             <span className="text-xl font-extrabold text-brand flex items-center gap-1">
-              {estimating ? <Loader2 className="size-4 animate-spin" /> : `₹${fareEstimate ?? "—"}`}
+              {estimating ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : fareEstimate != null ? (
+                <span>
+                  {couponDiscount ? (
+                    <>
+                      <span className="text-sm line-through text-muted-foreground mr-1">₹{fareEstimate}</span>
+                      ₹{Math.max(0, fareEstimate - couponDiscount)}
+                    </>
+                  ) : `₹${fareEstimate}`}
+                </span>
+              ) : "—"}
             </span>
           </div>
           <p className="mt-1 text-[10px] text-muted-foreground">
             Base ₹{vehicle.baseFare} · Max {vehicle.capacity}
+            {couponDiscount ? ` · Coupon saves ₹${couponDiscount}` : ""}
           </p>
+        </div>
+      )}
+
+      {/* Coupon code */}
+      {ready && (
+        <div>
+          {couponCode ? (
+            <div className="flex items-center justify-between rounded-xl border border-green-200 bg-green-50 px-4 py-2.5">
+              <div className="flex items-center gap-2 text-sm font-semibold text-green-700">
+                <Tag className="size-3.5" />
+                {couponCode} applied · saves ₹{couponDiscount}
+              </div>
+              <button onClick={removeCoupon} className="text-green-600 hover:text-green-800">
+                <X className="size-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex gap-2">
+              <div className="flex flex-1 items-center gap-2 rounded-xl border border-input bg-muted/40 px-3 py-2.5 focus-within:border-brand">
+                <Tag className="size-3.5 shrink-0 text-muted-foreground" />
+                <input
+                  value={couponInput}
+                  onChange={(e) => { setCouponInput(e.target.value.toUpperCase()); setCouponError(""); }}
+                  onKeyDown={(e) => { if (e.key === "Enter") applyCoupon(); }}
+                  placeholder="Coupon code"
+                  className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </div>
+              <button
+                onClick={applyCoupon}
+                disabled={couponLoading || !couponInput.trim()}
+                className="rounded-xl border border-brand px-4 py-2.5 text-sm font-bold text-brand transition-colors hover:bg-brand/5 disabled:opacity-40"
+              >
+                {couponLoading ? <Loader2 className="size-4 animate-spin" /> : "Apply"}
+              </button>
+            </div>
+          )}
+          {couponError && <p className="mt-1 text-xs text-red-500">{couponError}</p>}
         </div>
       )}
 

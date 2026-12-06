@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "@/lib/auth-context";
-import { MapPin, X } from "lucide-react";
-import { useState } from "react";
+import { LogOut, MapPin, User, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { CardNav, type CardNavItem } from "@/components/ui/card-nav";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
 import { AppDownloadModal } from "@/components/app-download-modal";
@@ -60,7 +60,9 @@ interface SiteHeaderProps {
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
   const [showAppModal, setShowAppModal] = useState(false);
-  const { user } = useAuth();
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleBookNow = (e: React.MouseEvent) => {
@@ -101,14 +103,44 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           logoHref="/"
           items={CARD_NAV_ITEMS}
           ctaNode={
-            <PulsatingButton
-              onClick={handleBookNow}
-              className="rounded-full bg-black px-5 py-2 text-sm font-bold text-white"
-              pulseColor="rgba(0,0,0,0.5)"
-              duration="1.8s"
-            >
-              Book now
-            </PulsatingButton>
+            <div className="flex items-center gap-2">
+              {user && (
+                <div ref={userMenuRef} className="relative">
+                  <button
+                    onClick={() => setUserMenuOpen((v) => !v)}
+                    className="flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-muted"
+                  >
+                    <User className="size-3.5 text-muted-foreground" />
+                    <span className="max-w-[80px] truncate">{user.name ?? user.phone}</span>
+                  </button>
+                  {userMenuOpen && (
+                    <div className="absolute right-0 top-full mt-1 w-44 rounded-xl border border-border bg-background shadow-lg">
+                      <Link
+                        to="/track"
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-muted"
+                      >
+                        My Orders
+                      </Link>
+                      <button
+                        onClick={() => { logout(); setUserMenuOpen(false); }}
+                        className="flex w-full items-center gap-2 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50"
+                      >
+                        <LogOut className="size-3.5" /> Sign Out
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+              <PulsatingButton
+                onClick={handleBookNow}
+                className="rounded-full bg-black px-5 py-2 text-sm font-bold text-white"
+                pulseColor="rgba(0,0,0,0.5)"
+                duration="1.8s"
+              >
+                Book now
+              </PulsatingButton>
+            </div>
           }
           theme="light"
           surface="glass"

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "@tanstack/react-router";
-import { ArrowRight, ChevronLeft, Loader2, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronLeft, Loader2, Phone, ShieldCheck, User } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -11,7 +11,7 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { api } from "@/lib/api";
 
-type Step = "phone" | "otp" | "success";
+type Step = "phone" | "otp" | "name" | "success";
 
 export function AuthModal() {
   const { isAuthOpen, closeAuth, setUser, pendingRedirect } = useAuth();
@@ -20,6 +20,9 @@ export function AuthModal() {
   const [step, setStep] = useState<Step>("phone");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
+  const [name, setName] = useState("");
+  const [isNewUser, setIsNewUser] = useState(false);
+  const [pendingTokens, setPendingTokens] = useState<{ user: { id: string; phone: string; name?: string }; access_token: string; refresh_token: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [resendTimer, setResendTimer] = useState(0);
@@ -31,6 +34,9 @@ export function AuthModal() {
       setStep("phone");
       setPhone("");
       setOtp(["", "", "", "", "", ""]);
+      setName("");
+      setIsNewUser(false);
+      setPendingTokens(null);
       setError("");
       setLoading(false);
       setResendTimer(0);
@@ -51,7 +57,8 @@ export function AuthModal() {
     setError("");
     setLoading(true);
     try {
-      await api.post("/auth/customer/login", { phone });
+      const res = await api.post<{ isNewUser?: boolean }>("/auth/customer/login", { phone });
+      setIsNewUser(!!res.isNewUser);
       setStep("otp");
       setResendTimer(60);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
@@ -92,14 +99,46 @@ export function AuthModal() {
         refresh_token: string;
       }>("/auth/verify-otp", { phone, otp: code });
 
-      setUser(res.user, res.access_token, res.refresh_token);
+      if (isNewUser && !res.user.name) {
+        setPendingTokens(res);
+        setStep("name");
+      } else {
+        setUser(res.user, res.access_token, res.refresh_token);
+        setStep("success");
+        setTimeout(() => {
+          closeAuth();
+          if (pendingRedirect) router.navigate({ to: pendingRedirect });
+        }, 1200);
+      }
+    } catch (e: any) {
+      setError(e?.message ?? "Invalid OTP. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSaveName = async () => {
+    if (!name.trim() || !pendingTokens) return;
+    setError("");
+    setLoading(true);
+    try {
+      localStorage.setItem("bf_access_token", pendingTokens.access_token);
+      await api.put("/auth/profile", { name: name.trim() });
+      const updatedUser = { ...pendingTokens.user, name: name.trim() };
+      setUser(updatedUser, pendingTokens.access_token, pendingTokens.refresh_token);
       setStep("success");
       setTimeout(() => {
         closeAuth();
         if (pendingRedirect) router.navigate({ to: pendingRedirect });
       }, 1200);
-    } catch (e: any) {
-      setError(e?.message ?? "Invalid OTP. Please try again.");
+    } catch {
+      // If name update fails, still log in
+      setUser(pendingTokens.user, pendingTokens.access_token, pendingTokens.refresh_token);
+      setStep("success");
+      setTimeout(() => {
+        closeAuth();
+        if (pendingRedirect) router.navigate({ to: pendingRedirect });
+      }, 1200);
     } finally {
       setLoading(false);
     }
@@ -129,19 +168,23 @@ export function AuthModal() {
         <div className="bg-gradient-to-br from-blue-600 to-blue-800 px-7 pt-8 pb-6 text-white">
           <div className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-2xl bg-white/15">
-              {step === "otp" ? (
+              {step === "otp" || step === "success" ? (
                 <ShieldCheck className="size-5" />
+              ) : step === "name" ? (
+                <User className="size-5" />
               ) : (
                 <Phone className="size-5" />
               )}
             </span>
             <div>
               <DialogTitle className="text-lg font-extrabold leading-tight text-white">
-                {step === "success" ? "You're in!" : step === "otp" ? "Verify OTP" : "Sign in to Bookfleet"}
+                {step === "success" ? "You're in!" : step === "name" ? "One last thing" : step === "otp" ? "Verify OTP" : "Sign in to Bookfleet"}
               </DialogTitle>
               <DialogDescription className="text-xs text-blue-200 mt-0.5">
                 {step === "success"
-                  ? "Redirecting you to booking…"
+                  ? "Redirecting you…"
+                  : step === "name"
+                  ? "Tell us your name to personalise your experience"
                   : step === "otp"
                   ? `OTP sent to +91 ${phone}`
                   : "Enter your mobile number to continue"}
@@ -251,6 +294,45 @@ export function AuthModal() {
                   {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend OTP"}
                 </button>
               </div>
+            </>
+          )}
+
+          {/* ── Step: Name (new users) ── */}
+          {step === "name" && (
+            <>
+              <div>
+                <label className="text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                  Your Name
+                </label>
+                <div className="mt-2 flex items-center rounded-2xl border border-border bg-muted/40 overflow-hidden focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all">
+                  <span className="px-4 py-3.5 border-r border-border bg-background">
+                    <User className="size-4 text-muted-foreground" />
+                  </span>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => { setName(e.target.value); setError(""); }}
+                    onKeyDown={(e) => { if (e.key === "Enter") handleSaveName(); }}
+                    placeholder="e.g. Ravi Kumar"
+                    autoFocus
+                    className="flex-1 bg-transparent px-4 py-3.5 text-sm font-semibold outline-none placeholder:text-muted-foreground/50"
+                  />
+                </div>
+                {error && <p className="mt-2 text-xs text-red-500">{error}</p>}
+              </div>
+              <button
+                onClick={handleSaveName}
+                disabled={loading || !name.trim()}
+                className="group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-blue-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:bg-blue-700 disabled:opacity-60"
+              >
+                {loading ? <Loader2 className="size-4 animate-spin" /> : <>Continue <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></>}
+              </button>
+              <button
+                onClick={() => { if (pendingTokens) { setUser(pendingTokens.user, pendingTokens.access_token, pendingTokens.refresh_token); setStep("success"); setTimeout(() => { closeAuth(); if (pendingRedirect) router.navigate({ to: pendingRedirect }); }, 1200); } }}
+                className="w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Skip for now
+              </button>
             </>
           )}
 
