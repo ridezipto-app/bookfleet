@@ -1,6 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { AppDownloadModal } from "@/components/app-download-modal";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/lib/auth-context";
 import {
   ArrowRight,
   Building2,
@@ -128,7 +127,14 @@ const SERVICES = [
 ];
 
 function ServicesPage() {
-  const [showAppModal, setShowAppModal] = useState(false);
+  const { user, openAuth } = useAuth();
+  const navigate = useNavigate();
+
+  const handleBook = () => {
+    if (user) navigate({ to: "/book" });
+    else openAuth("/book");
+  };
+
   return (
     <div className="min-h-screen bg-white">
       <SiteHeader overlay />
@@ -162,7 +168,7 @@ function ServicesPage() {
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <button
-                  onClick={() => setShowAppModal(true)}
+                  onClick={handleBook}
                   className="group inline-flex items-center gap-2.5 rounded-full bg-blue-600 py-3.5 pl-6 pr-2.5 text-sm font-bold text-white shadow-xl shadow-blue-600/30 transition-opacity hover:opacity-90"
                 >
                   Book a Delivery
@@ -437,7 +443,6 @@ function ServicesPage() {
 
       </main>
       <SiteFooter />
-      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
     </div>
   );
 }

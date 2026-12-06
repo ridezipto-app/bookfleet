@@ -59,7 +59,6 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const [announcementDismissed, setAnnouncementDismissed] = useState(false);
-  const [showAppModal, setShowAppModal] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
   const { user, logout } = useAuth();
@@ -68,7 +67,7 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
   const handleBookNow = (e: React.MouseEvent) => {
     e.preventDefault();
     if (user) { navigate({ to: "/book" }); }
-    else { setShowAppModal(true); }
+    else { openAuth("/book"); }
   };
 
   return (
@@ -150,7 +149,6 @@ export function SiteHeader({ overlay = false }: SiteHeaderProps) {
           linkComponent={AppLink}
         />
       </div>
-      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
     </div>
   );
 }
