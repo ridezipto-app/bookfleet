@@ -58,10 +58,8 @@ export function AuthModal() {
     setLoading(true);
     let otpSent = false;
     try {
-      // Response may be wrapped: { success, data: { isNewUser } } or plain { isNewUser }
-      const res = await api.post<{ success?: boolean; data?: { isNewUser?: boolean }; isNewUser?: boolean }>("/auth/customer/login", { phone });
-      const isNew = !!(res.isNewUser ?? res.data?.isNewUser);
-      setIsNewUser(isNew);
+      const res = await api.post<{ isNewUser?: boolean }>("/auth/customer/login", { phone });
+      setIsNewUser(!!res.isNewUser);
       otpSent = true;
     } catch (e: any) {
       // Network errors (Failed to fetch) mean nothing was sent — stop here

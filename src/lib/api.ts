@@ -14,12 +14,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
       ...(options.headers ?? {}),
     },
   });
-  const data = await res.json().catch(() => ({}));
+  const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const msg = data?.message ?? `Request failed (${res.status})`;
+    // Error responses are { statusCode, message } — not wrapped
+    const msg = json?.message ?? `Request failed (${res.status})`;
     throw new Error(Array.isArray(msg) ? msg.join(", ") : msg);
   }
-  return data as T;
+  // Unwrap TransformInterceptor envelope: { success: true, data: T } → T
+  return (json?.data !== undefined ? json.data : json) as T;
 }
 
 export const api = {
