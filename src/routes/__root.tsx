@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { PageSkeleton } from "@/components/skeleton";
 import { AuthProvider } from "@/lib/auth-context";
+import { AuthModal } from "@/components/auth-modal";
 
 function NotFoundComponent() {
   return (
@@ -288,6 +289,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Outlet />
+        <AuthModal />
         <Toaster />
       </AuthProvider>
     </QueryClientProvider>
