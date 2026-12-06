@@ -205,7 +205,7 @@ export function BookingWidget() {
   }, [pickup, drop, vehicleId]);
 
   async function handleBook() {
-    if (!user) { openAuth("/book"); return; }
+    if (!user) { openAuth(); return; }
     if (!pickup || !drop) return;
     if (!senderName || !senderPhone || !receiverName || !receiverPhone) {
       setError("Please fill in sender and receiver details.");
