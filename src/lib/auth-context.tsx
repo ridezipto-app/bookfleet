@@ -1,7 +1,9 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 
 interface AuthUser {
+  id: string;
   phone: string;
+  name?: string;
 }
 
 interface AuthContextValue {
@@ -10,7 +12,7 @@ interface AuthContextValue {
   pendingRedirect: string | null;
   openAuth: (redirectTo?: string) => void;
   closeAuth: () => void;
-  setUser: (user: AuthUser) => void;
+  setUser: (user: AuthUser, accessToken: string, refreshToken: string) => void;
   logout: () => void;
 }
 
@@ -38,14 +40,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setPendingRedirect(null);
   }, []);
 
-  const setUser = useCallback((u: AuthUser) => {
+  const setUser = useCallback((u: AuthUser, accessToken: string, refreshToken: string) => {
     setUserState(u);
-    try { localStorage.setItem("bf_user", JSON.stringify(u)); } catch {}
+    try {
+      localStorage.setItem("bf_user", JSON.stringify(u));
+      localStorage.setItem("bf_access_token", accessToken);
+      localStorage.setItem("bf_refresh_token", refreshToken);
+    } catch {}
   }, []);
 
   const logout = useCallback(() => {
     setUserState(null);
-    try { localStorage.removeItem("bf_user"); } catch {}
+    try {
+      localStorage.removeItem("bf_user");
+      localStorage.removeItem("bf_access_token");
+      localStorage.removeItem("bf_refresh_token");
+    } catch {}
   }, []);
 
   return (

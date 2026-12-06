@@ -9,6 +9,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/lib/auth-context";
+import { api } from "@/lib/api";
 
 type Step = "phone" | "otp" | "success";
 
@@ -25,7 +26,6 @@ export function AuthModal() {
 
   const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Reset state whenever modal opens
   useEffect(() => {
     if (isAuthOpen) {
       setStep("phone");
@@ -37,7 +37,6 @@ export function AuthModal() {
     }
   }, [isAuthOpen]);
 
-  // Countdown timer for resend
   useEffect(() => {
     if (resendTimer <= 0) return;
     const id = setTimeout(() => setResendTimer((t) => t - 1), 1000);
@@ -51,12 +50,16 @@ export function AuthModal() {
     }
     setError("");
     setLoading(true);
-    // Simulate API call — replace with real OTP provider (MSG91, Firebase, etc.)
-    await new Promise((r) => setTimeout(r, 1000));
-    setLoading(false);
-    setStep("otp");
-    setResendTimer(30);
-    setTimeout(() => otpRefs.current[0]?.focus(), 100);
+    try {
+      await api.post("/auth/customer/login", { phone });
+      setStep("otp");
+      setResendTimer(60);
+      setTimeout(() => otpRefs.current[0]?.focus(), 100);
+    } catch (e: any) {
+      setError(e?.message ?? "Failed to send OTP. Try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleOtpChange = (index: number, value: string) => {
@@ -82,16 +85,24 @@ export function AuthModal() {
     }
     setError("");
     setLoading(true);
-    // Simulate verification — replace with real check
-    await new Promise((r) => setTimeout(r, 1000));
-    setLoading(false);
-    // For demo: accept any 6-digit OTP
-    setUser({ phone: `+91${phone}` });
-    setStep("success");
-    setTimeout(() => {
-      closeAuth();
-      if (pendingRedirect) router.navigate({ to: pendingRedirect });
-    }, 1200);
+    try {
+      const res = await api.post<{
+        user: { id: string; phone: string; name?: string };
+        access_token: string;
+        refresh_token: string;
+      }>("/auth/verify-otp", { phone, otp: code });
+
+      setUser(res.user, res.access_token, res.refresh_token);
+      setStep("success");
+      setTimeout(() => {
+        closeAuth();
+        if (pendingRedirect) router.navigate({ to: pendingRedirect });
+      }, 1200);
+    } catch (e: any) {
+      setError(e?.message ?? "Invalid OTP. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleResend = async () => {
@@ -99,10 +110,15 @@ export function AuthModal() {
     setOtp(["", "", "", "", "", ""]);
     setError("");
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setLoading(false);
-    setResendTimer(30);
-    setTimeout(() => otpRefs.current[0]?.focus(), 100);
+    try {
+      await api.post("/auth/customer/login", { phone });
+      setResendTimer(60);
+      setTimeout(() => otpRefs.current[0]?.focus(), 100);
+    } catch (e: any) {
+      setError(e?.message ?? "Failed to resend OTP.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -127,7 +143,7 @@ export function AuthModal() {
                 {step === "success"
                   ? "Redirecting you to booking…"
                   : step === "otp"
-                  ? `Sent to +91 ${phone}`
+                  ? `OTP sent to +91 ${phone}`
                   : "Enter your mobile number to continue"}
               </DialogDescription>
             </div>

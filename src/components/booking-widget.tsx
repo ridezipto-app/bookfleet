@@ -1,105 +1,232 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, MapPin, Loader2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import {
-  VEHICLES,
-  estimateDistanceKm,
-  fareFor,
-  newBookingId,
-  saveBooking,
-  type Booking,
-} from "@/lib/porter-data";
+import { useAuth } from "@/lib/auth-context";
+import { api } from "@/lib/api";
 
-type Category = "twowheeler" | "goods";
+// ─── Types ─────────────────────────────────────────────────────────────────
 
-const CATEGORIES: Array<{ id: Category; label: string; sub: string; image: string }> = [
-  {
-    id: "twowheeler",
-    label: "Two Wheeler",
-    sub: "Bike & Scooty",
-    image: "/assets/bike.png",
-  },
-  {
-    id: "goods",
-    label: "Goods Vehicle",
-    sub: "Auto · Pickup · Mini Truck",
-    image: "/assets/auto.png",
-  },
+type VehicleType = "bike" | "scooty" | "auto" | "pickup" | "mini_truck";
+
+interface VehicleOption {
+  id: VehicleType;
+  name: string;
+  capacity: string;
+  baseFare: number;
+  perKm: number;
+  image: string;
+  category: "twowheeler" | "goods";
+  size: string;
+}
+
+interface LocationResult {
+  address: string;
+  latitude: number;
+  longitude: number;
+}
+
+interface BookingResult {
+  id: string;
+  status: string;
+  estimated_fare: number;
+  vehicle_type: string;
+  pickup_address: string;
+  drop_address: string;
+}
+
+// ─── Static vehicle data (prices from backend pricing, displayed locally) ──
+
+const VEHICLES: VehicleOption[] = [
+  { id: "bike",      name: "Bike",       capacity: "20 kg",    baseFare: 35,  perKm: 10, image: "/assets/bike.png",   category: "twowheeler", size: "40×40×40 cm" },
+  { id: "scooty",    name: "Scooty",     capacity: "15 kg",    baseFare: 30,  perKm: 8,  image: "/assets/scooty.png", category: "twowheeler", size: "35×35×35 cm" },
+  { id: "auto",      name: "Auto",       capacity: "200 kg",   baseFare: 80,  perKm: 12, image: "/assets/auto.png",   category: "goods",      size: "4×3×3 ft" },
+  { id: "pickup",    name: "Pickup",     capacity: "750 kg",   baseFare: 180, perKm: 18, image: "/assets/pickup.png", category: "goods",      size: "7×4.5×4.5 ft" },
+  { id: "mini_truck",name: "Mini Truck", capacity: "2000 kg",  baseFare: 350, perKm: 28, image: "/assets/truck.png",  category: "goods",      size: "10×6×6 ft" },
 ];
 
-const VEHICLE_IMAGES: Record<string, string> = {
-  bike: "/assets/bike.png",
-  scooty: "/assets/scooty.png",
-  auto: "/assets/auto.png",
-  pickup: "/assets/pickup.png",
-  minitruck: "/assets/truck.png",
-};
+const TWO_WHEELER = VEHICLES.filter((v) => v.category === "twowheeler");
+const GOODS       = VEHICLES.filter((v) => v.category === "goods");
 
-const TWOWHEELER_VEHICLES = VEHICLES.filter((v) => v.id === "bike" || v.id === "scooty");
-const GOODS_VEHICLES = VEHICLES.filter((v) => v.id === "auto" || v.id === "pickup" || v.id === "minitruck");
+// ─── Google Maps script loader ──────────────────────────────────────────────
+
+function loadGoogleMaps(): Promise<void> {
+  return new Promise((resolve) => {
+    if ((window as any).google?.maps?.places) { resolve(); return; }
+    const existing = document.getElementById("gm-script");
+    if (existing) { existing.addEventListener("load", () => resolve()); return; }
+    const s = document.createElement("script");
+    s.id  = "gm-script";
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${import.meta.env.VITE_GOOGLE_MAPS_KEY}&libraries=places`;
+    s.async = true;
+    s.onload = () => resolve();
+    document.head.appendChild(s);
+  });
+}
+
+// ─── Address autocomplete input ─────────────────────────────────────────────
+
+function AddressInput({
+  placeholder,
+  value,
+  onChange,
+  onSelect,
+  icon,
+}: {
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+  onSelect: (loc: LocationResult) => void;
+  icon: React.ReactNode;
+}) {
+  const ref = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let ac: any;
+    loadGoogleMaps().then(() => {
+      if (!ref.current) return;
+      ac = new (window as any).google.maps.places.Autocomplete(ref.current, {
+        componentRestrictions: { country: "in" },
+        fields: ["formatted_address", "geometry"],
+      });
+      ac.addListener("place_changed", () => {
+        const place = ac.getPlace();
+        if (!place.geometry) return;
+        onSelect({
+          address: place.formatted_address,
+          latitude:  place.geometry.location.lat(),
+          longitude: place.geometry.location.lng(),
+        });
+      });
+    });
+    return () => {
+      if (ac && (window as any).google?.maps?.event)
+        (window as any).google.maps.event.clearInstanceListeners(ac);
+    };
+  }, []);
+
+  return (
+    <div className="flex items-center gap-3 px-4 py-3">
+      {icon}
+      <input
+        ref={ref}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+        autoComplete="off"
+      />
+    </div>
+  );
+}
+
+// ─── Main widget ─────────────────────────────────────────────────────────────
 
 export function BookingWidget() {
-  const [category, setCategory] = useState<Category>("twowheeler");
-  const [pickup, setPickup] = useState("");
-  const [drop, setDrop] = useState("");
-  const [vehicleId, setVehicleId] = useState(VEHICLES[0]!.id);
-  const [placed, setPlaced] = useState<Booking | null>(null);
+  const { user, openAuth } = useAuth();
 
-  const categoryVehicles = category === "twowheeler" ? TWOWHEELER_VEHICLES : GOODS_VEHICLES;
+  const [category, setCategory]   = useState<"twowheeler" | "goods">("twowheeler");
+  const [vehicleId, setVehicleId] = useState<VehicleType>("bike");
+
+  const [pickupText, setPickupText] = useState("");
+  const [dropText,   setDropText]   = useState("");
+  const [pickup,     setPickup]     = useState<LocationResult | null>(null);
+  const [drop,       setDrop]       = useState<LocationResult | null>(null);
+
+  const [senderName,  setSenderName]  = useState("");
+  const [senderPhone, setSenderPhone] = useState("");
+  const [receiverName,  setReceiverName]  = useState("");
+  const [receiverPhone, setReceiverPhone] = useState("");
+  const [goodsDesc, setGoodsDesc] = useState("");
+
+  const [fareEstimate, setFareEstimate] = useState<number | null>(null);
+  const [estimating,   setEstimating]   = useState(false);
+
+  const [booking,  setBooking]  = useState<BookingResult | null>(null);
+  const [loading,  setLoading]  = useState(false);
+  const [error,    setError]    = useState("");
+
   const vehicle = VEHICLES.find((v) => v.id === vehicleId) ?? VEHICLES[0]!;
-  const ready = pickup.trim().length > 2 && drop.trim().length > 2;
-  const distanceKm = useMemo(
-    () => (ready ? estimateDistanceKm(pickup, drop) : 0),
-    [ready, pickup, drop],
-  );
+  const ready   = !!pickup && !!drop;
 
-  function handleCategoryChange(cat: Category) {
+  function handleCategoryChange(cat: "twowheeler" | "goods") {
     setCategory(cat);
-    if (cat === "twowheeler") setVehicleId("bike");
-    else setVehicleId("auto");
+    setVehicleId(cat === "twowheeler" ? "bike" : "auto");
+    setFareEstimate(null);
   }
 
-  function book() {
-    const booking: Booking = {
-      id: newBookingId(),
-      pickup,
-      drop,
-      vehicleId: vehicle.id,
-      vehicleName: vehicle.name,
-      distanceKm,
-      fare: fareFor(vehicle, distanceKm),
-      createdAt: new Date().toISOString(),
-      status: "Searching for Rider",
-    };
-    saveBooking(booking);
-    setPlaced(booking);
-    toast.success(`Booking ${booking.id} confirmed`, {
-      description: `${vehicle.name} assigned. Track your delivery live.`,
-    });
+  // Auto-fetch fare estimate when both locations + vehicle are set
+  useEffect(() => {
+    if (!pickup || !drop) { setFareEstimate(null); return; }
+    let cancelled = false;
+    setEstimating(true);
+    api.post<{ estimated_fare: number }>("/booking/estimate-fare", {
+      pickup_location: { latitude: pickup.latitude, longitude: pickup.longitude, address: pickup.address },
+      drop_location:   { latitude: drop.latitude,   longitude: drop.longitude,   address: drop.address },
+      vehicle_type: vehicleId,
+    })
+      .then((r) => { if (!cancelled) setFareEstimate(r.estimated_fare); })
+      .catch(() => {
+        if (!cancelled) {
+          // Fallback: local estimate
+          const dist = Math.abs(pickup.latitude - drop.latitude) * 111 + Math.abs(pickup.longitude - drop.longitude) * 111;
+          const km = Math.max(dist, vehicle.perKm);
+          setFareEstimate(Math.round((vehicle.baseFare + km * vehicle.perKm) / 5) * 5);
+        }
+      })
+      .finally(() => { if (!cancelled) setEstimating(false); });
+    return () => { cancelled = true; };
+  }, [pickup, drop, vehicleId]);
+
+  async function handleBook() {
+    if (!user) { openAuth("/book"); return; }
+    if (!pickup || !drop) return;
+    if (!senderName || !senderPhone || !receiverName || !receiverPhone) {
+      setError("Please fill in sender and receiver details.");
+      return;
+    }
+    setError("");
+    setLoading(true);
+    try {
+      const res = await api.post<BookingResult>("/booking/create", {
+        sender_name:    senderName,
+        sender_phone:   `+91${senderPhone.replace(/\D/g, "").slice(-10)}`,
+        receiver_name:  receiverName,
+        receiver_phone: `+91${receiverPhone.replace(/\D/g, "").slice(-10)}`,
+        pickup_location: { latitude: pickup.latitude, longitude: pickup.longitude, address: pickup.address },
+        drop_location:   { latitude: drop.latitude,   longitude: drop.longitude,   address: drop.address },
+        vehicle_type:    vehicleId,
+        goods_description: goodsDesc || "General goods",
+        payment_by: "sender",
+      });
+      setBooking(res);
+      toast.success("Booking confirmed!", { description: `Searching for a delivery partner near you.` });
+    } catch (e: any) {
+      setError(e?.message ?? "Booking failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
-  if (placed) {
+  // ── Confirmed state ──────────────────────────────────────────────────────
+  if (booking) {
     return (
       <div className="rounded-2xl bg-card p-6 shadow-[0_8px_48px_-12px_rgba(0,0,0,0.22)]">
         <CheckCircle2 className="size-10 text-brand" />
         <h2 className="mt-3 text-2xl font-extrabold">Booking Confirmed!</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Order <span className="font-semibold text-foreground">{placed.id}</span> · Searching for a delivery partner.
+          Order <span className="font-semibold text-foreground">{booking.id}</span> · Searching for a delivery partner.
         </p>
         <dl className="mt-5 space-y-3 text-sm">
-          {(
-            [
-              ["Vehicle", placed.vehicleName],
-              ["Pickup", placed.pickup],
-              ["Drop", placed.drop],
-              ["Distance", `${placed.distanceKm} km`],
-              ["Estimated Fare", `₹${placed.fare}`],
-            ] as const
-          ).map(([label, value]) => (
+          {([
+            ["Vehicle",        vehicle.name],
+            ["Pickup",         pickup?.address ?? ""],
+            ["Drop",           drop?.address ?? ""],
+            ["Estimated Fare", `₹${fareEstimate ?? booking.estimated_fare ?? "—"}`],
+          ] as const).map(([label, value]) => (
             <div key={label} className="flex justify-between border-b border-border pb-2">
               <dt className="text-muted-foreground">{label}</dt>
-              <dd className="font-semibold">{value}</dd>
+              <dd className="font-semibold text-right max-w-[55%]">{value}</dd>
             </div>
           ))}
         </dl>
@@ -111,9 +238,11 @@ export function BookingWidget() {
         </Link>
         <button
           onClick={() => {
-            setPlaced(null);
-            setPickup("");
-            setDrop("");
+            setBooking(null); setPickup(null); setDrop(null);
+            setPickupText(""); setDropText("");
+            setSenderName(""); setSenderPhone("");
+            setReceiverName(""); setReceiverPhone("");
+            setGoodsDesc(""); setFareEstimate(null);
           }}
           className="mt-3 w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-80"
         >
@@ -123,13 +252,17 @@ export function BookingWidget() {
     );
   }
 
+  // ── Booking form ─────────────────────────────────────────────────────────
   return (
-    <div className="rounded-2xl bg-card p-6 shadow-[0_8px_48px_-12px_rgba(0,0,0,0.22)]">
-      <p className="mb-4 text-center text-sm font-bold text-foreground">Book a Delivery</p>
+    <div className="rounded-2xl bg-card p-6 shadow-[0_8px_48px_-12px_rgba(0,0,0,0.22)] space-y-4">
+      <p className="text-center text-sm font-bold text-foreground">Book a Delivery</p>
 
       {/* Category tabs */}
       <div className="grid grid-cols-2 gap-2">
-        {CATEGORIES.map((cat) => (
+        {([
+          { id: "twowheeler" as const, label: "Two Wheeler", sub: "Bike & Scooty",          image: "/assets/bike.png" },
+          { id: "goods"      as const, label: "Goods Vehicle", sub: "Auto · Pickup · Truck", image: "/assets/auto.png" },
+        ]).map((cat) => (
           <button
             key={cat.id}
             type="button"
@@ -140,45 +273,35 @@ export function BookingWidget() {
                 : "border-border hover:border-brand/30 hover:bg-muted/40"
             }`}
           >
-            <div className="flex h-12 items-center justify-center">
-              <img
-                src={cat.image}
-                alt={cat.label}
-                className="h-10 w-auto object-contain drop-shadow-sm"
-              />
-            </div>
+            <img src={cat.image} alt={cat.label} className="h-10 w-auto object-contain drop-shadow-sm" />
             <p className="text-xs font-bold leading-tight">{cat.label}</p>
             <p className="text-[10px] leading-tight text-muted-foreground">{cat.sub}</p>
           </button>
         ))}
       </div>
 
-      {/* Addresses */}
-      <div className="mt-4 overflow-hidden rounded-xl border border-input transition-colors focus-within:border-ring">
-        <div className="flex items-center gap-3 px-4 py-3">
-          <span className="size-2.5 shrink-0 rounded-full bg-brand" />
-          <input
-            value={pickup}
-            onChange={(e) => setPickup(e.target.value)}
-            placeholder="Pickup address"
-            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-          />
-        </div>
+      {/* Address inputs */}
+      <div className="overflow-hidden rounded-xl border border-input transition-colors focus-within:border-ring">
+        <AddressInput
+          placeholder="Pickup address"
+          value={pickupText}
+          onChange={(v) => { setPickupText(v); if (!v) setPickup(null); }}
+          onSelect={(loc) => { setPickup(loc); setPickupText(loc.address); }}
+          icon={<span className="size-2.5 shrink-0 rounded-full bg-brand" />}
+        />
         <div className="border-t border-input" />
-        <div className="flex items-center gap-3 px-4 py-3">
-          <MapPin className="size-4 shrink-0 text-muted-foreground" />
-          <input
-            value={drop}
-            onChange={(e) => setDrop(e.target.value)}
-            placeholder="Drop address"
-            className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-          />
-        </div>
+        <AddressInput
+          placeholder="Drop address"
+          value={dropText}
+          onChange={(v) => { setDropText(v); if (!v) setDrop(null); }}
+          onSelect={(loc) => { setDrop(loc); setDropText(loc.address); }}
+          icon={<MapPin className="size-4 shrink-0 text-muted-foreground" />}
+        />
       </div>
 
       {/* Vehicle chips */}
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-0.5">
-        {categoryVehicles.map((v) => (
+      <div className="flex gap-2 overflow-x-auto pb-0.5">
+        {(category === "twowheeler" ? TWO_WHEELER : GOODS).map((v) => (
           <button
             key={v.id}
             type="button"
@@ -189,15 +312,9 @@ export function BookingWidget() {
                 : "border-border hover:border-brand/30"
             }`}
           >
-            <img
-              src={VEHICLE_IMAGES[v.id] ?? "/assets/bike.png"}
-              alt={v.name}
-              className="h-9 w-12 object-contain"
-            />
+            <img src={v.image} alt={v.name} className="h-9 w-12 object-contain" />
             <div>
-              <p className={`text-xs font-bold ${vehicleId === v.id ? "text-brand" : "text-foreground"}`}>
-                {v.name}
-              </p>
+              <p className={`text-xs font-bold ${vehicleId === v.id ? "text-brand" : "text-foreground"}`}>{v.name}</p>
               <p className="text-[10px] text-muted-foreground">{v.capacity}</p>
               <p className="text-[10px] text-muted-foreground">{v.size}</p>
             </div>
@@ -207,36 +324,79 @@ export function BookingWidget() {
 
       {/* Fare estimate */}
       {ready && (
-        <div className="mt-4 rounded-xl bg-muted/60 px-4 py-3">
+        <div className="rounded-xl bg-muted/60 px-4 py-3">
           <div className="flex items-center justify-between">
-            <div className="text-sm text-muted-foreground">
-              {distanceKm} km · {vehicle.name}
-            </div>
-            <div className="text-xl font-extrabold text-brand">
-              ₹{fareFor(vehicle, distanceKm)}
-            </div>
+            <span className="text-sm text-muted-foreground">{vehicle.name}</span>
+            <span className="text-xl font-extrabold text-brand flex items-center gap-1">
+              {estimating ? <Loader2 className="size-4 animate-spin" /> : `₹${fareEstimate ?? "—"}`}
+            </span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
-            <span className="text-[10px] text-muted-foreground">Base fare ₹{vehicle.baseFare} · Max {vehicle.capacity} · {vehicle.size}</span>
-          </div>
+          <p className="mt-1 text-[10px] text-muted-foreground">
+            Base ₹{vehicle.baseFare} · Max {vehicle.capacity}
+          </p>
         </div>
       )}
-      {!ready && (
-        <p className="mt-3 text-[10px] text-muted-foreground">
-          Base fares from ₹{VEHICLES.reduce((m, v) => Math.min(m, v.baseFare), Infinity)}. Final fare calculated on distance.
-        </p>
+
+      {/* Sender / receiver details (shown once addresses are set) */}
+      {ready && (
+        <div className="space-y-3">
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Sender</p>
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              value={senderName}
+              onChange={(e) => setSenderName(e.target.value)}
+              placeholder="Name"
+              className="rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+            <input
+              value={senderPhone}
+              onChange={(e) => setSenderPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+              placeholder="Phone"
+              inputMode="numeric"
+              className="rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+          </div>
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Receiver</p>
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              value={receiverName}
+              onChange={(e) => setReceiverName(e.target.value)}
+              placeholder="Name"
+              className="rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+            <input
+              value={receiverPhone}
+              onChange={(e) => setReceiverPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+              placeholder="Phone"
+              inputMode="numeric"
+              className="rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm outline-none focus:border-brand"
+            />
+          </div>
+          <input
+            value={goodsDesc}
+            onChange={(e) => setGoodsDesc(e.target.value)}
+            placeholder="Goods description (e.g. clothes, documents)"
+            className="w-full rounded-xl border border-input bg-muted/40 px-3 py-2.5 text-sm outline-none focus:border-brand"
+          />
+        </div>
       )}
 
+      {error && <p className="text-xs text-red-500">{error}</p>}
+
       <button
-        disabled={!ready}
-        onClick={book}
-        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={loading || (!ready)}
+        onClick={handleBook}
+        className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        {ready ? "Book a Delivery" : "Get Fare Estimate"} <ArrowRight className="size-4" />
+        {loading ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <>{ready ? (user ? "Book Delivery" : "Sign in to Book") : "Get Fare Estimate"} <ArrowRight className="size-4" /></>
+        )}
       </button>
 
       {!ready && (
-        <p className="mt-2 text-center text-[11px] text-muted-foreground">
+        <p className="text-center text-[11px] text-muted-foreground">
           Enter pickup & drop to see fare estimate
         </p>
       )}
