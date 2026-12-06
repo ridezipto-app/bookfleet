@@ -28,7 +28,7 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import SpotlightCard from "@/components/ui/spotlight-card";
-import { AppDownloadModal } from "@/components/app-download-modal";
+import { PartnerAuthModal } from "@/components/partner-auth-modal";
 import { VEHICLES } from "@/lib/porter-data";
 import AnimatedContent from "@/components/animated-content";
 import { useAuth } from "@/lib/auth-context";
@@ -160,14 +160,13 @@ const WHY_FEATURES = [
 ];
 
 function Index() {
-  const { user } = useAuth();
+  const { user, openAuth } = useAuth();
   const navigate = useNavigate({ from: "/" });
-  const [showAppModal, setShowAppModal] = useState(false);
   const [showPartnerModal, setShowPartnerModal] = useState(false);
 
   const handleBook = () => {
     if (user) navigate({ to: "/book" });
-    else setShowAppModal(true);
+    else openAuth("/book");
   };
 
   return (
@@ -819,8 +818,7 @@ function Index() {
       </div>
 
       <SiteFooter />
-      {showAppModal && <AppDownloadModal type="customer" onClose={() => setShowAppModal(false)} />}
-      {showPartnerModal && <AppDownloadModal type="partner" onClose={() => setShowPartnerModal(false)} />}
+      <PartnerAuthModal open={showPartnerModal} onClose={() => setShowPartnerModal(false)} />
     </div>
   );
 }
