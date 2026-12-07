@@ -110,7 +110,7 @@ export function AuthModal() {
         refresh_token: string;
       }>("/auth/verify-otp", { phone, otp: code, role: "customer" });
 
-      if (isNewUser && !res.user.name) {
+      if (!res.user.name) {
         setPendingTokens(res);
         setStep("name");
       } else {
@@ -189,7 +189,7 @@ export function AuthModal() {
             </span>
             <div>
               <DialogTitle className="text-lg font-extrabold leading-tight text-white">
-                {step === "success" ? "You're in!" : step === "name" ? "One last thing" : step === "otp" ? "Verify OTP" : "Sign in to Bookfleet"}
+                {step === "success" ? "You're in!" : step === "name" ? "What's your name?" : step === "otp" ? "Verify OTP" : "Sign in to Bookfleet"}
               </DialogTitle>
               <DialogDescription className="text-xs text-blue-200 mt-0.5">
                 {step === "success"
@@ -338,12 +338,9 @@ export function AuthModal() {
               >
                 {loading ? <Loader2 className="size-4 animate-spin" /> : <>Continue <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></>}
               </button>
-              <button
-                onClick={() => { if (pendingTokens) { setUser(pendingTokens.user, pendingTokens.access_token, pendingTokens.refresh_token); setStep("success"); setTimeout(() => { closeAuth(); if (pendingRedirect) router.navigate({ to: pendingRedirect }); }, 1200); } }}
-                className="w-full text-center text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Skip for now
-              </button>
+              <p className="text-center text-xs text-muted-foreground">
+                Your name appears in the app and on delivery receipts
+              </p>
             </>
           )}
 
